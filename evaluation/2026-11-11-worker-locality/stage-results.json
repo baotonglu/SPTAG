@@ -1,0 +1,1176 @@
+{
+  "method": {
+    "cases": [
+      [
+        "inproc-tls",
+        0,
+        "0-15",
+        ""
+      ],
+      [
+        "rpc1-tls",
+        1,
+        "0-15",
+        ""
+      ],
+      [
+        "rpc16-tls",
+        16,
+        "0-15",
+        ""
+      ],
+      [
+        "rpc1-tls-cpu2",
+        1,
+        "0-1,3-15",
+        ""
+      ],
+      [
+        "rpc16-tls-cpu2",
+        16,
+        "0-1,3-15",
+        ""
+      ],
+      [
+        "rpc16-pool-spann",
+        16,
+        "0-15",
+        "spann"
+      ],
+      [
+        "rpc16-pool-head",
+        16,
+        "0-15",
+        "head"
+      ],
+      [
+        "rpc16-pool-both",
+        16,
+        "0-15",
+        "both"
+      ],
+      [
+        "rpc16-pool-both-cpu2",
+        16,
+        "0-1,3-15",
+        "both"
+      ]
+    ],
+    "repetitions": 3,
+    "warmup_s": 5,
+    "measurement_s": 8,
+    "binaries": {
+      "server": "d206939f1f674e336ec68c472c505c6f69b615e5f6f7c5443006fac983f480e7",
+      "driver": "d910968946c6d3f3b88f6ad86eb92fc284d5adcfc0092f288ac82e85b2d39623"
+    },
+    "core_archive_sha256": "b3998d21c980ccc85f27f8771bfd673d2f97a3954889b33f34a2e4efc9cfe738",
+    "instrumentation": "I: SPANN alloc/head/disk/finalization; W: workspace get/init/setup/reuse; L: layer MultiGet/compute",
+    "workspace_ablation": "Existing SharedPoolWorkSpaceFactory, applied after posting-store injection; actual factory RTTI and pointer identities verified",
+    "affinity": "cpu2 cases pin search workers only to CPU2; socket/client/startup threads exclude CPU2"
+  },
+  "matched_prefix": 2046,
+  "groups": {
+    "inproc-tls": {
+      "runs": [
+        {
+          "name": "stage2-inproc-tls-r1",
+          "qps": 352.625,
+          "p50_ms": 2.872299,
+          "measured_queries": 2822,
+          "matched_prefix": 2046,
+          "means": {
+            "total_ms": 2.8345858494623655,
+            "search_ms": 2.8345858494623655,
+            "search_cpu_ms": 2.8348611559139787,
+            "allocation_ms": 0.004638109481915934,
+            "head_ms": 0.2999512927663734,
+            "disk_ms": 2.527867680840665,
+            "finalization_ms": 0.0005719921798631476,
+            "workspace_get_ms": 0.00014737390029325513,
+            "workspace_init_ms": 0.00012767986314760508,
+            "setup_ms": 0.022017511730205278,
+            "multiget_ms": 1.2109864056695991,
+            "posting_loop_ms": 1.2848984872922775,
+            "reported_comp_ms": 1.2159824046920822,
+            "outside_ms": 0.0
+          },
+          "fresh_workspaces": 0,
+          "distinct_workspaces": 1,
+          "distinct_head_workspaces": 1,
+          "search_threads": 1,
+          "cpus": [
+            1
+          ]
+        },
+        {
+          "name": "stage2-inproc-tls-r2",
+          "qps": 369.375,
+          "p50_ms": 2.751004,
+          "measured_queries": 2956,
+          "matched_prefix": 2046,
+          "means": {
+            "total_ms": 2.727195419354839,
+            "search_ms": 2.727195419354839,
+            "search_cpu_ms": 2.7280739447702835,
+            "allocation_ms": 0.004450928641251222,
+            "head_ms": 0.2915079477028348,
+            "disk_ms": 2.428953809872923,
+            "finalization_ms": 0.0005806925708699902,
+            "workspace_get_ms": 0.000124341642228739,
+            "workspace_init_ms": 0.00014068279569892474,
+            "setup_ms": 0.02160111045943304,
+            "multiget_ms": 1.2046524398826979,
+            "posting_loop_ms": 1.1935593211143696,
+            "reported_comp_ms": 1.1247228739002932,
+            "outside_ms": 0.0
+          },
+          "fresh_workspaces": 0,
+          "distinct_workspaces": 1,
+          "distinct_head_workspaces": 1,
+          "search_threads": 1,
+          "cpus": [
+            0
+          ]
+        },
+        {
+          "name": "stage2-inproc-tls-r3",
+          "qps": 348.625,
+          "p50_ms": 2.918457,
+          "measured_queries": 2790,
+          "matched_prefix": 2046,
+          "means": {
+            "total_ms": 2.8572309315738025,
+            "search_ms": 2.8572309315738025,
+            "search_cpu_ms": 2.8582969765395894,
+            "allocation_ms": 0.004543785434995113,
+            "head_ms": 0.3019432761485826,
+            "disk_ms": 2.548407719941349,
+            "finalization_ms": 0.0005152717497556207,
+            "workspace_get_ms": 0.0001545830889540567,
+            "workspace_init_ms": 0.00029747996089931575,
+            "setup_ms": 0.02250035092864125,
+            "multiget_ms": 1.2316955552297166,
+            "posting_loop_ms": 1.2838796353861193,
+            "reported_comp_ms": 1.2148196480938416,
+            "outside_ms": 0.0
+          },
+          "fresh_workspaces": 0,
+          "distinct_workspaces": 1,
+          "distinct_head_workspaces": 1,
+          "search_threads": 1,
+          "cpus": [
+            4
+          ]
+        }
+      ],
+      "median_qps": 352.625,
+      "means": {
+        "total_ms": 2.8063374001303356,
+        "search_ms": 2.8063374001303356,
+        "search_cpu_ms": 2.807077359074617,
+        "allocation_ms": 0.004544274519387423,
+        "head_ms": 0.2978008388725969,
+        "disk_ms": 2.5017430702183123,
+        "finalization_ms": 0.0005559855001629195,
+        "workspace_get_ms": 0.00014209954382535028,
+        "workspace_init_ms": 0.00018861420658194852,
+        "setup_ms": 0.022039657706093188,
+        "multiget_ms": 1.2157781335940046,
+        "posting_loop_ms": 1.2541124812642555,
+        "reported_comp_ms": 1.1851749755620724,
+        "outside_ms": 0.0
+      }
+    },
+    "rpc1-tls": {
+      "runs": [
+        {
+          "name": "stage2-rpc1-tls-r1",
+          "qps": 320.5,
+          "p50_ms": 3.194956,
+          "measured_queries": 2565,
+          "matched_prefix": 2046,
+          "means": {
+            "total_ms": 3.106430429618768,
+            "search_ms": 2.966293150537634,
+            "search_cpu_ms": 2.9676711246334313,
+            "allocation_ms": 0.00524503274682307,
+            "head_ms": 0.31842205474095797,
+            "disk_ms": 2.64005354398827,
+            "finalization_ms": 0.0006371471163245356,
+            "workspace_get_ms": 0.00010928005865102639,
+            "workspace_init_ms": 9.937243401759531e-05,
+            "setup_ms": 0.022973036168132944,
+            "multiget_ms": 1.2576330801564028,
+            "posting_loop_ms": 1.3487258787878789,
+            "reported_comp_ms": 1.2796133919843597,
+            "outside_ms": 0.1401372790811339
+          },
+          "fresh_workspaces": 0,
+          "distinct_workspaces": 1,
+          "distinct_head_workspaces": 1,
+          "search_threads": 1,
+          "cpus": [
+            13
+          ]
+        },
+        {
+          "name": "stage2-rpc1-tls-r2",
+          "qps": 323.625,
+          "p50_ms": 3.133593,
+          "measured_queries": 2590,
+          "matched_prefix": 2046,
+          "means": {
+            "total_ms": 3.030856119257087,
+            "search_ms": 2.890191285434995,
+            "search_cpu_ms": 2.891069887096774,
+            "allocation_ms": 0.006447777126099707,
+            "head_ms": 0.31040948680351904,
+            "disk_ms": 2.5708227262952104,
+            "finalization_ms": 0.0006744853372434018,
+            "workspace_get_ms": 0.0001477375366568915,
+            "workspace_init_ms": 6.83069403714565e-05,
+            "setup_ms": 0.021916129032258064,
+            "multiget_ms": 1.2561349921798632,
+            "posting_loop_ms": 1.2828579017595307,
+            "reported_comp_ms": 1.2139257086999022,
+            "outside_ms": 0.14066483382209188
+          },
+          "fresh_workspaces": 0,
+          "distinct_workspaces": 1,
+          "distinct_head_workspaces": 1,
+          "search_threads": 1,
+          "cpus": [
+            3,
+            6
+          ]
+        },
+        {
+          "name": "stage2-rpc1-tls-r3",
+          "qps": 313.625,
+          "p50_ms": 3.256774,
+          "measured_queries": 2510,
+          "matched_prefix": 2046,
+          "means": {
+            "total_ms": 3.1908595718475072,
+            "search_ms": 3.0494648729227762,
+            "search_cpu_ms": 3.0508213597262954,
+            "allocation_ms": 0.005356523460410557,
+            "head_ms": 0.3311923631476051,
+            "disk_ms": 2.710231956500489,
+            "finalization_ms": 0.0007313626588465298,
+            "workspace_get_ms": 0.00016815689149560117,
+            "workspace_init_ms": 0.00014816520039100684,
+            "setup_ms": 0.023133792766373413,
+            "multiget_ms": 1.2816558318670577,
+            "posting_loop_ms": 1.3951102673509286,
+            "reported_comp_ms": 1.3262815249266862,
+            "outside_ms": 0.14139469892473117
+          },
+          "fresh_workspaces": 0,
+          "distinct_workspaces": 1,
+          "distinct_head_workspaces": 1,
+          "search_threads": 1,
+          "cpus": [
+            1,
+            2,
+            4,
+            6
+          ]
+        }
+      ],
+      "median_qps": 320.5,
+      "means": {
+        "total_ms": 3.1093820402411207,
+        "search_ms": 2.968649769631802,
+        "search_cpu_ms": 2.9698541238188336,
+        "allocation_ms": 0.005683111111111111,
+        "head_ms": 0.32000796823069405,
+        "disk_ms": 2.64036940892799,
+        "finalization_ms": 0.0006809983708048224,
+        "workspace_get_ms": 0.00014172482893450635,
+        "workspace_init_ms": 0.00010528152492668622,
+        "setup_ms": 0.022674319322254808,
+        "multiget_ms": 1.265141301401108,
+        "posting_loop_ms": 1.342231349299446,
+        "reported_comp_ms": 1.273273541870316,
+        "outside_ms": 0.14073227060931898
+      }
+    },
+    "rpc16-tls": {
+      "runs": [
+        {
+          "name": "stage2-rpc16-tls-r1",
+          "qps": 265.375,
+          "p50_ms": 3.836758,
+          "measured_queries": 2124,
+          "matched_prefix": 2046,
+          "means": {
+            "total_ms": 3.76204927028348,
+            "search_ms": 3.5922705674486806,
+            "search_cpu_ms": 3.5938769437927665,
+            "allocation_ms": 0.008700285923753666,
+            "head_ms": 0.4319546241446725,
+            "disk_ms": 3.1481632468230694,
+            "finalization_ms": 0.0006663998044965786,
+            "workspace_get_ms": 0.00028970185728250243,
+            "workspace_init_ms": 0.00043885826001955036,
+            "setup_ms": 0.04116279227761486,
+            "multiget_ms": 1.433523522971652,
+            "posting_loop_ms": 1.6614676226783969,
+            "reported_comp_ms": 1.5922424242424242,
+            "outside_ms": 0.16977870283479962
+          },
+          "fresh_workspaces": 0,
+          "distinct_workspaces": 16,
+          "distinct_head_workspaces": 16,
+          "search_threads": 16,
+          "cpus": [
+            0,
+            1,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            11,
+            14,
+            15
+          ]
+        },
+        {
+          "name": "stage2-rpc16-tls-r2",
+          "qps": 275.625,
+          "p50_ms": 3.697939,
+          "measured_queries": 2206,
+          "matched_prefix": 2046,
+          "means": {
+            "total_ms": 3.6275568211143696,
+            "search_ms": 3.4700838387096775,
+            "search_cpu_ms": 3.4716140698924733,
+            "allocation_ms": 0.008919741935483871,
+            "head_ms": 0.43436678836754644,
+            "disk_ms": 3.023478911534702,
+            "finalization_ms": 0.0006594731182795699,
+            "workspace_get_ms": 0.0003046260997067449,
+            "workspace_init_ms": 0.0005827697947214076,
+            "setup_ms": 0.04697962707722385,
+            "multiget_ms": 1.4041351089931573,
+            "posting_loop_ms": 1.5609085249266863,
+            "reported_comp_ms": 1.491683284457478,
+            "outside_ms": 0.15747298240469207
+          },
+          "fresh_workspaces": 0,
+          "distinct_workspaces": 16,
+          "distinct_head_workspaces": 16,
+          "search_threads": 16,
+          "cpus": [
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15
+          ]
+        },
+        {
+          "name": "stage2-rpc16-tls-r3",
+          "qps": 255.625,
+          "p50_ms": 3.985554,
+          "measured_queries": 2046,
+          "matched_prefix": 2046,
+          "means": {
+            "total_ms": 3.9085272556207236,
+            "search_ms": 3.741940295210166,
+            "search_cpu_ms": 3.7434464100684264,
+            "allocation_ms": 0.007790729227761486,
+            "head_ms": 0.4517375483870968,
+            "disk_ms": 3.2788322434017596,
+            "finalization_ms": 0.0007250464320625611,
+            "workspace_get_ms": 0.0002977844574780059,
+            "workspace_init_ms": 0.00042311876832844573,
+            "setup_ms": 0.04104524926686217,
+            "multiget_ms": 1.4646716974584555,
+            "posting_loop_ms": 1.7612512849462365,
+            "reported_comp_ms": 1.6917668621700879,
+            "outside_ms": 0.16658696041055718
+          },
+          "fresh_workspaces": 0,
+          "distinct_workspaces": 16,
+          "distinct_head_workspaces": 16,
+          "search_threads": 16,
+          "cpus": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            7,
+            10,
+            11,
+            13,
+            15
+          ]
+        }
+      ],
+      "median_qps": 265.375,
+      "means": {
+        "total_ms": 3.766044449006191,
+        "search_ms": 3.6014315671228414,
+        "search_cpu_ms": 3.602979141251222,
+        "allocation_ms": 0.008470252362333008,
+        "head_ms": 0.4393529869664386,
+        "disk_ms": 3.1501581339198435,
+        "finalization_ms": 0.0006836397849462366,
+        "workspace_get_ms": 0.00029737080482241773,
+        "workspace_init_ms": 0.0004815822743564679,
+        "setup_ms": 0.04306255620723363,
+        "multiget_ms": 1.4341101098077549,
+        "posting_loop_ms": 1.6612091441837733,
+        "reported_comp_ms": 1.5918975236233301,
+        "outside_ms": 0.16461288188334963
+      }
+    },
+    "rpc1-tls-cpu2": {
+      "runs": [
+        {
+          "name": "stage2-rpc1-tls-cpu2-r1",
+          "qps": 330.875,
+          "p50_ms": 3.07287,
+          "measured_queries": 2648,
+          "matched_prefix": 2046,
+          "means": {
+            "total_ms": 3.0156994863147606,
+            "search_ms": 2.874957379765396,
+            "search_cpu_ms": 2.8763935596285437,
+            "allocation_ms": 0.004828931085043988,
+            "head_ms": 0.3072778558162268,
+            "disk_ms": 2.560495952101662,
+            "finalization_ms": 0.0005813157380254154,
+            "workspace_get_ms": 0.00016007575757575758,
+            "workspace_init_ms": 7.559970674486804e-05,
+            "setup_ms": 0.022061112414467253,
+            "multiget_ms": 1.2603921344086022,
+            "posting_loop_ms": 1.2679902981427176,
+            "reported_comp_ms": 1.1988567937438905,
+            "outside_ms": 0.14074210654936462
+          },
+          "fresh_workspaces": 0,
+          "distinct_workspaces": 1,
+          "distinct_head_workspaces": 1,
+          "search_threads": 1,
+          "cpus": [
+            2
+          ]
+        },
+        {
+          "name": "stage2-rpc1-tls-cpu2-r2",
+          "qps": 326.0,
+          "p50_ms": 3.123673,
+          "measured_queries": 2609,
+          "matched_prefix": 2046,
+          "means": {
+            "total_ms": 3.045877334799609,
+            "search_ms": 2.9057124677419357,
+            "search_cpu_ms": 2.907000094330401,
+            "allocation_ms": 0.004444884164222874,
+            "head_ms": 0.3150887531769306,
+            "disk_ms": 2.5837362424242425,
+            "finalization_ms": 0.0006025127077223852,
+            "workspace_get_ms": 0.00011784261974584556,
+            "workspace_init_ms": 0.00012615591397849461,
+            "setup_ms": 0.02219287145650049,
+            "multiget_ms": 1.2577894794721407,
+            "posting_loop_ms": 1.2937734794721407,
+            "reported_comp_ms": 1.2248240469208211,
+            "outside_ms": 0.1401648670576735
+          },
+          "fresh_workspaces": 0,
+          "distinct_workspaces": 1,
+          "distinct_head_workspaces": 1,
+          "search_threads": 1,
+          "cpus": [
+            2
+          ]
+        },
+        {
+          "name": "stage2-rpc1-tls-cpu2-r3",
+          "qps": 324.125,
+          "p50_ms": 3.138672,
+          "measured_queries": 2594,
+          "matched_prefix": 2046,
+          "means": {
+            "total_ms": 3.0888928406647116,
+            "search_ms": 2.9438434511241445,
+            "search_cpu_ms": 2.9452311500488757,
+            "allocation_ms": 0.004983693548387097,
+            "head_ms": 0.3185014677419355,
+            "disk_ms": 2.6180196383186707,
+            "finalization_ms": 0.000567130009775171,
+            "workspace_get_ms": 0.00012993352883675465,
+            "workspace_init_ms": 0.00013141202346041056,
+            "setup_ms": 0.02267535239491691,
+            "multiget_ms": 1.257875124633431,
+            "posting_loop_ms": 1.3272915620723362,
+            "reported_comp_ms": 1.2577761485826002,
+            "outside_ms": 0.14504938954056695
+          },
+          "fresh_workspaces": 0,
+          "distinct_workspaces": 1,
+          "distinct_head_workspaces": 1,
+          "search_threads": 1,
+          "cpus": [
+            2
+          ]
+        }
+      ],
+      "median_qps": 326.0,
+      "means": {
+        "total_ms": 3.05015655392636,
+        "search_ms": 2.9081710995438255,
+        "search_cpu_ms": 2.90954160133594,
+        "allocation_ms": 0.00475250293255132,
+        "head_ms": 0.313622692245031,
+        "disk_ms": 2.5874172776148585,
+        "finalization_ms": 0.0005836528185076572,
+        "workspace_get_ms": 0.00013595063538611926,
+        "workspace_init_ms": 0.00011105588139459107,
+        "setup_ms": 0.022309778755294885,
+        "multiget_ms": 1.2586855795047247,
+        "posting_loop_ms": 1.2963517798957316,
+        "reported_comp_ms": 1.227152329749104,
+        "outside_ms": 0.14198545438253501
+      }
+    },
+    "rpc16-tls-cpu2": {
+      "runs": [
+        {
+          "name": "stage2-rpc16-tls-cpu2-r1",
+          "qps": 278.75,
+          "p50_ms": 3.666021,
+          "measured_queries": 2231,
+          "matched_prefix": 2046,
+          "means": {
+            "total_ms": 3.58510330058651,
+            "search_ms": 3.438638977028348,
+            "search_cpu_ms": 3.4398298553274684,
+            "allocation_ms": 0.007171201857282502,
+            "head_ms": 0.41133700977517107,
+            "disk_ms": 3.017294087487781,
+            "finalization_ms": 0.0006355317693059628,
+            "workspace_get_ms": 0.0002741710654936461,
+            "workspace_init_ms": 0.0004859677419354839,
+            "setup_ms": 0.04909452639296188,
+            "multiget_ms": 1.3572266226783969,
+            "posting_loop_ms": 1.5999698044965787,
+            "reported_comp_ms": 1.5307712609970674,
+            "outside_ms": 0.14646432355816227
+          },
+          "fresh_workspaces": 0,
+          "distinct_workspaces": 16,
+          "distinct_head_workspaces": 16,
+          "search_threads": 16,
+          "cpus": [
+            2
+          ]
+        },
+        {
+          "name": "stage2-rpc16-tls-cpu2-r2",
+          "qps": 283.625,
+          "p50_ms": 3.595429,
+          "measured_queries": 2270,
+          "matched_prefix": 2046,
+          "means": {
+            "total_ms": 3.5252242238514175,
+            "search_ms": 3.372166240469208,
+            "search_cpu_ms": 3.373514161779081,
+            "allocation_ms": 0.008241132942326491,
+            "head_ms": 0.38761415004887584,
+            "disk_ms": 2.973337173020528,
+            "finalization_ms": 0.0005694604105571848,
+            "workspace_get_ms": 0.0002486099706744868,
+            "workspace_init_ms": 0.0004575674486803519,
+            "setup_ms": 0.04671282795698925,
+            "multiget_ms": 1.3570710899315739,
+            "posting_loop_ms": 1.558626178396872,
+            "reported_comp_ms": 1.4894310850439882,
+            "outside_ms": 0.1530579833822092
+          },
+          "fresh_workspaces": 0,
+          "distinct_workspaces": 16,
+          "distinct_head_workspaces": 16,
+          "search_threads": 16,
+          "cpus": [
+            2
+          ]
+        },
+        {
+          "name": "stage2-rpc16-tls-cpu2-r3",
+          "qps": 288.5,
+          "p50_ms": 3.537673,
+          "measured_queries": 2309,
+          "matched_prefix": 2046,
+          "means": {
+            "total_ms": 3.4552107732160313,
+            "search_ms": 3.3086761691104596,
+            "search_cpu_ms": 3.3099801764418375,
+            "allocation_ms": 0.008283958455522971,
+            "head_ms": 0.39884370234604105,
+            "disk_ms": 2.898719617302053,
+            "finalization_ms": 0.0006376559139784947,
+            "workspace_get_ms": 0.0002676319648093842,
+            "workspace_init_ms": 0.000542565982404692,
+            "setup_ms": 0.04496880058651027,
+            "multiget_ms": 1.3378861656891496,
+            "posting_loop_ms": 1.5049030703812316,
+            "reported_comp_ms": 1.4355019550342132,
+            "outside_ms": 0.14653460410557184
+          },
+          "fresh_workspaces": 0,
+          "distinct_workspaces": 16,
+          "distinct_head_workspaces": 16,
+          "search_threads": 16,
+          "cpus": [
+            2
+          ]
+        }
+      ],
+      "median_qps": 283.625,
+      "means": {
+        "total_ms": 3.5218460992179863,
+        "search_ms": 3.373160462202672,
+        "search_cpu_ms": 3.3744413978494623,
+        "allocation_ms": 0.007898764418377321,
+        "head_ms": 0.399264954056696,
+        "disk_ms": 2.9631169592701205,
+        "finalization_ms": 0.0006142160312805474,
+        "workspace_get_ms": 0.00026347100032583906,
+        "workspace_init_ms": 0.0004953670576735092,
+        "setup_ms": 0.04692538497882046,
+        "multiget_ms": 1.3507279594330401,
+        "posting_loop_ms": 1.5544996844248942,
+        "reported_comp_ms": 1.4852347670250896,
+        "outside_ms": 0.14868563701531443
+      }
+    },
+    "rpc16-pool-spann": {
+      "runs": [
+        {
+          "name": "stage2-rpc16-pool-spann-r1",
+          "qps": 276.75,
+          "p50_ms": 3.68737,
+          "measured_queries": 2215,
+          "matched_prefix": 2046,
+          "means": {
+            "total_ms": 3.609014673998045,
+            "search_ms": 3.442457607038123,
+            "search_cpu_ms": 3.4441169154447704,
+            "allocation_ms": 0.006295298142717498,
+            "head_ms": 0.4177011476050831,
+            "disk_ms": 3.015076126588465,
+            "finalization_ms": 0.0007348670576735092,
+            "workspace_get_ms": 0.00023328836754643207,
+            "workspace_init_ms": 0.000265905669599218,
+            "setup_ms": 0.0360483954056696,
+            "multiget_ms": 1.417868595307918,
+            "posting_loop_ms": 1.5502093079178885,
+            "reported_comp_ms": 1.4809261974584556,
+            "outside_ms": 0.16655706695992178
+          },
+          "fresh_workspaces": 0,
+          "distinct_workspaces": 1,
+          "distinct_head_workspaces": 16,
+          "search_threads": 16,
+          "cpus": [
+            0,
+            1,
+            3,
+            7,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15
+          ]
+        },
+        {
+          "name": "stage2-rpc16-pool-spann-r2",
+          "qps": 274.875,
+          "p50_ms": 3.702728,
+          "measured_queries": 2200,
+          "matched_prefix": 2046,
+          "means": {
+            "total_ms": 3.6357868841642227,
+            "search_ms": 3.4749536427174976,
+            "search_cpu_ms": 3.476316035190616,
+            "allocation_ms": 0.005751156402737048,
+            "head_ms": 0.40327599120234603,
+            "disk_ms": 3.062753099217986,
+            "finalization_ms": 0.000713727761485826,
+            "workspace_get_ms": 0.00025170136852394916,
+            "workspace_init_ms": 0.00022329032258064518,
+            "setup_ms": 0.03526060850439883,
+            "multiget_ms": 1.399263521994135,
+            "posting_loop_ms": 1.6171648475073315,
+            "reported_comp_ms": 1.5479613880742913,
+            "outside_ms": 0.1608332414467253
+          },
+          "fresh_workspaces": 0,
+          "distinct_workspaces": 1,
+          "distinct_head_workspaces": 16,
+          "search_threads": 16,
+          "cpus": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            8,
+            9,
+            10,
+            12,
+            13,
+            14,
+            15
+          ]
+        },
+        {
+          "name": "stage2-rpc16-pool-spann-r3",
+          "qps": 295.5,
+          "p50_ms": 3.43841,
+          "measured_queries": 2365,
+          "matched_prefix": 2046,
+          "means": {
+            "total_ms": 3.3774652062561095,
+            "search_ms": 3.228367284457478,
+            "search_cpu_ms": 3.2299341930596284,
+            "allocation_ms": 0.0060395180840664715,
+            "head_ms": 0.41395721603128055,
+            "disk_ms": 2.805387995601173,
+            "finalization_ms": 0.000671064027370479,
+            "workspace_get_ms": 0.00014815689149560117,
+            "workspace_init_ms": 0.0002753137829912023,
+            "setup_ms": 0.023285625610948192,
+            "multiget_ms": 1.351434091886608,
+            "posting_loop_ms": 1.4200383040078202,
+            "reported_comp_ms": 1.3507091886608016,
+            "outside_ms": 0.14909792179863146
+          },
+          "fresh_workspaces": 0,
+          "distinct_workspaces": 1,
+          "distinct_head_workspaces": 16,
+          "search_threads": 16,
+          "cpus": [
+            8,
+            9,
+            10,
+            11,
+            12,
+            14,
+            15
+          ]
+        }
+      ],
+      "median_qps": 276.75,
+      "means": {
+        "total_ms": 3.5407555881394592,
+        "search_ms": 3.381926178071033,
+        "search_cpu_ms": 3.383455714565005,
+        "allocation_ms": 0.0060286575431736725,
+        "head_ms": 0.4116447849462366,
+        "disk_ms": 2.961072407135875,
+        "finalization_ms": 0.0007065529488432715,
+        "workspace_get_ms": 0.00021104887585532748,
+        "workspace_init_ms": 0.00025483659172368853,
+        "setup_ms": 0.031531543173672204,
+        "multiget_ms": 1.3895220697295536,
+        "posting_loop_ms": 1.52913748647768,
+        "reported_comp_ms": 1.4598655913978495,
+        "outside_ms": 0.15882941006842619
+      }
+    },
+    "rpc16-pool-head": {
+      "runs": [
+        {
+          "name": "stage2-rpc16-pool-head-r1",
+          "qps": 269.625,
+          "p50_ms": 3.771415,
+          "measured_queries": 2158,
+          "matched_prefix": 2046,
+          "means": {
+            "total_ms": 3.7009159198435975,
+            "search_ms": 3.5300270087976537,
+            "search_cpu_ms": 3.5316008123167157,
+            "allocation_ms": 0.007277763929618769,
+            "head_ms": 0.4178838973607038,
+            "disk_ms": 3.1014600312805474,
+            "finalization_ms": 0.0006815869990224829,
+            "workspace_get_ms": 0.00038836021505376345,
+            "workspace_init_ms": 0.0003135024437927664,
+            "setup_ms": 0.035978810850439885,
+            "multiget_ms": 1.4475086588465298,
+            "posting_loop_ms": 1.6058901490713589,
+            "reported_comp_ms": 1.5365478983382208,
+            "outside_ms": 0.1708889110459433
+          },
+          "fresh_workspaces": 0,
+          "distinct_workspaces": 16,
+          "distinct_head_workspaces": 1,
+          "search_threads": 16,
+          "cpus": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            7,
+            10,
+            11,
+            12,
+            13
+          ]
+        },
+        {
+          "name": "stage2-rpc16-pool-head-r2",
+          "qps": 281.375,
+          "p50_ms": 3.63201,
+          "measured_queries": 2252,
+          "matched_prefix": 2046,
+          "means": {
+            "total_ms": 3.5487903123167155,
+            "search_ms": 3.390261748289345,
+            "search_cpu_ms": 3.391887144183773,
+            "allocation_ms": 0.008422199413489736,
+            "head_ms": 0.37964686168132944,
+            "disk_ms": 2.999045717008798,
+            "finalization_ms": 0.0005888958944281525,
+            "workspace_get_ms": 0.000400747311827957,
+            "workspace_init_ms": 0.0003524442815249267,
+            "setup_ms": 0.0469071945259042,
+            "multiget_ms": 1.3961991075268818,
+            "posting_loop_ms": 1.5441703572825025,
+            "reported_comp_ms": 1.4748939393939393,
+            "outside_ms": 0.15852856402737048
+          },
+          "fresh_workspaces": 0,
+          "distinct_workspaces": 16,
+          "distinct_head_workspaces": 1,
+          "search_threads": 16,
+          "cpus": [
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15
+          ]
+        },
+        {
+          "name": "stage2-rpc16-pool-head-r3",
+          "qps": 288.5,
+          "p50_ms": 3.533404,
+          "measured_queries": 2309,
+          "matched_prefix": 2046,
+          "means": {
+            "total_ms": 3.462623406158358,
+            "search_ms": 3.3097946593352883,
+            "search_cpu_ms": 3.3105839897360703,
+            "allocation_ms": 0.008341841153470185,
+            "head_ms": 0.37036530889540564,
+            "disk_ms": 2.928188387096774,
+            "finalization_ms": 0.0005541695992179863,
+            "workspace_get_ms": 0.0004416911045943304,
+            "workspace_init_ms": 0.0004214286412512219,
+            "setup_ms": 0.045954078690127076,
+            "multiget_ms": 1.383107632453568,
+            "posting_loop_ms": 1.4872028411534701,
+            "reported_comp_ms": 1.4179173998044965,
+            "outside_ms": 0.1528287468230694
+          },
+          "fresh_workspaces": 0,
+          "distinct_workspaces": 16,
+          "distinct_head_workspaces": 1,
+          "search_threads": 16,
+          "cpus": [
+            8,
+            9,
+            10,
+            13,
+            14,
+            15
+          ]
+        }
+      ],
+      "median_qps": 281.375,
+      "means": {
+        "total_ms": 3.5707765461062237,
+        "search_ms": 3.410027805474096,
+        "search_cpu_ms": 3.4113573154121863,
+        "allocation_ms": 0.008013934832192897,
+        "head_ms": 0.38929868931247963,
+        "disk_ms": 3.009564711795373,
+        "finalization_ms": 0.0006082174975562073,
+        "workspace_get_ms": 0.00041026621049201694,
+        "workspace_init_ms": 0.00036245845552297163,
+        "setup_ms": 0.04294669468882372,
+        "multiget_ms": 1.4089384662756599,
+        "posting_loop_ms": 1.5457544491691104,
+        "reported_comp_ms": 1.4764530791788855,
+        "outside_ms": 0.16074874063212774
+      }
+    },
+    "rpc16-pool-both": {
+      "runs": [
+        {
+          "name": "stage2-rpc16-pool-both-r1",
+          "qps": 277.375,
+          "p50_ms": 3.666783,
+          "measured_queries": 2220,
+          "matched_prefix": 2046,
+          "means": {
+            "total_ms": 3.603863025415445,
+            "search_ms": 3.4327624071358747,
+            "search_cpu_ms": 3.434466357771261,
+            "allocation_ms": 0.0057202825024437924,
+            "head_ms": 0.4192202927663734,
+            "disk_ms": 3.0044902619745844,
+            "finalization_ms": 0.0007612282502443792,
+            "workspace_get_ms": 0.00023291006842619745,
+            "workspace_init_ms": 0.00028231329423264906,
+            "setup_ms": 0.046945907135874876,
+            "multiget_ms": 1.429373417888563,
+            "posting_loop_ms": 1.5167418054740958,
+            "reported_comp_ms": 1.4475073313782991,
+            "outside_ms": 0.17110061827956988
+          },
+          "fresh_workspaces": 0,
+          "distinct_workspaces": 1,
+          "distinct_head_workspaces": 1,
+          "search_threads": 16,
+          "cpus": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            15
+          ]
+        },
+        {
+          "name": "stage2-rpc16-pool-both-r2",
+          "qps": 301.25,
+          "p50_ms": 3.349413,
+          "measured_queries": 2411,
+          "matched_prefix": 2046,
+          "means": {
+            "total_ms": 3.3259062380254156,
+            "search_ms": 3.1743608910068426,
+            "search_cpu_ms": 3.1755735444770283,
+            "allocation_ms": 0.0056914188660801565,
+            "head_ms": 0.3461006622678397,
+            "disk_ms": 2.819803267350929,
+            "finalization_ms": 0.0007050048875855327,
+            "workspace_get_ms": 8.789051808406648e-05,
+            "workspace_init_ms": 0.00014644281524926688,
+            "setup_ms": 0.027301372434017597,
+            "multiget_ms": 1.3552591021505376,
+            "posting_loop_ms": 1.427112055718475,
+            "reported_comp_ms": 1.3580332355816227,
+            "outside_ms": 0.1515453470185728
+          },
+          "fresh_workspaces": 0,
+          "distinct_workspaces": 1,
+          "distinct_head_workspaces": 1,
+          "search_threads": 16,
+          "cpus": [
+            0,
+            4,
+            14
+          ]
+        },
+        {
+          "name": "stage2-rpc16-pool-both-r3",
+          "qps": 293.75,
+          "p50_ms": 3.458889,
+          "measured_queries": 2351,
+          "matched_prefix": 2046,
+          "means": {
+            "total_ms": 3.3993332893450634,
+            "search_ms": 3.2427781656891494,
+            "search_cpu_ms": 3.2443378015640274,
+            "allocation_ms": 0.005612109481915934,
+            "head_ms": 0.37135061730205277,
+            "disk_ms": 2.8624637531769306,
+            "finalization_ms": 0.0007640513196480939,
+            "workspace_get_ms": 0.00016310117302052786,
+            "workspace_init_ms": 0.00017016080156402738,
+            "setup_ms": 0.028814039589442814,
+            "multiget_ms": 1.4036934589442815,
+            "posting_loop_ms": 1.418819426686217,
+            "reported_comp_ms": 1.3495865102639297,
+            "outside_ms": 0.15655512365591398
+          },
+          "fresh_workspaces": 0,
+          "distinct_workspaces": 1,
+          "distinct_head_workspaces": 1,
+          "search_threads": 16,
+          "cpus": [
+            0,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15
+          ]
+        }
+      ],
+      "median_qps": 293.75,
+      "means": {
+        "total_ms": 3.4430341842619745,
+        "search_ms": 3.2833004879439556,
+        "search_cpu_ms": 3.284792567937439,
+        "allocation_ms": 0.005674603616813294,
+        "head_ms": 0.3788905241120886,
+        "disk_ms": 2.8955857608341478,
+        "finalization_ms": 0.0007434281524926686,
+        "workspace_get_ms": 0.00016130058651026393,
+        "workspace_init_ms": 0.00019963897034864776,
+        "setup_ms": 0.03435377305311176,
+        "multiget_ms": 1.3961086596611274,
+        "posting_loop_ms": 1.4542244292929294,
+        "reported_comp_ms": 1.3850423590746173,
+        "outside_ms": 0.1597336963180189
+      }
+    },
+    "rpc16-pool-both-cpu2": {
+      "runs": [
+        {
+          "name": "stage2-rpc16-pool-both-cpu2-r1",
+          "qps": 313.75,
+          "p50_ms": 3.259266,
+          "measured_queries": 2511,
+          "matched_prefix": 2046,
+          "means": {
+            "total_ms": 3.1917248592375365,
+            "search_ms": 3.051691458455523,
+            "search_cpu_ms": 3.0529416045943303,
+            "allocation_ms": 0.004706105571847507,
+            "head_ms": 0.32820278934506353,
+            "disk_ms": 2.7160375215053763,
+            "finalization_ms": 0.0006532737047898338,
+            "workspace_get_ms": 0.00012057820136852394,
+            "workspace_init_ms": 0.00015327565982404693,
+            "setup_ms": 0.02195968523949169,
+            "multiget_ms": 1.3049623465298144,
+            "posting_loop_ms": 1.3791002096774194,
+            "reported_comp_ms": 1.3098958944281525,
+            "outside_ms": 0.14003340078201368
+          },
+          "fresh_workspaces": 0,
+          "distinct_workspaces": 1,
+          "distinct_head_workspaces": 1,
+          "search_threads": 16,
+          "cpus": [
+            2
+          ]
+        },
+        {
+          "name": "stage2-rpc16-pool-both-cpu2-r2",
+          "qps": 323.625,
+          "p50_ms": 3.161474,
+          "measured_queries": 2590,
+          "matched_prefix": 2046,
+          "means": {
+            "total_ms": 3.0825241158357772,
+            "search_ms": 2.9408194173998043,
+            "search_cpu_ms": 2.9421852062561094,
+            "allocation_ms": 0.005029840175953079,
+            "head_ms": 0.3146393572825024,
+            "disk_ms": 2.6187293035190615,
+            "finalization_ms": 0.0006017781036168133,
+            "workspace_get_ms": 0.00011364956011730205,
+            "workspace_init_ms": 0.00011753958944281525,
+            "setup_ms": 0.0218997908113392,
+            "multiget_ms": 1.3226123000977517,
+            "posting_loop_ms": 1.263894044965787,
+            "reported_comp_ms": 1.1946451612903226,
+            "outside_ms": 0.14170469843597264
+          },
+          "fresh_workspaces": 0,
+          "distinct_workspaces": 1,
+          "distinct_head_workspaces": 1,
+          "search_threads": 16,
+          "cpus": [
+            2
+          ]
+        },
+        {
+          "name": "stage2-rpc16-pool-both-cpu2-r3",
+          "qps": 313.625,
+          "p50_ms": 3.245929,
+          "measured_queries": 2510,
+          "matched_prefix": 2046,
+          "means": {
+            "total_ms": 3.1727678680351907,
+            "search_ms": 3.0207279794721407,
+            "search_cpu_ms": 3.022085063538612,
+            "allocation_ms": 0.004583819159335288,
+            "head_ms": 0.3144744633431085,
+            "disk_ms": 2.6991515552297165,
+            "finalization_ms": 0.0005785136852394917,
+            "workspace_get_ms": 8.703176930596286e-05,
+            "workspace_init_ms": 0.0001839437927663734,
+            "setup_ms": 0.022332670087976538,
+            "multiget_ms": 1.283978052297165,
+            "posting_loop_ms": 1.3830714667644184,
+            "reported_comp_ms": 1.3138763440860215,
+            "outside_ms": 0.15203988856304984
+          },
+          "fresh_workspaces": 0,
+          "distinct_workspaces": 1,
+          "distinct_head_workspaces": 1,
+          "search_threads": 16,
+          "cpus": [
+            2
+          ]
+        }
+      ],
+      "median_qps": 313.75,
+      "means": {
+        "total_ms": 3.1490056143695013,
+        "search_ms": 3.0044129517758225,
+        "search_cpu_ms": 3.005737291463017,
+        "allocation_ms": 0.004773254969045291,
+        "head_ms": 0.3191055366568915,
+        "disk_ms": 2.6779727934180513,
+        "finalization_ms": 0.0006111884978820463,
+        "workspace_get_ms": 0.00010708651026392962,
+        "workspace_init_ms": 0.00015158634734441185,
+        "setup_ms": 0.02206404871293581,
+        "multiget_ms": 1.303850899641577,
+        "posting_loop_ms": 1.342021907135875,
+        "reported_comp_ms": 1.2728057999348321,
+        "outside_ms": 0.14459266259367873
+      }
+    }
+  },
+  "validated_requests": 65362,
+  "validation": "All requests successful; raw latency, query trace, RPC joins, index/layer/workspace interval nesting verified. Matched prefixes have identical result ID+distance hashes and identical per-layer scanned-element/logical-page counts."
+}

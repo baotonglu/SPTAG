@@ -1,0 +1,1 @@
+g++ -O3 -mavx2 -fopenmp -std=c++17 evaluation/2026-11-12-pluggable-postings-10k/truth_exact.cpp -o evaluation/2026-11-12-pluggable-postings-10k/validation/truth_exact

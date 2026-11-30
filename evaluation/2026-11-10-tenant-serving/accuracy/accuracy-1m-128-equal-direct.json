@@ -1,0 +1,770 @@
+{
+  "tenant-000": {
+    "queries": 200,
+    "results": 1000,
+    "strict_recall": 1.0,
+    "tolerant_recall": 1.0
+  },
+  "tenant-001": {
+    "queries": 200,
+    "results": 1000,
+    "strict_recall": 1.0,
+    "tolerant_recall": 1.0
+  },
+  "tenant-002": {
+    "queries": 200,
+    "results": 1000,
+    "strict_recall": 1.0,
+    "tolerant_recall": 1.0
+  },
+  "tenant-003": {
+    "queries": 200,
+    "results": 1000,
+    "strict_recall": 0.999,
+    "tolerant_recall": 1.0
+  },
+  "tenant-004": {
+    "queries": 200,
+    "results": 1000,
+    "strict_recall": 1.0,
+    "tolerant_recall": 1.0
+  },
+  "tenant-005": {
+    "queries": 200,
+    "results": 1000,
+    "strict_recall": 1.0,
+    "tolerant_recall": 1.0
+  },
+  "tenant-006": {
+    "queries": 200,
+    "results": 1000,
+    "strict_recall": 0.999,
+    "tolerant_recall": 0.999
+  },
+  "tenant-007": {
+    "queries": 200,
+    "results": 1000,
+    "strict_recall": 1.0,
+    "tolerant_recall": 1.0
+  },
+  "tenant-008": {
+    "queries": 200,
+    "results": 1000,
+    "strict_recall": 0.999,
+    "tolerant_recall": 0.999
+  },
+  "tenant-009": {
+    "queries": 200,
+    "results": 1000,
+    "strict_recall": 1.0,
+    "tolerant_recall": 1.0
+  },
+  "tenant-010": {
+    "queries": 200,
+    "results": 1000,
+    "strict_recall": 0.999,
+    "tolerant_recall": 0.999
+  },
+  "tenant-011": {
+    "queries": 200,
+    "results": 1000,
+    "strict_recall": 1.0,
+    "tolerant_recall": 1.0
+  },
+  "tenant-012": {
+    "queries": 200,
+    "results": 1000,
+    "strict_recall": 1.0,
+    "tolerant_recall": 1.0
+  },
+  "tenant-013": {
+    "queries": 200,
+    "results": 1000,
+    "strict_recall": 1.0,
+    "tolerant_recall": 1.0
+  },
+  "tenant-014": {
+    "queries": 200,
+    "results": 1000,
+    "strict_recall": 1.0,
+    "tolerant_recall": 1.0
+  },
+  "tenant-015": {
+    "queries": 200,
+    "results": 1000,
+    "strict_recall": 0.999,
+    "tolerant_recall": 1.0
+  },
+  "tenant-016": {
+    "queries": 200,
+    "results": 1000,
+    "strict_recall": 1.0,
+    "tolerant_recall": 1.0
+  },
+  "tenant-017": {
+    "queries": 200,
+    "results": 1000,
+    "strict_recall": 1.0,
+    "tolerant_recall": 1.0
+  },
+  "tenant-018": {
+    "queries": 200,
+    "results": 1000,
+    "strict_recall": 1.0,
+    "tolerant_recall": 1.0
+  },
+  "tenant-019": {
+    "queries": 200,
+    "results": 1000,
+    "strict_recall": 1.0,
+    "tolerant_recall": 1.0
+  },
+  "tenant-020": {
+    "queries": 200,
+    "results": 1000,
+    "strict_recall": 1.0,
+    "tolerant_recall": 1.0
+  },
+  "tenant-021": {
+    "queries": 200,
+    "results": 1000,
+    "strict_recall": 1.0,
+    "tolerant_recall": 1.0
+  },
+  "tenant-022": {
+    "queries": 200,
+    "results": 1000,
+    "strict_recall": 0.999,
+    "tolerant_recall": 0.999
+  },
+  "tenant-023": {
+    "queries": 200,
+    "results": 1000,
+    "strict_recall": 0.999,
+    "tolerant_recall": 0.999
+  },
+  "tenant-024": {
+    "queries": 200,
+    "results": 1000,
+    "strict_recall": 1.0,
+    "tolerant_recall": 1.0
+  },
+  "tenant-025": {
+    "queries": 200,
+    "results": 1000,
+    "strict_recall": 0.999,
+    "tolerant_recall": 0.999
+  },
+  "tenant-026": {
+    "queries": 200,
+    "results": 1000,
+    "strict_recall": 1.0,
+    "tolerant_recall": 1.0
+  },
+  "tenant-027": {
+    "queries": 200,
+    "results": 1000,
+    "strict_recall": 0.999,
+    "tolerant_recall": 0.999
+  },
+  "tenant-028": {
+    "queries": 200,
+    "results": 1000,
+    "strict_recall": 1.0,
+    "tolerant_recall": 1.0
+  },
+  "tenant-029": {
+    "queries": 200,
+    "results": 1000,
+    "strict_recall": 0.999,
+    "tolerant_recall": 0.999
+  },
+  "tenant-030": {
+    "queries": 200,
+    "results": 1000,
+    "strict_recall": 1.0,
+    "tolerant_recall": 1.0
+  },
+  "tenant-031": {
+    "queries": 200,
+    "results": 1000,
+    "strict_recall": 0.999,
+    "tolerant_recall": 0.999
+  },
+  "tenant-032": {
+    "queries": 200,
+    "results": 1000,
+    "strict_recall": 1.0,
+    "tolerant_recall": 1.0
+  },
+  "tenant-033": {
+    "queries": 200,
+    "results": 1000,
+    "strict_recall": 1.0,
+    "tolerant_recall": 1.0
+  },
+  "tenant-034": {
+    "queries": 200,
+    "results": 1000,
+    "strict_recall": 1.0,
+    "tolerant_recall": 1.0
+  },
+  "tenant-035": {
+    "queries": 200,
+    "results": 1000,
+    "strict_recall": 1.0,
+    "tolerant_recall": 1.0
+  },
+  "tenant-036": {
+    "queries": 200,
+    "results": 1000,
+    "strict_recall": 1.0,
+    "tolerant_recall": 1.0
+  },
+  "tenant-037": {
+    "queries": 200,
+    "results": 1000,
+    "strict_recall": 1.0,
+    "tolerant_recall": 1.0
+  },
+  "tenant-038": {
+    "queries": 200,
+    "results": 1000,
+    "strict_recall": 1.0,
+    "tolerant_recall": 1.0
+  },
+  "tenant-039": {
+    "queries": 200,
+    "results": 1000,
+    "strict_recall": 1.0,
+    "tolerant_recall": 1.0
+  },
+  "tenant-040": {
+    "queries": 200,
+    "results": 1000,
+    "strict_recall": 1.0,
+    "tolerant_recall": 1.0
+  },
+  "tenant-041": {
+    "queries": 200,
+    "results": 1000,
+    "strict_recall": 1.0,
+    "tolerant_recall": 1.0
+  },
+  "tenant-042": {
+    "queries": 200,
+    "results": 1000,
+    "strict_recall": 0.999,
+    "tolerant_recall": 1.0
+  },
+  "tenant-043": {
+    "queries": 200,
+    "results": 1000,
+    "strict_recall": 1.0,
+    "tolerant_recall": 1.0
+  },
+  "tenant-044": {
+    "queries": 200,
+    "results": 1000,
+    "strict_recall": 1.0,
+    "tolerant_recall": 1.0
+  },
+  "tenant-045": {
+    "queries": 200,
+    "results": 1000,
+    "strict_recall": 0.998,
+    "tolerant_recall": 0.998
+  },
+  "tenant-046": {
+    "queries": 200,
+    "results": 1000,
+    "strict_recall": 0.999,
+    "tolerant_recall": 0.999
+  },
+  "tenant-047": {
+    "queries": 200,
+    "results": 1000,
+    "strict_recall": 1.0,
+    "tolerant_recall": 1.0
+  },
+  "tenant-048": {
+    "queries": 200,
+    "results": 1000,
+    "strict_recall": 1.0,
+    "tolerant_recall": 1.0
+  },
+  "tenant-049": {
+    "queries": 200,
+    "results": 1000,
+    "strict_recall": 1.0,
+    "tolerant_recall": 1.0
+  },
+  "tenant-050": {
+    "queries": 200,
+    "results": 1000,
+    "strict_recall": 1.0,
+    "tolerant_recall": 1.0
+  },
+  "tenant-051": {
+    "queries": 200,
+    "results": 1000,
+    "strict_recall": 1.0,
+    "tolerant_recall": 1.0
+  },
+  "tenant-052": {
+    "queries": 200,
+    "results": 1000,
+    "strict_recall": 1.0,
+    "tolerant_recall": 1.0
+  },
+  "tenant-053": {
+    "queries": 200,
+    "results": 1000,
+    "strict_recall": 0.999,
+    "tolerant_recall": 0.999
+  },
+  "tenant-054": {
+    "queries": 200,
+    "results": 1000,
+    "strict_recall": 1.0,
+    "tolerant_recall": 1.0
+  },
+  "tenant-055": {
+    "queries": 200,
+    "results": 1000,
+    "strict_recall": 0.999,
+    "tolerant_recall": 0.999
+  },
+  "tenant-056": {
+    "queries": 200,
+    "results": 1000,
+    "strict_recall": 1.0,
+    "tolerant_recall": 1.0
+  },
+  "tenant-057": {
+    "queries": 200,
+    "results": 1000,
+    "strict_recall": 1.0,
+    "tolerant_recall": 1.0
+  },
+  "tenant-058": {
+    "queries": 200,
+    "results": 1000,
+    "strict_recall": 1.0,
+    "tolerant_recall": 1.0
+  },
+  "tenant-059": {
+    "queries": 200,
+    "results": 1000,
+    "strict_recall": 0.999,
+    "tolerant_recall": 1.0
+  },
+  "tenant-060": {
+    "queries": 200,
+    "results": 1000,
+    "strict_recall": 1.0,
+    "tolerant_recall": 1.0
+  },
+  "tenant-061": {
+    "queries": 200,
+    "results": 1000,
+    "strict_recall": 0.999,
+    "tolerant_recall": 0.999
+  },
+  "tenant-062": {
+    "queries": 200,
+    "results": 1000,
+    "strict_recall": 0.999,
+    "tolerant_recall": 0.999
+  },
+  "tenant-063": {
+    "queries": 200,
+    "results": 1000,
+    "strict_recall": 1.0,
+    "tolerant_recall": 1.0
+  },
+  "tenant-064": {
+    "queries": 200,
+    "results": 1000,
+    "strict_recall": 1.0,
+    "tolerant_recall": 1.0
+  },
+  "tenant-065": {
+    "queries": 200,
+    "results": 1000,
+    "strict_recall": 1.0,
+    "tolerant_recall": 1.0
+  },
+  "tenant-066": {
+    "queries": 200,
+    "results": 1000,
+    "strict_recall": 1.0,
+    "tolerant_recall": 1.0
+  },
+  "tenant-067": {
+    "queries": 200,
+    "results": 1000,
+    "strict_recall": 1.0,
+    "tolerant_recall": 1.0
+  },
+  "tenant-068": {
+    "queries": 200,
+    "results": 1000,
+    "strict_recall": 1.0,
+    "tolerant_recall": 1.0
+  },
+  "tenant-069": {
+    "queries": 200,
+    "results": 1000,
+    "strict_recall": 0.999,
+    "tolerant_recall": 0.999
+  },
+  "tenant-070": {
+    "queries": 200,
+    "results": 1000,
+    "strict_recall": 1.0,
+    "tolerant_recall": 1.0
+  },
+  "tenant-071": {
+    "queries": 200,
+    "results": 1000,
+    "strict_recall": 1.0,
+    "tolerant_recall": 1.0
+  },
+  "tenant-072": {
+    "queries": 200,
+    "results": 1000,
+    "strict_recall": 1.0,
+    "tolerant_recall": 1.0
+  },
+  "tenant-073": {
+    "queries": 200,
+    "results": 1000,
+    "strict_recall": 1.0,
+    "tolerant_recall": 1.0
+  },
+  "tenant-074": {
+    "queries": 200,
+    "results": 1000,
+    "strict_recall": 1.0,
+    "tolerant_recall": 1.0
+  },
+  "tenant-075": {
+    "queries": 200,
+    "results": 1000,
+    "strict_recall": 1.0,
+    "tolerant_recall": 1.0
+  },
+  "tenant-076": {
+    "queries": 200,
+    "results": 1000,
+    "strict_recall": 1.0,
+    "tolerant_recall": 1.0
+  },
+  "tenant-077": {
+    "queries": 200,
+    "results": 1000,
+    "strict_recall": 1.0,
+    "tolerant_recall": 1.0
+  },
+  "tenant-078": {
+    "queries": 200,
+    "results": 1000,
+    "strict_recall": 1.0,
+    "tolerant_recall": 1.0
+  },
+  "tenant-079": {
+    "queries": 200,
+    "results": 1000,
+    "strict_recall": 1.0,
+    "tolerant_recall": 1.0
+  },
+  "tenant-080": {
+    "queries": 200,
+    "results": 1000,
+    "strict_recall": 1.0,
+    "tolerant_recall": 1.0
+  },
+  "tenant-081": {
+    "queries": 200,
+    "results": 1000,
+    "strict_recall": 1.0,
+    "tolerant_recall": 1.0
+  },
+  "tenant-082": {
+    "queries": 200,
+    "results": 1000,
+    "strict_recall": 1.0,
+    "tolerant_recall": 1.0
+  },
+  "tenant-083": {
+    "queries": 200,
+    "results": 1000,
+    "strict_recall": 1.0,
+    "tolerant_recall": 1.0
+  },
+  "tenant-084": {
+    "queries": 200,
+    "results": 1000,
+    "strict_recall": 0.999,
+    "tolerant_recall": 0.999
+  },
+  "tenant-085": {
+    "queries": 200,
+    "results": 1000,
+    "strict_recall": 1.0,
+    "tolerant_recall": 1.0
+  },
+  "tenant-086": {
+    "queries": 200,
+    "results": 1000,
+    "strict_recall": 1.0,
+    "tolerant_recall": 1.0
+  },
+  "tenant-087": {
+    "queries": 200,
+    "results": 1000,
+    "strict_recall": 1.0,
+    "tolerant_recall": 1.0
+  },
+  "tenant-088": {
+    "queries": 200,
+    "results": 1000,
+    "strict_recall": 0.999,
+    "tolerant_recall": 0.999
+  },
+  "tenant-089": {
+    "queries": 200,
+    "results": 1000,
+    "strict_recall": 1.0,
+    "tolerant_recall": 1.0
+  },
+  "tenant-090": {
+    "queries": 200,
+    "results": 1000,
+    "strict_recall": 0.999,
+    "tolerant_recall": 0.999
+  },
+  "tenant-091": {
+    "queries": 200,
+    "results": 1000,
+    "strict_recall": 1.0,
+    "tolerant_recall": 1.0
+  },
+  "tenant-092": {
+    "queries": 200,
+    "results": 1000,
+    "strict_recall": 1.0,
+    "tolerant_recall": 1.0
+  },
+  "tenant-093": {
+    "queries": 200,
+    "results": 1000,
+    "strict_recall": 1.0,
+    "tolerant_recall": 1.0
+  },
+  "tenant-094": {
+    "queries": 200,
+    "results": 1000,
+    "strict_recall": 1.0,
+    "tolerant_recall": 1.0
+  },
+  "tenant-095": {
+    "queries": 200,
+    "results": 1000,
+    "strict_recall": 1.0,
+    "tolerant_recall": 1.0
+  },
+  "tenant-096": {
+    "queries": 200,
+    "results": 1000,
+    "strict_recall": 1.0,
+    "tolerant_recall": 1.0
+  },
+  "tenant-097": {
+    "queries": 200,
+    "results": 1000,
+    "strict_recall": 1.0,
+    "tolerant_recall": 1.0
+  },
+  "tenant-098": {
+    "queries": 200,
+    "results": 1000,
+    "strict_recall": 1.0,
+    "tolerant_recall": 1.0
+  },
+  "tenant-099": {
+    "queries": 200,
+    "results": 1000,
+    "strict_recall": 1.0,
+    "tolerant_recall": 1.0
+  },
+  "tenant-100": {
+    "queries": 200,
+    "results": 1000,
+    "strict_recall": 1.0,
+    "tolerant_recall": 1.0
+  },
+  "tenant-101": {
+    "queries": 200,
+    "results": 1000,
+    "strict_recall": 1.0,
+    "tolerant_recall": 1.0
+  },
+  "tenant-102": {
+    "queries": 200,
+    "results": 1000,
+    "strict_recall": 1.0,
+    "tolerant_recall": 1.0
+  },
+  "tenant-103": {
+    "queries": 200,
+    "results": 1000,
+    "strict_recall": 1.0,
+    "tolerant_recall": 1.0
+  },
+  "tenant-104": {
+    "queries": 200,
+    "results": 1000,
+    "strict_recall": 1.0,
+    "tolerant_recall": 1.0
+  },
+  "tenant-105": {
+    "queries": 200,
+    "results": 1000,
+    "strict_recall": 0.999,
+    "tolerant_recall": 0.999
+  },
+  "tenant-106": {
+    "queries": 200,
+    "results": 1000,
+    "strict_recall": 1.0,
+    "tolerant_recall": 1.0
+  },
+  "tenant-107": {
+    "queries": 200,
+    "results": 1000,
+    "strict_recall": 1.0,
+    "tolerant_recall": 1.0
+  },
+  "tenant-108": {
+    "queries": 200,
+    "results": 1000,
+    "strict_recall": 1.0,
+    "tolerant_recall": 1.0
+  },
+  "tenant-109": {
+    "queries": 200,
+    "results": 1000,
+    "strict_recall": 1.0,
+    "tolerant_recall": 1.0
+  },
+  "tenant-110": {
+    "queries": 200,
+    "results": 1000,
+    "strict_recall": 1.0,
+    "tolerant_recall": 1.0
+  },
+  "tenant-111": {
+    "queries": 200,
+    "results": 1000,
+    "strict_recall": 1.0,
+    "tolerant_recall": 1.0
+  },
+  "tenant-112": {
+    "queries": 200,
+    "results": 1000,
+    "strict_recall": 1.0,
+    "tolerant_recall": 1.0
+  },
+  "tenant-113": {
+    "queries": 200,
+    "results": 1000,
+    "strict_recall": 0.999,
+    "tolerant_recall": 0.999
+  },
+  "tenant-114": {
+    "queries": 200,
+    "results": 1000,
+    "strict_recall": 0.999,
+    "tolerant_recall": 0.999
+  },
+  "tenant-115": {
+    "queries": 200,
+    "results": 1000,
+    "strict_recall": 1.0,
+    "tolerant_recall": 1.0
+  },
+  "tenant-116": {
+    "queries": 200,
+    "results": 1000,
+    "strict_recall": 1.0,
+    "tolerant_recall": 1.0
+  },
+  "tenant-117": {
+    "queries": 200,
+    "results": 1000,
+    "strict_recall": 1.0,
+    "tolerant_recall": 1.0
+  },
+  "tenant-118": {
+    "queries": 200,
+    "results": 1000,
+    "strict_recall": 1.0,
+    "tolerant_recall": 1.0
+  },
+  "tenant-119": {
+    "queries": 200,
+    "results": 1000,
+    "strict_recall": 1.0,
+    "tolerant_recall": 1.0
+  },
+  "tenant-120": {
+    "queries": 200,
+    "results": 1000,
+    "strict_recall": 1.0,
+    "tolerant_recall": 1.0
+  },
+  "tenant-121": {
+    "queries": 200,
+    "results": 1000,
+    "strict_recall": 0.999,
+    "tolerant_recall": 0.999
+  },
+  "tenant-122": {
+    "queries": 200,
+    "results": 1000,
+    "strict_recall": 0.999,
+    "tolerant_recall": 1.0
+  },
+  "tenant-123": {
+    "queries": 200,
+    "results": 1000,
+    "strict_recall": 0.998,
+    "tolerant_recall": 0.998
+  },
+  "tenant-124": {
+    "queries": 200,
+    "results": 1000,
+    "strict_recall": 1.0,
+    "tolerant_recall": 1.0
+  },
+  "tenant-125": {
+    "queries": 200,
+    "results": 1000,
+    "strict_recall": 1.0,
+    "tolerant_recall": 1.0
+  },
+  "tenant-126": {
+    "queries": 200,
+    "results": 1000,
+    "strict_recall": 1.0,
+    "tolerant_recall": 1.0
+  },
+  "tenant-127": {
+    "queries": 200,
+    "results": 1000,
+    "strict_recall": 1.0,
+    "tolerant_recall": 1.0
+  }
+}

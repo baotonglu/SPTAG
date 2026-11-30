@@ -1,0 +1,12 @@
+{
+  "1": {
+    "logical_bytes": 1204667982,
+    "postings": 240479,
+    "tenants": 1
+  },
+  "32": {
+    "logical_bytes": 1176701274,
+    "postings": 242207,
+    "tenants": 32
+  }
+}

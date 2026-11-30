@@ -1,0 +1,274 @@
+{
+  "modes": {
+    "rocksdb": {
+      "windows": [
+        {
+          "threads": 16.0,
+          "seconds": 30.0,
+          "completed": 65920.0,
+          "errors": 0.0,
+          "qps": 2197.333333,
+          "p50_ms": 7.011153,
+          "p95_ms": 11.553206,
+          "p99_ms": 13.43758,
+          "elapsed_with_drain_s": 30.01307876,
+          "cpu_cores": 15.98754649,
+          "peak_rss_kib": 239384.0,
+          "raw_queries_including_drain": 65936,
+          "read_timeout_warnings": 0
+        },
+        {
+          "threads": 16.0,
+          "seconds": 30.0,
+          "completed": 69887.0,
+          "errors": 0.0,
+          "qps": 2329.566667,
+          "p50_ms": 6.700999,
+          "p95_ms": 10.390332,
+          "p99_ms": 11.865979,
+          "elapsed_with_drain_s": 30.01228555,
+          "cpu_cores": 15.98964511,
+          "peak_rss_kib": 239188.0,
+          "raw_queries_including_drain": 69903,
+          "read_timeout_warnings": 0
+        },
+        {
+          "threads": 16.0,
+          "seconds": 30.0,
+          "completed": 65248.0,
+          "errors": 0.0,
+          "qps": 2174.933333,
+          "p50_ms": 7.010814,
+          "p95_ms": 12.002025,
+          "p99_ms": 13.994688,
+          "elapsed_with_drain_s": 30.01381808,
+          "cpu_cores": 15.9891993,
+          "peak_rss_kib": 239044.0,
+          "raw_queries_including_drain": 65264,
+          "read_timeout_warnings": 0
+        }
+      ],
+      "median": {
+        "threads": 16.0,
+        "seconds": 30.0,
+        "completed": 65920.0,
+        "errors": 0.0,
+        "qps": 2197.333333,
+        "p50_ms": 7.010814,
+        "p95_ms": 11.553206,
+        "p99_ms": 13.43758,
+        "elapsed_with_drain_s": 30.01307876,
+        "cpu_cores": 15.9891993,
+        "peak_rss_kib": 239188.0,
+        "raw_queries_including_drain": 65936,
+        "read_timeout_warnings": 0
+      }
+    },
+    "fileio": {
+      "windows": [
+        {
+          "threads": 16.0,
+          "seconds": 30.0,
+          "completed": 7426.0,
+          "errors": 0.0,
+          "qps": 247.5333333,
+          "p50_ms": 52.857746,
+          "p95_ms": 104.030373,
+          "p99_ms": 108.691998,
+          "elapsed_with_drain_s": 30.08958504,
+          "cpu_cores": 2.476120389,
+          "peak_rss_kib": 272168.0,
+          "raw_queries_including_drain": 7442,
+          "read_timeout_warnings": 1577
+        },
+        {
+          "threads": 16.0,
+          "seconds": 30.0,
+          "completed": 7365.0,
+          "errors": 0.0,
+          "qps": 245.5,
+          "p50_ms": 52.651017,
+          "p95_ms": 105.100177,
+          "p99_ms": 110.691469,
+          "elapsed_with_drain_s": 30.01717163,
+          "cpu_cores": 2.472388935,
+          "peak_rss_kib": 272232.0,
+          "raw_queries_including_drain": 7381,
+          "read_timeout_warnings": 1630
+        },
+        {
+          "threads": 16.0,
+          "seconds": 30.0,
+          "completed": 7429.0,
+          "errors": 0.0,
+          "qps": 247.6333333,
+          "p50_ms": 52.813176,
+          "p95_ms": 104.81143,
+          "p99_ms": 109.504089,
+          "elapsed_with_drain_s": 30.01480035,
+          "cpu_cores": 2.466450256,
+          "peak_rss_kib": 272556.0,
+          "raw_queries_including_drain": 7445,
+          "read_timeout_warnings": 1642
+        }
+      ],
+      "median": {
+        "threads": 16.0,
+        "seconds": 30.0,
+        "completed": 7426.0,
+        "errors": 0.0,
+        "qps": 247.5333333,
+        "p50_ms": 52.813176,
+        "p95_ms": 104.81143,
+        "p99_ms": 109.504089,
+        "elapsed_with_drain_s": 30.01717163,
+        "cpu_cores": 2.472388935,
+        "peak_rss_kib": 272232.0,
+        "raw_queries_including_drain": 7442,
+        "read_timeout_warnings": 1630
+      }
+    },
+    "direct": {
+      "windows": [
+        {
+          "threads": 16.0,
+          "seconds": 30.0,
+          "completed": 72024.0,
+          "errors": 0.0,
+          "qps": 2400.8,
+          "p50_ms": 6.212468,
+          "p95_ms": 11.210081,
+          "p99_ms": 13.075173,
+          "elapsed_with_drain_s": 30.00545363,
+          "cpu_cores": 15.9629215,
+          "peak_rss_kib": 1474240.0,
+          "raw_queries_including_drain": 72040,
+          "read_timeout_warnings": 0
+        },
+        {
+          "threads": 16.0,
+          "seconds": 30.0,
+          "completed": 70769.0,
+          "errors": 0.0,
+          "qps": 2358.966667,
+          "p50_ms": 6.338877,
+          "p95_ms": 11.399853,
+          "p99_ms": 13.257329,
+          "elapsed_with_drain_s": 30.00720658,
+          "cpu_cores": 15.96939341,
+          "peak_rss_kib": 1474192.0,
+          "raw_queries_including_drain": 70785,
+          "read_timeout_warnings": 0
+        },
+        {
+          "threads": 16.0,
+          "seconds": 30.0,
+          "completed": 71130.0,
+          "errors": 0.0,
+          "qps": 2371.0,
+          "p50_ms": 6.416292,
+          "p95_ms": 10.795093,
+          "p99_ms": 12.498102,
+          "elapsed_with_drain_s": 30.00642627,
+          "cpu_cores": 15.96486811,
+          "peak_rss_kib": 1476460.0,
+          "raw_queries_including_drain": 71146,
+          "read_timeout_warnings": 0
+        }
+      ],
+      "median": {
+        "threads": 16.0,
+        "seconds": 30.0,
+        "completed": 71130.0,
+        "errors": 0.0,
+        "qps": 2371.0,
+        "p50_ms": 6.338877,
+        "p95_ms": 11.210081,
+        "p99_ms": 13.075173,
+        "elapsed_with_drain_s": 30.00642627,
+        "cpu_cores": 15.96486811,
+        "peak_rss_kib": 1474240.0,
+        "raw_queries_including_drain": 71146,
+        "read_timeout_warnings": 0
+      }
+    },
+    "manager": {
+      "windows": [
+        {
+          "threads": 16.0,
+          "seconds": 30.0,
+          "completed": 70712.0,
+          "errors": 0.0,
+          "qps": 2357.066667,
+          "p50_ms": 6.329639,
+          "p95_ms": 11.430308,
+          "p99_ms": 13.300959,
+          "elapsed_with_drain_s": 30.00537349,
+          "cpu_cores": 15.96259181,
+          "peak_rss_kib": 1489440.0,
+          "raw_queries_including_drain": 70728,
+          "read_timeout_warnings": 0
+        },
+        {
+          "threads": 16.0,
+          "seconds": 30.0,
+          "completed": 65710.0,
+          "errors": 0.0,
+          "qps": 2190.333333,
+          "p50_ms": 7.057439,
+          "p95_ms": 11.74557,
+          "p99_ms": 13.773645,
+          "elapsed_with_drain_s": 30.00670791,
+          "cpu_cores": 15.96943478,
+          "peak_rss_kib": 1488048.0,
+          "raw_queries_including_drain": 65726,
+          "read_timeout_warnings": 0
+        },
+        {
+          "threads": 16.0,
+          "seconds": 30.0,
+          "completed": 69308.0,
+          "errors": 0.0,
+          "qps": 2310.266667,
+          "p50_ms": 6.688947,
+          "p95_ms": 10.851649,
+          "p99_ms": 12.618627,
+          "elapsed_with_drain_s": 30.00584203,
+          "cpu_cores": 15.95486847,
+          "peak_rss_kib": 1489296.0,
+          "raw_queries_including_drain": 69324,
+          "read_timeout_warnings": 0
+        }
+      ],
+      "median": {
+        "threads": 16.0,
+        "seconds": 30.0,
+        "completed": 69308.0,
+        "errors": 0.0,
+        "qps": 2310.266667,
+        "p50_ms": 6.688947,
+        "p95_ms": 11.430308,
+        "p99_ms": 13.300959,
+        "elapsed_with_drain_s": 30.00584203,
+        "cpu_cores": 15.96259181,
+        "peak_rss_kib": 1489296.0,
+        "raw_queries_including_drain": 69324,
+        "read_timeout_warnings": 0
+      }
+    }
+  },
+  "validation": {
+    "verified_timed_request_rows": 643120,
+    "full_accuracy_queries_per_path": 10000,
+    "full_accuracy_rows_per_path": 50000,
+    "concurrent_queries_per_path": 8000,
+    "concurrent_rows_per_path": 40000,
+    "four_paths_exact_results_equal": true,
+    "historical_first200_results_equal": true,
+    "accuracy_sha256": "9995577cc84f39994be20f2b85a46517ab1377838a628af49601a42d3f668a57",
+    "concurrent_results_sha256": "688f2e14e5581d56c671be0dc6b0fd86a24efcd59a0c65e8cbefbd4a6222379a",
+    "unique_postings": 240479,
+    "posting_bytes": 1204667982
+  },
+  "interpretation": "Native pre-tenant backends versus historical pre-workspace-optimization shared paths on the same logical index. Overall-path comparisons, not a pure shared/private DB ablation. FILEIO uses native O_DIRECT with CacheSizeGB=0; RocksDB uses buffered reads and a 3GiB block cache. Repacking changes physical storage layout, not graph/posting contents."
+}

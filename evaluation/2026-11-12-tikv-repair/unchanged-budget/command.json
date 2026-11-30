@@ -1,0 +1,22 @@
+{
+  "argv": [
+    "nice",
+    "-n",
+    "10",
+    "taskset",
+    "-c",
+    "0-15",
+    "/home/baotonglu/SPTAG/Release/postingbackendperf",
+    "run10k",
+    "direct",
+    "/datadisk/sptag-backends-bdc176fc/sift10m-all-20261112/frozen-tikv-1",
+    "/datadisk/sptag-backends-bdc176fc/sift10m-all-20261112/queries-10000.u8bin",
+    "/datadisk/sptag-backends-bdc176fc/tikv-repair-unchanged-budget",
+    "tikv",
+    "127.0.0.1:35391",
+    "sptag/sift10m-all-20261112/"
+  ],
+  "binary_sha256": "9460517d510672f21f9c3e065ad68fe9672df4f5caa47666e2506326faf35afa",
+  "started": 1794503417.7415068,
+  "source_sha256": "6f2176d7c55f3d706af67ea337eae536509e4c26c07af947d44304db2fd8edd0"
+}

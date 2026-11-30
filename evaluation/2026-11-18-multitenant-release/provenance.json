@@ -1,0 +1,76 @@
+{
+  "base": "196d1e581489785ba23f88a760a6d6e09b5f909c",
+  "runtime_commit": "e0b10e0e",
+  "benchmark_commit": "bcb77b4df95395e1471a74f9b9360391c1c26349",
+  "sha256": {
+    "candidate/Release/postingbackendperf": "7dec4cbc4edbc5f51890b232cd12a8b4e40ed88e7278fe4d51a516d28f2cdc33",
+    "candidate/Release/tenantperf": "1ca2c2edc98d16e07688307e96f6630a06c4f7e70cd73ad9eb1578358e826b52",
+    "candidate/Release/libSPTAGLibStatic.a": "c53007f67d607d0a5657a169cef2aa36ac56ae237475e19a3198c8d0929d7424",
+    "nativebench": "54d05db2dbce2a7ed08453906a14422f33dc1ecbceca94d2b16c2a49e2c85e84",
+    "native/Release/libSPTAGLibStatic.a": "15fe79e46381bafa722b48eae75a66f997792d793d13f085a37806682bbd55f9",
+    "candidate/Test/posting_backend_perf.cpp": "63009b3c5f65ad59ddd35b4e674a913c01c57437f72a5e010de6b73d1ca45cc8",
+    "candidate/Test/tenant_perf.cpp": "4a73042143e5789a64a198236584255dbc39c3168f5a995baa3bee2e332183fc",
+    "candidate/Test/tenant_sift1m.ini": "13c1cb8dca924dfa5cf9e8d0a6da5728f5ea9161ffc234c62bf3844b46f7fd7a",
+    "release-base-compatibility.patch": "8cef6901a5db3e339402f3032779cab429bd3f8df08f07d6bc82bb26531763fe"
+  },
+  "kernel": "7.0.0-1017-azure",
+  "architecture": "x86_64",
+  "compiler": "c++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+  "cmake": "cmake version 3.28.3",
+  "shared_host": true,
+  "timed_data_device": "NVMe",
+  "host_cache_drop": false,
+  "bucket_or_datablock_tuning": false,
+  "no_remote_git_operations": true,
+  "matrix_protocol": {
+    "expected": 117,
+    "completed": 117,
+    "repeats": 3,
+    "measured_operations": 2048,
+    "distinct_queries": 200,
+    "workers": 16
+  },
+  "native_protocol": {
+    "timing_processes": 18,
+    "separate_accuracy_processes": 18,
+    "workers": 16,
+    "warmup_seconds": 5,
+    "measured_seconds": 15,
+    "queries": 10000
+  },
+  "retained_infrastructure_attempt": {
+    "reason": "TiKV repeat1 listener bind failed before child execution",
+    "unexecuted_seats": 13,
+    "preserved": true,
+    "recovery": "first actual measurements on new owned ports; no measured attempt retried"
+  },
+  "supplemental_rss_diagnostic": {
+    "excluded_from_formal_timings": true,
+    "columns": [
+      "phase",
+      "head_allocated",
+      "head_reserved",
+      "block_cache_bytes",
+      "memtable_bytes",
+      "maxrss_kib"
+    ],
+    "rows": [
+      [
+        "opened",
+        "0",
+        "0",
+        "16915328",
+        "16384",
+        "204396"
+      ],
+      [
+        "after_reads",
+        "133113202",
+        "0",
+        "1267346656",
+        "16384",
+        "1678972"
+      ]
+    ]
+  }
+}

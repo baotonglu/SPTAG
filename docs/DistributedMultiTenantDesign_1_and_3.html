@@ -1,0 +1,980 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>分布式 Multi-Tenant SPANN 深度图解：核心演进点 (1) 与 (3)</title>
+  <style>
+    :root {
+      --ink: #152b32;
+      --muted: #5c7178;
+      --paper: #f3f6f5;
+      --card: #ffffff;
+      --line: #d6e2df;
+      --teal: #0f766e;
+      --teal-soft: #e6f5f2;
+      --blue: #1d5fa7;
+      --blue-soft: #e8f1fb;
+      --amber: #b45309;
+      --amber-soft: #fef3c7;
+      --red: #b91c1c;
+      --red-soft: #fee2e2;
+      --purple: #6d28d9;
+      --purple-soft: #f3e8ff;
+      --rail-bg: #133538;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 24px; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font: 14.5px/1.68 system-ui, -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    }
+    code, pre {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12.8px;
+    }
+    .rail {
+      position: fixed;
+      inset: 0 auto 0 0;
+      width: 246px;
+      padding: 26px 20px;
+      background: var(--rail-bg);
+      color: #ecf5f3;
+      display: flex;
+      flex-direction: column;
+      z-index: 10;
+    }
+    .brand {
+      font-size: 16px;
+      font-weight: 750;
+      letter-spacing: 0.4px;
+      line-height: 1.35;
+      margin-bottom: 8px;
+    }
+    .rail-sub {
+      color: #a3c2bc;
+      font-size: 12px;
+      margin: 0 0 22px;
+      line-height: 1.5;
+    }
+    nav { display: grid; gap: 6px; }
+    nav a {
+      color: #c5dcd7;
+      text-decoration: none;
+      padding: 9px 11px;
+      border-radius: 8px;
+      font-size: 13px;
+      line-height: 1.4;
+      transition: background 0.15s, color 0.15s;
+    }
+    nav a:hover { background: #234d50; color: #fff; }
+    nav .num {
+      display: inline-block;
+      width: 26px;
+      color: #7fd4c2;
+      font-weight: 700;
+      font-size: 11.5px;
+    }
+    .rail-foot {
+      margin-top: auto;
+      padding-top: 16px;
+      border-top: 1px solid #2d5558;
+      font-size: 12px;
+      color: #9fc0ba;
+    }
+    main {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 32px 36px 64px 282px;
+    }
+    @media (max-width: 960px) {
+      .rail { position: static; width: 100%; }
+      main { padding: 20px 16px 48px; }
+    }
+    .eyebrow {
+      color: var(--teal);
+      font-weight: 750;
+      font-size: 11.5px;
+      letter-spacing: 1.6px;
+      text-transform: uppercase;
+    }
+    h1 {
+      font-size: clamp(24px, 2.8vw, 33px);
+      line-height: 1.28;
+      margin: 6px 0 12px;
+      letter-spacing: -0.5px;
+    }
+    h2 {
+      font-size: 21px;
+      margin: 0 0 10px;
+      letter-spacing: -0.3px;
+    }
+    h3 {
+      font-size: 15.5px;
+      margin: 0 0 8px;
+    }
+    p { margin: 0 0 10px; }
+    .lead {
+      color: var(--muted);
+      font-size: 15px;
+      max-width: 920px;
+      margin-bottom: 24px;
+    }
+    .section-block {
+      margin-top: 38px;
+      padding-top: 8px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 20px 22px;
+      margin-bottom: 16px;
+      box-shadow: 0 2px 6px rgba(18, 45, 48, 0.03);
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+    @media (max-width: 820px) {
+      .grid-2, .grid-3 { grid-template-columns: 1fr; }
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 650;
+    }
+    .b-teal { background: var(--teal-soft); color: var(--teal); }
+    .b-blue { background: var(--blue-soft); color: var(--blue); }
+    .b-amber { background: var(--amber-soft); color: var(--amber); }
+    .b-red { background: var(--red-soft); color: var(--red); }
+    .b-purple { background: var(--purple-soft); color: var(--purple); }
+
+    .callout {
+      border-left: 4px solid var(--teal);
+      background: #f0f9f7;
+      padding: 13px 16px;
+      border-radius: 0 10px 10px 0;
+      margin: 12px 0;
+      font-size: 13.8px;
+    }
+    .callout.warn {
+      border-left-color: var(--amber);
+      background: #fffbeb;
+    }
+    .callout strong { color: #0b4f4a; }
+    .callout.warn strong { color: #92400e; }
+
+    /* Architecture Diagram Boxes */
+    .arch-diagram {
+      background: #f8fbfa;
+      border: 1px dashed #b9ceca;
+      border-radius: 10px;
+      padding: 16px;
+      margin-top: 10px;
+    }
+    .tier-label {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 8px;
+    }
+    .node-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    .node-box {
+      flex: 1 1 170px;
+      background: #fff;
+      border: 1.5px solid #cbd8d5;
+      border-radius: 9px;
+      padding: 10px 12px;
+      font-size: 12.8px;
+      transition: all 0.22s ease;
+    }
+    .node-box .title {
+      font-weight: 700;
+      margin-bottom: 4px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .node-box.active-teal {
+      border-color: var(--teal);
+      background: var(--teal-soft);
+      box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.14);
+    }
+    .node-box.active-amber {
+      border-color: var(--amber);
+      background: var(--amber-soft);
+      box-shadow: 0 0 0 3px rgba(180, 83, 9, 0.14);
+    }
+    .node-box.active-blue {
+      border-color: var(--blue);
+      background: var(--blue-soft);
+      box-shadow: 0 0 0 3px rgba(29, 95, 167, 0.14);
+    }
+    .node-box.dimmed {
+      opacity: 0.48;
+    }
+
+    /* Buttons */
+    .btn-group {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin: 12px 0 16px;
+    }
+    button.tab-btn {
+      font: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 8px;
+      border: 1px solid #bfd0cc;
+      background: #fff;
+      color: var(--ink);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    button.tab-btn:hover { border-color: var(--teal); color: var(--teal); }
+    button.tab-btn.active {
+      background: var(--teal);
+      border-color: var(--teal);
+      color: #fff;
+    }
+
+    /* Step list */
+    .step-list {
+      margin: 12px 0 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 8px;
+    }
+    .step-list li {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 9px 12px;
+      font-size: 13.5px;
+    }
+    .step-idx {
+      min-width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--teal);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 2px;
+    }
+
+    /* Byte layout strip */
+    .byte-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      margin: 10px 0 14px;
+    }
+    .byte-field {
+      padding: 8px 12px;
+      border-radius: 7px;
+      border: 1.5px solid;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12.5px;
+    }
+    .byte-field span {
+      display: block;
+      font-family: system-ui, sans-serif;
+      font-size: 11px;
+      opacity: 0.82;
+      margin-top: 2px;
+    }
+    .bf-prefix { background: #f1f5f9; border-color: #94a3b8; color: #334155; }
+    .bf-part   { background: var(--purple-soft); border-color: var(--purple); color: #4c1d95; font-weight: 700; }
+    .bf-tenant { background: var(--blue-soft); border-color: var(--blue); color: #1e3a8a; }
+    .bf-gen    { background: var(--teal-soft); border-color: var(--teal); color: #115e59; }
+    .bf-level  { background: var(--amber-soft); border-color: var(--amber); color: #78350f; }
+    .bf-post   { background: #fce7f3; border-color: #db2777; color: #831843; }
+
+    /* Partition Simulator Grid */
+    .sim-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      align-items: center;
+      background: #f5f9f8;
+      padding: 12px 16px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      margin-bottom: 14px;
+    }
+    .sim-group {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .sim-group label {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+    select {
+      font: inherit;
+      font-size: 13px;
+      padding: 6px 10px;
+      border-radius: 7px;
+      border: 1px solid #b6c8c4;
+      background: #fff;
+      color: var(--ink);
+    }
+    .cluster-grid {
+      display: grid;
+      grid-template-columns: repeat(8, minmax(0, 1fr));
+      gap: 8px;
+      margin: 14px 0;
+    }
+    @media (max-width: 900px) {
+      .cluster-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+    .part-cell {
+      border: 1.5px solid #cbd8d5;
+      border-radius: 8px;
+      padding: 8px;
+      background: #fff;
+      min-height: 82px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      font-size: 12px;
+      transition: transform 0.15s;
+    }
+    .part-cell.hot {
+      background: #fef2f2;
+      border-color: #dc2626;
+      box-shadow: 0 0 0 2px rgba(220, 38, 38, 0.15);
+    }
+    .part-cell.balanced {
+      background: #ecfdf5;
+      border-color: #0d9488;
+    }
+    .part-cell.local-home {
+      background: #eff6ff;
+      border-color: #2563eb;
+      box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.15);
+    }
+    .dot-bag {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 3px;
+      margin: 5px 0;
+    }
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--teal);
+    }
+    .part-cell.hot .dot { background: #dc2626; }
+    .part-cell.local-home .dot { background: #2563eb; }
+    .metrics-bar {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+    @media (max-width: 760px) {
+      .metrics-bar { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    .metric-box {
+      background: #f8fbfa;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 10px 12px;
+    }
+    .metric-box .k { font-size: 11.5px; color: var(--muted); }
+    .metric-box .v { font-size: 20px; font-weight: 750; margin-top: 2px; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.3px;
+      margin-top: 8px;
+    }
+    th, td {
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
+    }
+    th {
+      background: #f4f8f7;
+      font-weight: 700;
+      color: #264348;
+    }
+  </style>
+</head>
+<body>
+  <aside class="rail">
+    <div class="brand">SPTAG 分布式多租户<br>深度设计图解</div>
+    <p class="rail-sub">聚焦 Proposal 对 PR #475 的第 (1) 与第 (3) 条核心架构演进</p>
+    <nav>
+      <a href="#overview"><span class="num">00</span>全景对比总览</a>
+      <a href="#point1-why"><span class="num">1A</span>为什么单机主控会成为瓶颈</a>
+      <a href="#point1-split"><span class="num">1B</span>TenantManager 拆分为主从双角色</a>
+      <a href="#point1-sim"><span class="num">1C</span>交互演示：四种读写与分裂路径</a>
+      <a href="#point3-why"><span class="num">3A</span>为什么 #475 连续 Key 会出热点</a>
+      <a href="#point3-schema"><span class="num">3B</span>随机打散 Key + 按分区聚合 RPC</a>
+      <a href="#point3-sim"><span class="num">3C</span>交互模拟：16 节点负载与尾延迟</a>
+      <a href="#code-map"><span class="num">04</span>PR #475 代码复用与改造清单</a>
+    </nav>
+    <div class="rail-foot">
+      基线代码：PR <strong>microsoft/SPTAG#475</strong><br>
+      参考方案：<em>ann-tenant.pdf</em>
+    </div>
+  </aside>
+
+  <main>
+    <section id="overview">
+      <div class="eyebrow">Architecture Deep Dive · Implications (1) &amp; (3)</div>
+      <h1>从单机多租户 (#475) 到万亿级分布式多租户</h1>
+      <p class="lead">
+        产品组 Proposal 的目标包络是<strong>“百万级租户数量 + 单租户最高万亿向量 + 单租户 20K QPS / 100K DML/s / P99 &lt; 30ms”</strong>。
+        下面重点拆解最核心的两个问题：<strong>(1) Head 管理层如何从单点独占演进为主从多副本缓存</strong>；
+        <strong>(3) Posting Key 与分片策略如何从连续聚集演进为弹性随机打散 + 批量聚合 RPC</strong>。
+      </p>
+
+      <div class="grid-2">
+        <div class="card">
+          <span class="badge b-teal">演进点 (1) 核心结论</span>
+          <h3 style="margin-top:10px">Head 控制面与数据面解耦（1 Home + N Cache Replicas）</h3>
+          <p>
+            PR #475 的 <code>TenantIndexManager</code> 把“状态权威主节点（Checkpoint/WAL）”和“内存 Head 搜索缓存（LRU + ReadEpoch）”合二为一。
+            分布式下只需拆成<strong>唯一权威的 Tenant Home</strong>与<strong>任意水平扩展的 Follower Head Cache</strong>。
+          </p>
+          <div class="callout" style="margin-bottom:0">
+            <strong>最关键的工程洞察：</strong>99.9% 的向量 Insert <strong>根本不改 Head Index</strong>！Follower 搜完内存 Head 直接写叶分区即可，<strong>完全不经过 Tenant Home</strong>；只有后台 Split/Merge 改质心时才写 Head Oplog。
+          </div>
+        </div>
+
+        <div class="card">
+          <span class="badge b-purple">演进点 (3) 核心结论</span>
+          <h3 style="margin-top:10px">Key 前缀从 <code>&lt;tenant_id, ...&gt;</code> 变为 <code>&lt;partition_id, ...&gt;</code></h3>
+          <p>
+            PR #475 用大端序 <code>&lt;tenant_id, gen, posting_id&gt;</code> 让同租户相邻 Posting 聚在少数 TiKV Region（小集群单机读有利）。
+            但遇到大租户或热点聚类簇时，连续分片会把单台存储节点打死。
+          </p>
+          <div class="callout" style="margin-bottom:0">
+            <strong>最关键的工程洞察：</strong>引入租户级弹性分片宽度 <code>W</code>：<code>partition_id = Hash(tenant, level, posting) % W</code>。小租户 <code>W=1</code> 零网络开销；超大租户 <code>W=全集群</code> 吃满所有节点并行 IOPS，且按节点合并成 1 个 Batch RPC。
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 1 ==================== -->
+    <section id="point1-why" class="section-block">
+      <div class="eyebrow">Part 1 · Head Index Residency &amp; Ownership</div>
+      <h2>1A. 为什么 PR #475 的“单节点独占 Head”在分布式下不够用？</h2>
+
+      <div class="grid-2">
+        <div class="card">
+          <span class="badge b-amber">现状：PR #475（Single-Owner Shared-Storage）</span>
+          <h3 style="margin-top:10px">一个 <code>TenantIndexManager</code> 绑定了三种职责</h3>
+          <ul>
+            <li><strong>职责 ① 内存搜索入口</strong>：持有 <code>ResidentMemory</code>（32 GiB 预算）、整租户 LRU 与 <code>ReadEpoch</code> 无锁读指针。</li>
+            <li><strong>职责 ② 写入与恢复权威</strong>：独占本地 RocksDB <code>StateDB</code> 与 <code>RecoveryDB</code>（记录每次 Add/Delete 日志）。</li>
+            <li><strong>职责 ③ 结构演进执行者</strong>：本地后台线程跑 Split/Reassign，原地修改内存 Head 并写 Checkpoint。</li>
+          </ul>
+          <p style="color:var(--muted);font-size:13px;margin-bottom:0">
+            即便底层挂了分布式 TiKV，<strong>同一时刻也只允许 1 台机器挂载某租户</strong>（否则两台机器各自改内存 Head 会立刻脑裂）。
+          </p>
+        </div>
+
+        <div class="card">
+          <span class="badge b-red">单租户放大后的三大硬瓶颈</span>
+          <h3 style="margin-top:10px">当一个大租户要求 20K QPS + 100K DML/s 时：</h3>
+          <ol>
+            <li><strong>单机 Head CPU 封顶</strong>：搜一次内存 Head（BKT + RNG 图，几千次距离计算）约耗 <code>0.15 ~ 0.4 ms</code> 单核时间；再加 100K DML 每次也要搜 Head 找落点，<strong>1 台 32 核机器最多撑 4K~8K ops/s 就 100% 满载</strong>，达不到 120K（20K+100K）总路由吞吐。</li>
+            <li><strong>本地 RecoveryDB 写放大</strong>：如果 100K DML/s 全往唯一主节点的 Head WAL 里写，单点日志盘与锁竞争直接成为瓶颈。</li>
+            <li><strong>故障切换（Failover）停服时间长</strong>：持有某大租户（例如 2GB Head）的机器一旦宕机，新机器必须从磁盘/远端完整重读 2GB Head + 回放 WAL，期间出现秒级到数十秒级不可用。</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section id="point1-split" class="section-block">
+      <h2>1B. 演进方案：把 <code>TenantIndexManager</code> 拆成“1 个 Home + N 个 Follower Cache”</h2>
+      <div class="card">
+        <p>
+          好消息是：<strong>我们 PR #475 写的内存预算账本（<code>ResidentMemory</code>）、无锁读纪元（<code>ReadEpoch</code>）和快照状态机完全不用推倒重来</strong>！
+          只需要把“谁有资格改 Head”和“谁可以缓存 Head 用来路由”拆成两个运行模式：
+        </p>
+
+        <div class="grid-2" style="margin-top:14px">
+          <div style="border:1.5px solid #2563eb;background:#f8fbff;border-radius:10px;padding:16px">
+            <span class="badge b-blue">角色 A：Tenant Home Role（每租户唯一，Raft 多副本存储分区兼任）</span>
+            <h3 style="margin-top:10px">只管“Head 结构变更”与“权威快照”</h3>
+            <ul style="margin-bottom:0">
+              <li>持久化该租户的 <strong>Head Checkpoint（基准镜像，带 <code>head_lsn</code>）</strong> 与 <strong>Head Oplog（仅记录质心增删改）</strong>。</li>
+              <li><strong>极其轻量</strong>：普通向量 Insert/Delete 直接打到叶 Posting 分区，<strong>不经过 Home</strong>！只有叶分区触发 Split/Merge 需要增删上层质心时，才向 Home 提交一条质心变更。</li>
+              <li>Home 串行分配递增的 <code>head_lsn</code>，每隔一定条数生成新 Head Checkpoint。</li>
+            </ul>
+          </div>
+
+          <div style="border:1.5px solid #0f766e;background:#f4fbf9;border-radius:10px;padding:16px">
+            <span class="badge b-teal">角色 B：Follower Head Cache Role（无状态缓存节点池，1 ~ N 台）</span>
+            <h3 style="margin-top:10px">100% 复用 #475 的 <code>ResidentMemory + LRU + ReadEpoch</code></h3>
+            <ul style="margin-bottom:0">
+              <li><strong>冷加载</strong>：Miss 时从 Home 拉取最新 <code>Head Checkpoint(lsn=K)</code> + <code>Head Oplog(&gt;K)</code> 装入内存。</li>
+              <li><strong>热追尾（Tail Oplog）</strong>：后台异步订阅 Home 的新 <code>head_lsn</code>，应用质心增删并用 <code>ReadEpoch</code> 原子切换，前台读写零停顿。</li>
+              <li><strong>零成本淘汰</strong>：内存满时，LRU 直接 <code>free()</code> 掉冷租户 Head 内存，<strong>不需要刷盘也不需要等锁</strong>（因为它是纯只读副本！）。</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="point1-sim" class="section-block">
+      <h2>1C. 交互式全链路推演：点击查看四种核心操作怎么流转</h2>
+      <div class="card">
+        <p style="color:var(--muted);margin-bottom:6px">点击下方按钮切换场景，观察流量如何在 <strong>Follower Cache 池</strong>、<strong>Tenant Home</strong> 与 <strong>Storage Partitions</strong> 之间流动：</p>
+        <div class="btn-group" id="p1-tabs">
+          <button class="tab-btn active" data-scene="search">① 高并发查询 (20K QPS Search)</button>
+          <button class="tab-btn" data-scene="insert">② 高吞吐写入 (100K DML/s Insert)</button>
+          <button class="tab-btn" data-scene="split">③ 后台分裂同步 (Split &rarr; Head Oplog)</button>
+          <button class="tab-btn" data-scene="evict">④ 小租户冷加载与零 I/O 淘汰</button>
+        </div>
+
+        <div class="arch-diagram" id="p1-diagram"></div>
+        <ul class="step-list" id="p1-steps"></ul>
+        <div class="callout warn" id="p1-note" style="margin-top:14px;margin-bottom:0"></div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 3 ==================== -->
+    <section id="point3-why" class="section-block">
+      <div class="eyebrow">Part 3 · Key Schema, Randomized Placement &amp; Partition Batching</div>
+      <h2>3A. 为什么 PR #475 的大端连续 Key 在小规模赢了 +72%，到万亿级却会翻车？</h2>
+
+      <div class="card">
+        <p>在刚合并的 PR #475 中，我们把 TiKV Posting Key 设计成了<strong>按租户和 Posting ID 严格递增的大端字节序</strong>：</p>
+        <div class="byte-strip">
+          <div class="byte-field bf-prefix">'P' (1B)<span>表类型前缀</span></div>
+          <div class="byte-field bf-tenant">BigEndian64(tenant_id) (8B)<span>第 1 排序维：同租户严格连续</span></div>
+          <div class="byte-field bf-gen">BigEndian64(generation) (8B)<span>第 2 排序维：索引代数</span></div>
+          <div class="byte-field bf-post">BigEndian32(posting_id) (4B)<span>第 3 排序维：相邻 ID 紧挨</span></div>
+        </div>
+
+        <div class="grid-2">
+          <div style="background:#f0fdf4;border:1px solid #bbf7d0;border-radius:9px;padding:14px">
+            <h3 style="color:#166534">为什么在 1M 单租户 3 节点 TiKV 测试里快了 +72.1%？</h3>
+            <p style="margin-bottom:0;font-size:13.5px">
+              在 100 万向量的小实验里，整个索引只有约 1.2GB。大端序让相近的 <code>posting_id</code> 落在同一个 Raft Region 里，客户端一次 <code>RawBatchGet</code> 拆出的 RPC 包更少，所以赢了原版小端序。
+            </p>
+          </div>
+          <div style="background:#fef2f2;border:1px solid #fecaca;border-radius:9px;padding:14px">
+            <h3 style="color:#991b1b">为什么放到 100 节点分布式集群 + 大租户下会出大问题？</h3>
+            <ul style="margin-bottom:0;font-size:13.5px;padding-left:18px">
+              <li><strong>租户级偏斜（Tenant Skew）</strong>：假设某大客户占当前流量的 60%，按 <code>tenant_id</code> 连续存放意味着只有持有该租户键区间的几台机器 100% 满载，其余 90 台机器空转。</li>
+              <li><strong>向量空间局部性热点（Semantic Skew）</strong>：同一父聚类切出的子聚类 <code>posting_id</code> 往往相邻；当业务出现热点话题查询时，选出的 64 个候选 Posting 会扎堆落在同一台机器的同一个 SSD 上，失去多机并行 I/O！</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="point3-schema" class="section-block">
+      <h2>3B. 分布式新 Key Schema：确定性伪随机分片 + 按节点聚合 Batch RPC</h2>
+
+      <div class="card">
+        <h3>第一步：把“伪随机算出的 <code>partition_id</code>”提到物理 Key 的最前面</h3>
+        <div class="byte-strip">
+          <div class="byte-field bf-part">BigEndian16(partition_id) (2B)<span>第 1 排序维！决定落在哪台存储分区</span></div>
+          <div class="byte-field bf-tenant">BigEndian64(tenant_id) (8B)<span>租户隔离命名空间</span></div>
+          <div class="byte-field bf-gen">BigEndian64(generation) (8B)<span>代数隔离</span></div>
+          <div class="byte-field bf-level">UInt8(level) (1B)<span>L3 / L2 / L1 层级</span></div>
+          <div class="byte-field bf-post">BigEndian32(posting_id) (4B)<span>质心 / Posting 编号</span></div>
+        </div>
+
+        <pre style="background:#172a2e;color:#e6f4f1;padding:14px 16px;border-radius:9px;overflow-x:auto;margin:12px 0">// 零路由表开销的确定性弹性映射（所有 Head Cache 节点纯内存 O(1) 计算，无需查 PD！）
+// W = tenant.placement_width（小租户 W=1 留在本机；中租户 W=4；万亿大租户 W=P 铺满全集群）
+uint32_t slot         = MixHash64(tenant_id, level, posting_id) % tenant.placement_width;
+uint16_t partition_id = (HomePartition(tenant_id) + PermuteSlot(tenant_id, slot)) % total_partitions;</pre>
+
+        <div class="grid-3" style="margin-top:14px">
+          <div style="border:1px solid var(--line);border-radius:9px;padding:13px">
+            <span class="badge b-purple">优势 1：彻底消灭热点</span>
+            <p style="margin-top:8px;margin-bottom:0;font-size:13.3px">
+              <code>MixHash64</code> 打断了向量语义相近性与物理存储节点的关联。哪怕 1 万个并发查询全在搜同一个热门聚类簇，64 个候选 Posting 也会像洗牌一样均匀摊到所有存储节点。
+            </p>
+          </div>
+          <div style="border:1px solid var(--line);border-radius:9px;padding:13px">
+            <span class="badge b-teal">优势 2：按节点合并 Batch RPC</span>
+            <p style="margin-top:8px;margin-bottom:0;font-size:13.3px">
+              Head 选出 64 个候选 <code>posting_id</code> 后，按算出的 <code>partition_id</code> 分组：落在同一分区的 4 个 Posting <strong>合并为 1 次 RPC</strong>，且分区本地算完距离只回传 <code>top-m (id, dist)</code>。
+            </p>
+          </div>
+          <div style="border:1px solid var(--line);border-radius:9px;padding:13px">
+            <span class="badge b-blue">优势 3：弹性宽度 <code>W</code> 兼顾大小租户</span>
+            <p style="margin-top:8px;margin-bottom:0;font-size:13.3px">
+              Proposal 要同时服务百万小租户和万亿大租户：小租户设 <code>W=1</code>，所有 Posting 全在 Home 本地 SSD，<strong>0 跨机 RPC</strong>；租户长大后平滑扩宽 <code>W</code>。
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="point3-sim" class="section-block">
+      <h2>3C. 交互式集群负载模拟器：亲手对比三种分片策略在 16 台存储节点上的表现</h2>
+      <div class="card">
+        <div class="sim-controls">
+          <div class="sim-group">
+            <label for="sim-strategy">选择 Key 与放置策略：</label>
+            <select id="sim-strategy">
+              <option value="range">策略 A：#475 连续前缀 &lt;tenant_id, posting_id&gt;（Range 聚集）</option>
+              <option value="random-all">策略 B：固定全集群随机打散（固定 W = 16 个分区）</option>
+              <option value="elastic" selected>策略 C：弹性宽度随机打散（按租户规模自适应 W = 1 / 4 / 16）★推荐</option>
+            </select>
+          </div>
+          <div class="sim-group">
+            <label for="sim-workload">选择租户规模与查询特征（单次查询选 m = 64 个候选 Posting）：</label>
+            <select id="sim-workload">
+              <option value="huge-skew" selected>场景 1：万亿级大租户 · 热点簇查询（64 个相邻候选 Posting + 20K QPS）</option>
+              <option value="small-tenant">场景 2：50 万向量小租户 · 常规查询（单机即可装下，500 QPS）</option>
+            </select>
+          </div>
+          <button class="tab-btn" id="sim-reroll" style="margin-top:16px">换一批查询样本</button>
+        </div>
+
+        <div id="sim-verdict" class="callout"></div>
+        <div class="cluster-grid" id="sim-grid"></div>
+        <div class="metrics-bar" id="sim-metrics"></div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 4 ==================== -->
+    <section id="code-map" class="section-block">
+      <div class="eyebrow">Actionable Engineering Roadmap</div>
+      <h2>04. 对照我们刚提交的 PR #475：哪些直接复用，哪些需要改造？</h2>
+      <div class="card">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:24%">模块（PR #475 现有实现）</th>
+              <th style="width:16%">复用度评估</th>
+              <th>分布式阶段的具体演进动作</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>ResidentMemory.h</code> &amp;<br><code>ReadEpoch.h</code></td>
+              <td><span class="badge b-teal">100% 原样复用</span></td>
+              <td>不管是 Tenant Home 还是 Follower Head Cache 节点，单机内存预算账本、整租户近似 LRU、无锁读纪元完全一致。Follower 淘汰时甚至更简单（纯内存释放，零刷盘）。</td>
+            </tr>
+            <tr>
+              <td><code>SharedRocksDB.cpp</code> &amp;<br><code>FilePostingBackend.cpp</code></td>
+              <td><span class="badge b-teal">90% 复用为存储节点引擎</span></td>
+              <td>每个 <strong>Storage Partition 节点</strong>本地直接跑这两个高性能本地 Posting 引擎，在上面包一层近数据计算服务 <code>EvalPostingsTopM(query, posting_ids[], m)</code>，替代跨网拉全量原始向量的裸 KV 读。</td>
+            </tr>
+            <tr>
+              <td><code>TenantIndexManager.cpp</code></td>
+              <td><span class="badge b-blue">拆分为双模式</span></td>
+              <td>拆出 <code>HomeCoordinator</code>（管理 Head Checkpoint + Head Oplog 序列号，接收后台 Split 冒泡的质心增量）与 <code>HeadCacheFollower</code>（冷加载 Checkpoint + 异步 Tail Head Oplog 刷新内存 Head）。</td>
+            </tr>
+            <tr>
+              <td>Key 编码函数<br><code>EncodePostingKey(...)</code></td>
+              <td><span class="badge b-purple">升级 Key 布局</span></td>
+              <td>在 Key 最前面加入 <code>BigEndian16(partition_id)</code>，中间加入 <code>UInt8(level)</code>；租户元数据新增 <code>placement_width</code>（默认小租户 <code>1</code>，大租户按容量设为 <code>4 / 16 / P</code>）。</td>
+            </tr>
+            <tr>
+              <td>跨节点一致性（Proposal 留白处）</td>
+              <td><span class="badge b-amber">新增核心协议</span></td>
+              <td>在 Storage Partition 本地被分裂的旧 Posting 上保留短期 <strong>Split Forwarding 元数据</strong>（<code>old_pid &rarr; [child_a, child_b], split_lsn</code>）。当 Follower Cache 拿着落后几百毫秒的旧 Head 查/写到 <code>old_pid</code> 时，存储节点自动透明转发到新子块并附带 <code>min_required_head_lsn</code> 提示，做到<strong>读写永不丢数据、召回不跌落</strong>。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // ==================== PART 1 INTERACTIVE SCENES ====================
+    const scenes = {
+      search: {
+        nodes: {
+          lb: { cls: 'active-teal', tag: '按租户一致性哈希分流' },
+          c1: { cls: 'active-teal', tag: '命中内存 Head · ReadEpoch 无锁搜' },
+          c2: { cls: 'active-teal', tag: '命中内存 Head · ReadEpoch 无锁搜' },
+          c3: { cls: 'active-teal', tag: '命中内存 Head · ReadEpoch 无锁搜' },
+          home: { cls: 'dimmed', tag: '0 控制面压力（完全闲置或仅作普通存储节点）' },
+          s1: { cls: 'active-blue', tag: 'Batch 算本地 Posting 距离 → 回传 top-m' },
+          s2: { cls: 'active-blue', tag: 'Batch 算本地 Posting 距离 → 回传 top-m' }
+        },
+        steps: [
+          'Client 发起 20,000 QPS 查询，路由层将该热门大租户分散打到 3~8 台存有该租户副本的 Follower Head Cache 节点。',
+          '每台 Follower 节点使用我们在 #475 实现的 ReadEpoch 零锁读取内存 Head，选出下一层 m=64 个候选 posting_id。',
+          'Follower 用 MixHash64 本地算出每个 posting_id 所属的 Storage Partition，按分区打包发送近数据计算 RPC。',
+          '各 Storage Partition 在本地 SSD 读取 Posting 并完成 SIMD 距离计算，仅回传几百字节的 top-m (vid, dist)，Follower 归并出最终 Top-K。'
+        ],
+        note: '<strong>为什么解决了单点瓶颈？</strong> Head CPU 开销被 N 台 Follower Cache 节点线性分摊；且全程<strong>零请求触碰 Tenant Home 的控制面</strong>！'
+      },
+      insert: {
+        nodes: {
+          lb: { cls: 'active-teal', tag: '任意发往一台缓存节点' },
+          c1: { cls: 'active-teal', tag: '搜内存 Head + RNG 选 4~8 个叶落点' },
+          c2: { cls: 'dimmed', tag: '无需同步等待' },
+          c3: { cls: 'dimmed', tag: '无需同步等待' },
+          home: { cls: 'dimmed', tag: 'Head 结构未变！0 条 Head Oplog 写入！' },
+          s1: { cls: 'active-amber', tag: '直接追加叶 Posting + 写 VersionMap(v=0)' },
+          s2: { cls: 'active-amber', tag: '直接追加叶 Posting + 写 VersionMap(v=0)' }
+        },
+        steps: [
+          'Client 发起 100,000 ops/sec 向量写入，请求到达任意一台持有该租户 Head 副本的 Follower Cache 节点。',
+          'Follower 像做查询一样搜内存 Head 并逐层向下，在叶层用 SPFresh RNG 规则选出 4~8 个目标叶 Posting。',
+          'Follower 直接将 (vid, vector, version=0) 发送给拥有这几个叶 Posting 的 Storage Partitions 持久化追加（写入分区自身的 WAL）。',
+          '只要叶 Posting 还没涨满触发分裂，上层质心与内存 Head 就完全不变——写入到此直接 ACK 成功，立即可被后续查询搜到（亚秒级 Freshness）！'
+        ],
+        note: '<strong>最容易被误解的关键点：</strong> 在 #475 单机版里每次 Add 都要记主节点 RecoveryDB；但在分布式设计下，<strong>叶数据的持久化和 WAL 下沉到了各个 Storage Partition</strong>，Tenant Home 的 Head Oplog 只记“上层质心结构变化”，频率低了 3~4 个数量级！'
+      },
+      split: {
+        nodes: {
+          lb: { cls: 'dimmed', tag: '前台查询照常无感运行' },
+          c1: { cls: 'active-teal', tag: '异步拉取 lsn=105 → ReadEpoch 无缝切新图' },
+          c2: { cls: 'active-teal', tag: '异步拉取 lsn=105 → ReadEpoch 无缝切新图' },
+          c3: { cls: 'active-amber', tag: '短暂滞后 lsn=104 → 靠存储端 Forwarding 兜底' },
+          home: { cls: 'active-blue', tag: '串行写 Head Oplog(lsn=105)：删旧质心、加新质心' },
+          s1: { cls: 'active-amber', tag: '叶块超长！聚类分裂 P7 → Pa, Pb 并留转发指针' },
+          s2: { cls: 'active-blue', tag: '接收新分裂出的子块 Pb 落盘' }
+        },
+        steps: [
+          'Storage Partition 1 后台检测到叶 Posting P7 超过大小阈值，过滤墓碑与旧版本后聚类分裂为 Pa 和 Pb（按随机哈希写入对应分区），并在本地给 P7 留下短期转发记录 P7 → [Pa, Pb]。',
+          'Storage Partition 1 向该租户的 Tenant Home 提交质心变更请求：删除旧质心 C7，插入新质心 Ca, Cb。',
+          'Tenant Home 串行分配 head_lsn = 105，持久化写入 Head Oplog 并更新主内存 Head（定期合并生成新 Head Checkpoint）。',
+          '各台 Follower Cache 后台增量拉取 lsn=105 更新内存 Head；即使 Cache 3 慢了 50ms 仍拿 lsn=104 路由到 P7，Partition 1 的转发记录也会自动把请求导向 Pa/Pb，绝不丢写或掉召回！'
+        ],
+        note: '<strong>这就是补齐 Proposal 第 7 页留白的核心机制：</strong>“主节点单点串行赋序（Head Oplog） + 存储分区短期转发墓碑（Split Redirect） + 缓存端 ReadEpoch 异步演进”。'
+      },
+      evict: {
+        nodes: {
+          lb: { cls: 'active-blue', tag: '小租户直接路由回它的 Tenant Home' },
+          c1: { cls: 'active-amber', tag: 'ResidentMemory 满！直接 free() 冷租户，0 写盘' },
+          c2: { cls: 'dimmed', tag: '不缓存低频小租户' },
+          c3: { cls: 'dimmed', tag: '不缓存低频小租户' },
+          home: { cls: 'active-teal', tag: '权威保底：随时提供 Checkpoint + 增量 Oplog' },
+          s1: { cls: 'dimmed', tag: '按需读取' },
+          s2: { cls: 'dimmed', tag: '按需读取' }
+        },
+        steps: [
+          '集群中有百万个低频小租户：它们平时根本不需要占外部 Follower Cache 池，流量直接路由到各自的 Tenant Home 本地按需服务（完全退化为 #475 零开销路径）。',
+          '当某台 Follower Cache 节点的 ResidentMemory（如 32 GiB）达到水位线，整租户近似 LRU 选中最久未访问的租户准备淘汰。',
+          '由于 Follower 上的 Head 只是只读路由副本，权威状态在 Tenant Home，因此淘汰只需等待在途 ReadEpoch 读者归零后直接释放内存——零磁盘写入、零 Checkpoint 阻塞！',
+          '若该租户再次变热，任意 Follower 只需从 Home 拉取最新 Head Checkpoint 镜像 + 少量尾部 Head Oplog 即可快速热身恢复。'
+        ],
+        note: '<strong>#475 代码红利：</strong> 我们已经写好的 <code>ResidentAllocator</code> 精确字节统计、预留准入和 <code>ReadEpoch</code> 安全延迟回收，在这里 100% 原封不动发挥作用！'
+      }
+    };
+
+    function renderP1(key) {
+      const s = scenes[key];
+      document.getElementById('p1-diagram').innerHTML = `
+        <div class="tier-label">接入路由层</div>
+        <div class="node-row">
+          <div class="node-box ${s.nodes.lb.cls}">
+            <div class="title"><span>Tenant Router / LB</span></div>
+            <div>${s.nodes.lb.tag}</div>
+          </div>
+        </div>
+        <div class="tier-label">第一层：Head-Index Cache Nodes（无状态弹性缓存池，运行 Follower 模式）</div>
+        <div class="node-row">
+          <div class="node-box ${s.nodes.c1.cls}">
+            <div class="title"><span>Cache Node 1</span><span>Follower</span></div>
+            <div>${s.nodes.c1.tag}</div>
+          </div>
+          <div class="node-box ${s.nodes.c2.cls}">
+            <div class="title"><span>Cache Node 2</span><span>Follower</span></div>
+            <div>${s.nodes.c2.tag}</div>
+          </div>
+          <div class="node-box ${s.nodes.c3.cls}">
+            <div class="title"><span>Cache Node 3</span><span>Follower</span></div>
+            <div>${s.nodes.c3.tag}</div>
+          </div>
+        </div>
+        <div class="tier-label">第二层：Replicated Storage Partitions（有状态存储 + 近数据算距离；其中 1 个兼任 Tenant Home）</div>
+        <div class="node-row" style="margin-bottom:0">
+          <div class="node-box ${s.nodes.home.cls}">
+            <div class="title"><span>Partition A ★ Tenant Home</span><span>Owner</span></div>
+            <div>持有 Head Checkpoint + Head Oplog<br><strong>${s.nodes.home.tag}</strong></div>
+          </div>
+          <div class="node-box ${s.nodes.s1.cls}">
+            <div class="title"><span>Storage Partition B</span><span>Postings</span></div>
+            <div>本地 SharedRocksDB / FILEIO + TopM 算子<br><strong>${s.nodes.s1.tag}</strong></div>
+          </div>
+          <div class="node-box ${s.nodes.s2.cls}">
+            <div class="title"><span>Storage Partition C</span><span>Postings</span></div>
+            <div>本地 SharedRocksDB / FILEIO + TopM 算子<br><strong>${s.nodes.s2.tag}</strong></div>
+          </div>
+        </div>
+      `;
+      document.getElementById('p1-steps').innerHTML = s.steps
+        .map((txt, idx) => `<li><span class="step-idx">${idx + 1}</span><span>${txt}</span></li>`)
+        .join('');
+      document.getElementById('p1-note').innerHTML = s.note;
+    }
+
+    document.querySelectorAll('#p1-tabs .tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#p1-tabs .tab-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        renderP1(btn.dataset.scene);
+      });
+    });
+    renderP1('search');
+
+    // ==================== PART 3 CLUSTER SIMULATOR ====================
+    let seedOffset = 1;
+    function mixHash(x) {
+      let h = (x + seedOffset * 2654435761) >>> 0;
+      h = Math.imul(h ^ (h >>> 16), 0x85ebca6b) >>> 0;
+      h = Math.imul(h ^ (h >>> 13), 0xc2b2ae35) >>> 0;
+      return (h ^ (h >>> 16)) >>> 0;
+    }
+
+    function renderSim() {
+      const strategy = document.getElementById('sim-strategy').value;
+      const workload = document.getElementById('sim-workload').value;
+      const P = 16;
+      const M = 64;
+      const counts = new Array(P).fill(0);
+
+      // Generate M=64 candidate posting placements across P=16 storage partitions
+      if (strategy === 'range') {
+        if (workload === 'small-tenant') {
+          // Small tenant all contiguous in Partition 2
+          counts[2] = M;
+        } else {
+          // Huge tenant, semantic cluster hits adjacent posting IDs spanning only 1~2 range partitions
+          const startPart = (seedOffset * 3) % P;
+          const split = 52 + (seedOffset % 9); // 52..60 out of 64 hit one partition!
+          counts[startPart] = split;
+          counts[(startPart + 1) % P] = M - split;
+        }
+      } else if (strategy === 'random-all') {
+        // W = 16 for everything
+        for (let i = 0; i < M; i++) {
+          const p = mixHash(i * 131 + (workload === 'small-tenant' ? 7 : 991)) % P;
+          counts[p]++;
+        }
+      } else {
+        // Elastic W: W=1 for small tenant (stays on Home Partition 2), W=16 for huge tenant
+        if (workload === 'small-tenant') {
+          counts[2] = M;
+        } else {
+          for (let i = 0; i < M; i++) {
+            const p = mixHash(i * 131 + 991) % P;
+            counts[p]++;
+          }
+        }
+      }
+
+      const maxLoad = Math.max(...counts);
+      const touchedNodes = counts.filter(c => c > 0).length;
+      const isSmallLocal = (workload === 'small-tenant' && counts[2] === M);
+      const rpcCount = isSmallLocal ? 0 : touchedNodes;
+
+      // Estimated single-level latency: local SSD read ~0.22ms per posting on the slowest node + network hop (0.6ms if remote)
+      const estP99 = isSmallLocal
+        ? (2.1).toFixed(1) + ' ms (纯本地)'
+        : (0.8 + maxLoad * 0.35 + (maxLoad > 20 ? 18.0 : 0)).toFixed(1) + ' ms';
+
+      let verdictHtml = '';
+      if (strategy === 'range' && workload === 'huge-skew') {
+        verdictHtml = '<strong>警告（严重热点倾斜）：</strong> 连续前缀 Key 让相邻的 64 个候选 Posting 扎堆压在 <strong>2 台节点</strong>上（单节点要串行读 50+ 个块，叠加 20K QPS 队列堆积，单层延迟飙到 35ms+，4 层直接破百毫秒），其余 14 台机器完全闲置！';
+      } else if (strategy === 'random-all' && workload === 'small-tenant') {
+        verdictHtml = '<strong>注意（小租户过度打散税）：</strong> 这个租户只有 50 万向量，单机本可轻松装下，但固定全集群打散迫使每次查询向 <strong>' + touchedNodes + ' 台机器</strong>发跨网 RPC，白白增加网络扇出开销。';
+      } else if (isSmallLocal) {
+        verdictHtml = '<strong>理想状态（小租户本地闭环）：</strong> 弹性宽度 <code>W = 1</code> 让 50 万向量的小租户 100% 留在自己的 Tenant Home 本地 NVMe 上，<strong>0 次跨机 RPC</strong>，享受与 PR #475 单机版完全一致的高吞吐！';
+      } else {
+        verdictHtml = '<strong>理想状态（万亿大租户全集群并行 + Batch 合并）：</strong> 64 个候选 Posting 被 <code>MixHash64</code> 均匀洗牌到 <strong>' + touchedNodes + ' 台节点</strong>；每台节点收到 <strong>1 个合并后的 Batch RPC</strong>（平均仅需读 ~4 个 Posting），16 块 NVMe 同时并行算距离，单层 P99 仅 ~3ms！';
+      }
+
+      const verdictEl = document.getElementById('sim-verdict');
+      verdictEl.className = (strategy === 'range' && workload === 'huge-skew') || (strategy === 'random-all' && workload === 'small-tenant')
+        ? 'callout warn'
+        : 'callout';
+      verdictEl.innerHTML = verdictHtml;
+
+      document.getElementById('sim-grid').innerHTML = counts.map((c, idx) => {
+        let cls = 'part-cell';
+        if (isSmallLocal && idx === 2) cls += ' local-home';
+        else if (c >= 16) cls += ' hot';
+        else if (c > 0) cls += ' balanced';
+
+        const dots = Array.from({ length: Math.min(c, 64) }, () => '<i class="dot"></i>').join('');
+        const roleTag = (idx === 2 && workload === 'small-tenant') ? '★ Home' : `P${idx}`;
+        const rpcLabel = c === 0 ? '0 请求' : (isSmallLocal ? `本地读 ${c} 块` : `1 Batch (${c} 块)`);
+        return `
+          <div class="${cls}">
+            <div style="display:flex;justify-content:space-between;font-weight:700">
+              <span>Node ${idx}</span>
+              <span style="color:var(--muted);font-weight:600">${roleTag}</span>
+            </div>
+            <div class="dot-bag">${dots || '<span style="color:#9aaab0;font-size:11px">空闲</span>'}</div>
+            <div style="font-size:11.5px;color:var(--muted)">${rpcLabel}</div>
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('sim-metrics').innerHTML = `
+        <div class="metric-box">
+          <div class="k">候选 Posting 总数</div>
+          <div class="v">${M} 个</div>
+        </div>
+        <div class="metric-box">
+          <div class="k">合并后跨机 RPC 数</div>
+          <div class="v">${rpcCount} 次</div>
+        </div>
+        <div class="metric-box">
+          <div class="k">最忙单节点负载（决定尾延迟）</div>
+          <div class="v" style="color:${maxLoad >= 16 && !isSmallLocal ? 'var(--red)' : 'var(--teal)'}">${maxLoad} 个 Posting</div>
+        </div>
+        <div class="metric-box">
+          <div class="k">预估单层 P99 延迟</div>
+          <div class="v" style="color:${maxLoad >= 16 && !isSmallLocal ? 'var(--red)' : 'var(--ink)'}">${estP99}</div>
+        </div>
+      `;
+    }
+
+    document.getElementById('sim-strategy').addEventListener('change', renderSim);
+    document.getElementById('sim-workload').addEventListener('change', renderSim);
+    document.getElementById('sim-reroll').addEventListener('click', () => {
+      seedOffset++;
+      renderSim();
+    });
+    renderSim();
+  </script>
+</body>
+</html>

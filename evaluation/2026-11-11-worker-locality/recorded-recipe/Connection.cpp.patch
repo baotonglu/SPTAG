@@ -1,0 +1,28 @@
+diff --git a/home/baotonglu/SPTAG/AnnService/src/Socket/Connection.cpp b/home/baotonglu/.copilot/session-state/bdc176fc-dad0-4047-b20e-44617f35d16f/files/worker-cause-20261111/source/Connection.cpp
+index 25bd20fe..52c1886e 100644
+--- a/home/baotonglu/SPTAG/AnnService/src/Socket/Connection.cpp
++++ b/home/baotonglu/.copilot/session-state/bdc176fc-dad0-4047-b20e-44617f35d16f/files/worker-cause-20261111/source/Connection.cpp
+@@ -26,11 +26,6 @@ Connection::Connection(ConnectionID p_connectionID, boost::asio::ip::tcp::socket
+ 
+ void Connection::Start()
+ {
+-    SPTAGLIB_LOG(Helper::LogLevel::LL_Debug, "Connection Start, local: %u, remote: %s:%u\n",
+-                 static_cast<uint32_t>(m_socket.local_endpoint().port()),
+-                 m_socket.remote_endpoint().address().to_string().c_str(),
+-                 static_cast<uint32_t>(m_socket.remote_endpoint().port()));
+-
+     if (!m_stopped.exchange(false))
+     {
+         return;
+@@ -42,11 +37,6 @@ void Connection::Start()
+ 
+ void Connection::Stop()
+ {
+-    SPTAGLIB_LOG(Helper::LogLevel::LL_Debug, "Connection Stop, local: %u, remote: %s:%u\n",
+-                 static_cast<uint32_t>(m_socket.local_endpoint().port()),
+-                 m_socket.remote_endpoint().address().to_string().c_str(),
+-                 static_cast<uint32_t>(m_socket.remote_endpoint().port()));
+-
+     if (m_stopped.exchange(true))
+     {
+         return;

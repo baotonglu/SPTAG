@@ -1,0 +1,14 @@
+{
+  "windows": 15,
+  "warmup_s": 5,
+  "measured_s": 10,
+  "repetitions": 3,
+  "workers": "C1 inproc / C1 RPC workers16 / C1 RPC workers1 / C16 inproc / C16 RPC workers16",
+  "timing": "CLOCK_MONOTONIC ns across processes; thread CPU clocks; phase1 only",
+  "isolated_source": true,
+  "production_changes": false,
+  "binary_sha256": {
+    "driver": "afcc655deedd28d0171b58b9ce3013ffb2a5540db853daa9e121ee85078bd70e",
+    "server": "7de74c9c0f739f3a0797f9f1e9ebfcbb41bb835d2ec226f22071278e7955b9ed"
+  }
+}

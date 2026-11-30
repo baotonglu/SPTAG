@@ -1,0 +1,340 @@
+{
+  "fixtures": [
+    {
+      "computed_queries": 10000,
+      "first200_distance_parity": true,
+      "layout": 1,
+      "old_shape": [
+        200,
+        5
+      ],
+      "tenant": "tenant-000"
+    },
+    {
+      "computed_queries": 313,
+      "first200_distance_parity": true,
+      "layout": 32,
+      "old_shape": [
+        200,
+        5
+      ],
+      "tenant": "tenant-000"
+    },
+    {
+      "computed_queries": 313,
+      "first200_distance_parity": true,
+      "layout": 32,
+      "old_shape": [
+        200,
+        5
+      ],
+      "tenant": "tenant-001"
+    },
+    {
+      "computed_queries": 313,
+      "first200_distance_parity": true,
+      "layout": 32,
+      "old_shape": [
+        200,
+        5
+      ],
+      "tenant": "tenant-002"
+    },
+    {
+      "computed_queries": 313,
+      "first200_distance_parity": true,
+      "layout": 32,
+      "old_shape": [
+        200,
+        5
+      ],
+      "tenant": "tenant-003"
+    },
+    {
+      "computed_queries": 313,
+      "first200_distance_parity": true,
+      "layout": 32,
+      "old_shape": [
+        200,
+        5
+      ],
+      "tenant": "tenant-004"
+    },
+    {
+      "computed_queries": 313,
+      "first200_distance_parity": true,
+      "layout": 32,
+      "old_shape": [
+        200,
+        5
+      ],
+      "tenant": "tenant-005"
+    },
+    {
+      "computed_queries": 313,
+      "first200_distance_parity": true,
+      "layout": 32,
+      "old_shape": [
+        200,
+        5
+      ],
+      "tenant": "tenant-006"
+    },
+    {
+      "computed_queries": 313,
+      "first200_distance_parity": true,
+      "layout": 32,
+      "old_shape": [
+        200,
+        5
+      ],
+      "tenant": "tenant-007"
+    },
+    {
+      "computed_queries": 313,
+      "first200_distance_parity": true,
+      "layout": 32,
+      "old_shape": [
+        200,
+        5
+      ],
+      "tenant": "tenant-008"
+    },
+    {
+      "computed_queries": 313,
+      "first200_distance_parity": true,
+      "layout": 32,
+      "old_shape": [
+        200,
+        5
+      ],
+      "tenant": "tenant-009"
+    },
+    {
+      "computed_queries": 313,
+      "first200_distance_parity": true,
+      "layout": 32,
+      "old_shape": [
+        200,
+        5
+      ],
+      "tenant": "tenant-010"
+    },
+    {
+      "computed_queries": 313,
+      "first200_distance_parity": true,
+      "layout": 32,
+      "old_shape": [
+        200,
+        5
+      ],
+      "tenant": "tenant-011"
+    },
+    {
+      "computed_queries": 313,
+      "first200_distance_parity": true,
+      "layout": 32,
+      "old_shape": [
+        200,
+        5
+      ],
+      "tenant": "tenant-012"
+    },
+    {
+      "computed_queries": 313,
+      "first200_distance_parity": true,
+      "layout": 32,
+      "old_shape": [
+        200,
+        5
+      ],
+      "tenant": "tenant-013"
+    },
+    {
+      "computed_queries": 313,
+      "first200_distance_parity": true,
+      "layout": 32,
+      "old_shape": [
+        200,
+        5
+      ],
+      "tenant": "tenant-014"
+    },
+    {
+      "computed_queries": 313,
+      "first200_distance_parity": true,
+      "layout": 32,
+      "old_shape": [
+        200,
+        5
+      ],
+      "tenant": "tenant-015"
+    },
+    {
+      "computed_queries": 312,
+      "first200_distance_parity": true,
+      "layout": 32,
+      "old_shape": [
+        200,
+        5
+      ],
+      "tenant": "tenant-016"
+    },
+    {
+      "computed_queries": 312,
+      "first200_distance_parity": true,
+      "layout": 32,
+      "old_shape": [
+        200,
+        5
+      ],
+      "tenant": "tenant-017"
+    },
+    {
+      "computed_queries": 312,
+      "first200_distance_parity": true,
+      "layout": 32,
+      "old_shape": [
+        200,
+        5
+      ],
+      "tenant": "tenant-018"
+    },
+    {
+      "computed_queries": 312,
+      "first200_distance_parity": true,
+      "layout": 32,
+      "old_shape": [
+        200,
+        5
+      ],
+      "tenant": "tenant-019"
+    },
+    {
+      "computed_queries": 312,
+      "first200_distance_parity": true,
+      "layout": 32,
+      "old_shape": [
+        200,
+        5
+      ],
+      "tenant": "tenant-020"
+    },
+    {
+      "computed_queries": 312,
+      "first200_distance_parity": true,
+      "layout": 32,
+      "old_shape": [
+        200,
+        5
+      ],
+      "tenant": "tenant-021"
+    },
+    {
+      "computed_queries": 312,
+      "first200_distance_parity": true,
+      "layout": 32,
+      "old_shape": [
+        200,
+        5
+      ],
+      "tenant": "tenant-022"
+    },
+    {
+      "computed_queries": 312,
+      "first200_distance_parity": true,
+      "layout": 32,
+      "old_shape": [
+        200,
+        5
+      ],
+      "tenant": "tenant-023"
+    },
+    {
+      "computed_queries": 312,
+      "first200_distance_parity": true,
+      "layout": 32,
+      "old_shape": [
+        200,
+        5
+      ],
+      "tenant": "tenant-024"
+    },
+    {
+      "computed_queries": 312,
+      "first200_distance_parity": true,
+      "layout": 32,
+      "old_shape": [
+        200,
+        5
+      ],
+      "tenant": "tenant-025"
+    },
+    {
+      "computed_queries": 312,
+      "first200_distance_parity": true,
+      "layout": 32,
+      "old_shape": [
+        200,
+        5
+      ],
+      "tenant": "tenant-026"
+    },
+    {
+      "computed_queries": 312,
+      "first200_distance_parity": true,
+      "layout": 32,
+      "old_shape": [
+        200,
+        5
+      ],
+      "tenant": "tenant-027"
+    },
+    {
+      "computed_queries": 312,
+      "first200_distance_parity": true,
+      "layout": 32,
+      "old_shape": [
+        200,
+        5
+      ],
+      "tenant": "tenant-028"
+    },
+    {
+      "computed_queries": 312,
+      "first200_distance_parity": true,
+      "layout": 32,
+      "old_shape": [
+        200,
+        5
+      ],
+      "tenant": "tenant-029"
+    },
+    {
+      "computed_queries": 312,
+      "first200_distance_parity": true,
+      "layout": 32,
+      "old_shape": [
+        200,
+        5
+      ],
+      "tenant": "tenant-030"
+    },
+    {
+      "computed_queries": 312,
+      "first200_distance_parity": true,
+      "layout": 32,
+      "old_shape": [
+        200,
+        5
+      ],
+      "tenant": "tenant-031"
+    }
+  ],
+  "method": "Exhaustive squared-L2 AVX2 integer arithmetic over UInt8/128, OpenMP8. Maximum distance8323200 fits int32. Local tenant VID, sorted nearest5; distance ties accepted by analyzer. Only query IDs assigned to each tenant are needed; original truth has only200 rows.",
+  "queries": 10000,
+  "shape_each": [
+    10000,
+    5
+  ]
+}

@@ -1,0 +1,1141 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>一图读懂同事的 Distributed Job Routing (#448) 与多租户合并蓝图</title>
+  <style>
+    :root {
+      --ink: #152b32;
+      --muted: #5b7077;
+      --paper: #f3f6f5;
+      --card: #ffffff;
+      --line: #d6e2df;
+      --teal: #0f766e;
+      --teal-soft: #e6f5f2;
+      --blue: #1d5fa7;
+      --blue-soft: #e8f1fb;
+      --amber: #b45309;
+      --amber-soft: #fef3c7;
+      --red: #b91c1c;
+      --red-soft: #fee2e2;
+      --purple: #6d28d9;
+      --purple-soft: #f3e8ff;
+      --rail-bg: #133538;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 24px; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font: 14.5px/1.68 system-ui, -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12.6px;
+      background: #eef3f2;
+      padding: 1px 6px;
+      border-radius: 5px;
+      color: #134e4a;
+    }
+    .rail {
+      position: fixed;
+      inset: 0 auto 0 0;
+      width: 252px;
+      padding: 26px 20px;
+      background: var(--rail-bg);
+      color: #ecf5f3;
+      display: flex;
+      flex-direction: column;
+      z-index: 10;
+    }
+    .brand {
+      font-size: 16px;
+      font-weight: 760;
+      line-height: 1.38;
+      margin-bottom: 8px;
+    }
+    .rail-sub {
+      color: #a3c2bc;
+      font-size: 12px;
+      margin: 0 0 22px;
+      line-height: 1.52;
+    }
+    nav { display: grid; gap: 6px; }
+    nav a {
+      color: #c5dcd7;
+      text-decoration: none;
+      padding: 9px 11px;
+      border-radius: 8px;
+      font-size: 13px;
+      line-height: 1.42;
+      transition: background 0.15s, color 0.15s;
+    }
+    nav a:hover { background: #234d50; color: #fff; }
+    nav .num {
+      display: inline-block;
+      width: 26px;
+      color: #7fd4c2;
+      font-weight: 700;
+      font-size: 11.5px;
+    }
+    .rail-foot {
+      margin-top: auto;
+      padding-top: 16px;
+      border-top: 1px solid #2d5558;
+      font-size: 12px;
+      color: #9fc0ba;
+      line-height: 1.55;
+    }
+    main {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 32px 38px 80px 290px;
+    }
+    @media (max-width: 980px) {
+      .rail { position: static; width: auto; }
+      main { padding: 22px 18px 60px; }
+    }
+
+    header.hero {
+      background: linear-gradient(135deg, #133538 0%, #1b4f52 100%);
+      color: #fff;
+      padding: 28px 32px;
+      border-radius: 16px;
+      margin-bottom: 30px;
+      box-shadow: 0 10px 26px rgba(19, 53, 56, 0.14);
+    }
+    .eyebrow {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.9px;
+      text-transform: uppercase;
+      background: rgba(127, 212, 194, 0.18);
+      color: #9bf0dd;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    header.hero h1 {
+      margin: 0 0 10px;
+      font-size: 25px;
+      line-height: 1.32;
+    }
+    header.hero p {
+      margin: 0;
+      color: #d4e9e5;
+      max-width: 920px;
+      font-size: 14.5px;
+    }
+    .tldr-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-top: 20px;
+    }
+    @media (max-width: 860px) { .tldr-strip { grid-template-columns: 1fr; } }
+    .tldr-item {
+      background: rgba(255, 255, 255, 0.09);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 12px;
+      padding: 13px 15px;
+    }
+    .tldr-item strong {
+      display: block;
+      color: #9bf0dd;
+      font-size: 13px;
+      margin-bottom: 4px;
+    }
+    .tldr-item span {
+      font-size: 13px;
+      color: #edf7f5;
+      line-height: 1.5;
+    }
+
+    section.block {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 28px 30px;
+      margin-bottom: 28px;
+      box-shadow: 0 4px 14px rgba(21, 43, 50, 0.04);
+    }
+    .sec-head {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      margin-bottom: 8px;
+    }
+    .sec-badge {
+      background: var(--teal-soft);
+      color: var(--teal);
+      font-weight: 800;
+      font-size: 12px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    section.block h2 {
+      margin: 0;
+      font-size: 20px;
+      line-height: 1.35;
+    }
+    .sec-lead {
+      color: var(--muted);
+      margin: 4px 0 22px;
+      font-size: 14.5px;
+    }
+
+    /* Section 1: 2x2 Quadrant Map */
+    .quad-wrap {
+      display: grid;
+      grid-template-columns: 44px 1fr 1fr;
+      grid-template-rows: auto auto 36px;
+      gap: 14px;
+      align-items: stretch;
+    }
+    @media (max-width: 900px) {
+      .quad-wrap { grid-template-columns: 1fr; grid-template-rows: auto; }
+      .axis-y, .axis-x { display: none !important; }
+    }
+    .axis-y {
+      grid-row: 1 / 3;
+      grid-column: 1;
+      writing-mode: vertical-rl;
+      transform: rotate(180deg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 12.5px;
+      color: var(--muted);
+      background: #eef4f3;
+      border-radius: 10px;
+      letter-spacing: 1px;
+    }
+    .axis-x {
+      grid-row: 3;
+      grid-column: 2 / 4;
+      display: flex;
+      align-items: center;
+      justify-content: space-around;
+      font-weight: 700;
+      font-size: 12.5px;
+      color: var(--muted);
+      background: #eef4f3;
+      border-radius: 10px;
+    }
+    .quad {
+      border: 1.5px solid var(--line);
+      border-radius: 14px;
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: #fafcfc;
+    }
+    .quad.yours { border-color: #93c5fd; background: linear-gradient(180deg, #f0f7ff 0%, #ffffff 100%); }
+    .quad.theirs { border-color: #fcd34d; background: linear-gradient(180deg, #fffbeb 0%, #ffffff 100%); }
+    .quad.target { border-color: #5eead4; background: linear-gradient(180deg, #ecfdf5 0%, #ffffff 100%); box-shadow: 0 6px 18px rgba(15, 118, 110, 0.09); }
+    .quad-tag {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    .quad.yours .quad-tag { background: var(--blue-soft); color: var(--blue); }
+    .quad.theirs .quad-tag { background: var(--amber-soft); color: var(--amber); }
+    .quad.target .quad-tag { background: var(--teal-soft); color: var(--teal); }
+    .quad.base .quad-tag { background: #e5ecea; color: #445a61; }
+    .quad h3 { margin: 0 0 6px; font-size: 16.5px; }
+    .quad p { margin: 0 0 12px; font-size: 13.6px; color: #31484f; }
+    .mini-diagram {
+      background: #fff;
+      border: 1px dashed var(--line);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 12.5px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 12px;
+    }
+    .pill-blue { background: var(--blue-soft); color: var(--blue); }
+    .pill-amber { background: var(--amber-soft); color: var(--amber); }
+    .pill-teal { background: var(--teal-soft); color: var(--teal); }
+    .pill-red { background: var(--red-soft); color: var(--red); }
+    .pill-purple { background: var(--purple-soft); color: var(--purple); }
+
+    /* Section 2: Analogy & Why Single-Writer Routing */
+    .compare-two {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+    @media (max-width: 900px) { .compare-two { grid-template-columns: 1fr; } }
+    .cmp-box {
+      border-radius: 14px;
+      padding: 20px 22px;
+      border: 1.5px solid var(--line);
+    }
+    .cmp-bad { background: #fffafa; border-color: #fecaca; }
+    .cmp-good { background: #f4fbf9; border-color: #99f6e4; }
+    .cmp-box h3 { margin: 0 0 8px; font-size: 16px; }
+    .cmp-bad h3 { color: var(--red); }
+    .cmp-good h3 { color: var(--teal); }
+    .analogy-banner {
+      margin-top: 18px;
+      background: var(--blue-soft);
+      border-left: 4px solid var(--blue);
+      border-radius: 10px;
+      padding: 14px 18px;
+      font-size: 14px;
+    }
+    .flow-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin: 12px 0;
+      padding: 11px 12px;
+      background: #fff;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      font-size: 13px;
+    }
+    .arrow { color: var(--muted); font-weight: 700; }
+
+    /* Section 3: Interactive Step-by-Step Simulator */
+    .sim-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+    .sim-tab {
+      border: 1.5px solid var(--line);
+      background: #f8fbfa;
+      color: var(--ink);
+      padding: 9px 16px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 13.5px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .sim-tab:hover { border-color: var(--teal); }
+    .sim-tab.active {
+      background: var(--teal);
+      color: #fff;
+      border-color: var(--teal);
+    }
+
+    .sim-stage {
+      background: #f7faf9;
+      border: 1.5px solid var(--line);
+      border-radius: 14px;
+      padding: 20px;
+    }
+    .sim-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 16px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--line);
+    }
+    .step-dots { display: flex; gap: 6px; align-items: center; }
+    .step-dot {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 1.5px solid var(--line);
+      background: #fff;
+      font-weight: 700;
+      font-size: 12px;
+      cursor: pointer;
+      color: var(--muted);
+    }
+    .step-dot.active {
+      background: var(--blue);
+      color: #fff;
+      border-color: var(--blue);
+    }
+    .btn-group { display: flex; gap: 8px; }
+    .btn {
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--ink);
+      padding: 7px 14px;
+      border-radius: 8px;
+      font-weight: 650;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .btn-primary {
+      background: var(--blue);
+      color: #fff;
+      border-color: var(--blue);
+    }
+    .btn:disabled { opacity: 0.42; cursor: not-allowed; }
+
+    .explain-card {
+      background: #fff;
+      border-left: 4px solid var(--blue);
+      border-radius: 10px;
+      padding: 14px 18px;
+      margin-bottom: 18px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+    }
+    .explain-card h4 { margin: 0 0 5px; font-size: 15.5px; color: var(--blue); }
+    .explain-card p { margin: 0; font-size: 14px; }
+
+    /* Cluster Canvas */
+    .cluster-grid {
+      display: grid;
+      grid-template-rows: auto auto auto;
+      gap: 16px;
+    }
+    .tier-box {
+      background: #fff;
+      border: 1.5px solid var(--line);
+      border-radius: 12px;
+      padding: 13px 16px;
+      transition: all 0.22s;
+    }
+    .tier-label {
+      font-size: 11.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--muted);
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .workers-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+    @media (max-width: 860px) { .workers-row { grid-template-columns: 1fr; } }
+    .node-card {
+      background: #fff;
+      border: 2px solid var(--line);
+      border-radius: 12px;
+      padding: 14px;
+      transition: all 0.22s;
+      position: relative;
+    }
+    .node-title {
+      font-weight: 750;
+      font-size: 14px;
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .sub-slot {
+      background: #f6f9f8;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 7px 10px;
+      margin-top: 7px;
+      font-size: 12.4px;
+      transition: all 0.22s;
+    }
+    .tikv-slots {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+    @media (max-width: 860px) { .tikv-slots { grid-template-columns: 1fr 1fr; } }
+
+    /* Highlight states driven by JS */
+    .hl-active {
+      border-color: var(--blue) !important;
+      background: #eef6ff !important;
+      box-shadow: 0 0 0 3px rgba(29, 95, 167, 0.14);
+    }
+    .hl-owner {
+      border-color: var(--teal) !important;
+      background: #e6f7f4 !important;
+      box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.16);
+    }
+    .hl-warn {
+      border-color: var(--amber) !important;
+      background: #fef7e6 !important;
+      box-shadow: 0 0 0 3px rgba(180, 83, 9, 0.15);
+    }
+    .action-banner {
+      margin-top: 12px;
+      padding: 9px 13px;
+      border-radius: 8px;
+      background: var(--amber-soft);
+      color: #92400e;
+      font-weight: 650;
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Section 4: Reuse & Adaptation Cards */
+    .gift-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+    @media (max-width: 860px) { .gift-grid { grid-template-columns: 1fr; } }
+    .gift-card {
+      border: 1.5px solid var(--line);
+      border-radius: 12px;
+      padding: 16px 18px;
+      background: #fbfdfd;
+    }
+    .gift-card h4 {
+      margin: 0 0 6px;
+      font-size: 15px;
+      color: var(--teal);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .gift-card p { margin: 0; font-size: 13.5px; color: #2f464d; }
+
+    .adapt-list { display: grid; gap: 14px; }
+    .adapt-item {
+      display: grid;
+      grid-template-columns: 1fr 40px 1fr;
+      gap: 12px;
+      align-items: center;
+      background: #f8fbfa;
+      border: 1.5px solid var(--line);
+      border-radius: 14px;
+      padding: 16px 18px;
+    }
+    @media (max-width: 900px) {
+      .adapt-item { grid-template-columns: 1fr; }
+      .adapt-arrow { transform: rotate(90deg); justify-self: center; }
+    }
+    .adapt-col {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 12px 14px;
+      height: 100%;
+    }
+    .adapt-col.after {
+      border-color: #5eead4;
+      background: #f2fbf9;
+    }
+    .adapt-col strong {
+      display: block;
+      font-size: 13.5px;
+      margin-bottom: 5px;
+    }
+    .adapt-col p { margin: 0; font-size: 13px; color: #334a52; }
+    .adapt-arrow {
+      text-align: center;
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--teal);
+    }
+  </style>
+</head>
+<body>
+  <aside class="rail">
+    <div class="brand">Distributed Job Routing<br>通俗图解与合并指南</div>
+    <p class="rail-sub">把同事的 <code>#448</code> 设计拆成大白话，看清它怎么帮我们的 <code>#475</code> 进化成分布式多租户。</p>
+    <nav>
+      <a href="#sec-map"><span class="num">01</span>全局定位：你的 #475 vs 同事的 #448</a>
+      <a href="#sec-idea"><span class="num">02</span>核心巧思：为什么写数据不用抢跨机锁？</a>
+      <a href="#sec-sim"><span class="num">03</span>交互推演：Search / Insert / Split 怎么跑</a>
+      <a href="#sec-merge"><span class="num">04</span>合并蓝图：直接白拿什么？要改哪 3 处？</a>
+    </nav>
+    <div class="rail-foot">
+      对应文档与分支：<br>
+      • 同事：<code>DistributedJobDesign.pdf</code> &amp; PR <code>#448</code><br>
+      • 我们：PR <code>#475</code> (Single-Node Multi-Tenant)
+    </div>
+  </aside>
+
+  <main>
+    <header class="hero">
+      <span class="eyebrow">3 分钟抓核心 · 零行话版</span>
+      <h1>同事做了什么？合并进我们的多租户有什么用？</h1>
+      <p>
+        之前之所以容易绕晕，是因为两个设计在解决<strong>完全正交的两个维度</strong>：你解决的是<strong>“1 台机器怎么装下 1,000 个租户互不打架”</strong>，同事解决的是<strong>“10 台机器怎么合力伺候好 1 个超大索引而不用抢分布式锁”</strong>。把两者拼起来，正好就是分布式多租户！
+      </p>
+      <div class="tldr-strip">
+        <div class="tldr-item">
+          <strong>1. 同事的核心一句话</strong>
+          <span>“目录（Head）每台机器背一份，但每个抽屉（Posting）只归固定 1 台机器管钥匙”——写抽屉发快递给管家即可，省掉 99% 分布式锁。</span>
+        </div>
+        <div class="tldr-item">
+          <strong>2. 帮我们省了什么力气？</strong>
+          <span>直接白拿：跨节点发包/攒批队列、一致性哈希环、免协调全局 VID、防崩溃 WAL，以及现成写好的 TiKV 增量同步日志（<code>HeadSyncLog</code>）。</span>
+        </div>
+        <div class="tldr-item">
+          <strong>3. 合并时唯一要改的冲突</strong>
+          <span>同事默认“全局只有 1 个索引，每台机器永远常驻全套目录”；合并后改成：用你的 <code>#475</code> 管租户按需进出内存，小租户住 1 台，大租户跨多台。</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- SECTION 01 -->
+    <section class="block" id="sec-map">
+      <div class="sec-head">
+        <span class="sec-badge">PART 01</span>
+        <h2>一张象限图看懂定位：你的 #475 与同事的 #448 是什么关系？</h2>
+      </div>
+      <p class="sec-lead">横轴是<strong>“能不能跨多台机器横向扩容”</strong>，纵轴是<strong>“能不能同时隔离服务成千上万个租户”</strong>：</p>
+
+      <div class="quad-wrap">
+        <div class="axis-y">租户数量：单租户 ────────▶ 成千上万多租户</div>
+
+        <!-- Top-Left: PR #475 -->
+        <div class="quad yours">
+          <div>
+            <span class="quad-tag">你的 PR #475（已完成）</span>
+            <h3>单机多租户（把 1 栋楼切成 1,000 间公寓）</h3>
+            <p>
+              <strong>强项：</strong>租户隔离、<code>ResidentMemory</code> 内存预算 + LRU 淘汰冷租户、无锁 <code>ReadEpoch</code>、高性能 <code>TiKVPostingBackend</code>。<br>
+              <strong>短板：</strong>只有 1 台计算节点。如果来了一个<strong>百亿向量的超级大租户</strong>，1 台机器的 CPU 和内存装不下、也算不过来。
+            </p>
+          </div>
+          <div class="mini-diagram">
+            <span class="pill pill-blue">计算节点 ×1</span>
+            <span>管：</span>
+            <span class="pill pill-teal">租户 A (热·在内存)</span>
+            <span class="pill pill-teal">租户 B (热·在内存)</span>
+            <span class="pill pill-purple">租户 C..Z (冷·已淘汰到盘)</span>
+          </div>
+        </div>
+
+        <!-- Top-Right: Merged Target -->
+        <div class="quad target">
+          <div>
+            <span class="quad-tag">Merge 后的目标（Distributed Multi-Tenant）</span>
+            <h3>分布式多租户（多栋公寓楼 · 大小租户通吃）</h3>
+            <p>
+              <strong>完美互补：</strong><br>
+              • <strong>99% 中小租户：</strong>路由到固定 1 台机器，直接走你 <code>#475</code> 的本地路径 + 冷淘汰，<strong>零跨机开销</strong>。<br>
+              • <strong>1% 超级大租户：</strong>分配多台机器组成子环，直接复用同事 <code>#448</code> 的跨机分片路由、并行查询与 <code>HeadSyncLog</code>！
+            </p>
+          </div>
+          <div class="mini-diagram">
+            <span class="pill pill-teal">小租户 → 绑 1 台节点 (#475)</span>
+            <span class="pill pill-amber">大租户 → 横跨 K 台节点 (#448)</span>
+            <span class="pill pill-blue">共享底层 TiKV</span>
+          </div>
+        </div>
+
+        <!-- Bottom-Left: Vanilla SPANN -->
+        <div class="quad base">
+          <div>
+            <span class="quad-tag">原版单机 SPANN</span>
+            <h3>单机 · 单索引</h3>
+            <p>1 个进程只加载 1 个索引，Head 全放内存，Posting 放本地盘或 TiKV。既不能管多租户，也不能多机并行写同一个索引。</p>
+          </div>
+          <div class="mini-diagram">
+            <span class="pill" style="background:#eaeff0;color:#3b5158;">计算节点 ×1</span>
+            <span>→</span>
+            <span class="pill" style="background:#eaeff0;color:#3b5158;">唯一 1 个索引</span>
+          </div>
+        </div>
+
+        <!-- Bottom-Right: Colleague PR #448 -->
+        <div class="quad theirs">
+          <div>
+            <span class="quad-tag">同事的 PR #448（Distributed Job Routing）</span>
+            <h3>分布式单租户（10 台机器合力扛 1 个大索引）</h3>
+            <p>
+              <strong>强项：</strong>多台计算节点连同一个共享 TiKV，查询吞吐随机器数<strong>近似线性翻倍（2 节点 1.97×）</strong>，写入/分裂通过路由规避了分布式锁。<br>
+              <strong>短板：</strong>完全没有多租户概念，默认每台机器内存里<strong>永远全量常驻这唯一 1 个索引的 Head</strong>。
+            </p>
+          </div>
+          <div class="mini-diagram">
+            <span class="pill pill-amber">节点 0</span>
+            <span class="pill pill-amber">节点 1</span>
+            <span class="pill pill-amber">节点 2</span>
+            <span>合力读写 →</span>
+            <span class="pill pill-blue">共享 TiKV 里的同 1 个大索引</span>
+          </div>
+        </div>
+
+        <div class="axis-x">
+          <span>◀──────── 单台计算节点</span>
+          <span>多台计算节点集群 ────────▶</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 02 -->
+    <section class="block" id="sec-idea">
+      <div class="sec-head">
+        <span class="sec-badge">PART 02</span>
+        <h2>同事到底设计了什么巧思？（“目录人手一本，抽屉钥匙归专人”）</h2>
+      </div>
+      <p class="sec-lead">先想明白一个问题：<strong>既然底下已经是共享的 TiKV 了，为什么不能让多台机器各自直接往 TiKV 里写，还要搞一套“Job Routing（任务路由）”？</strong></p>
+
+      <div class="compare-two">
+        <div class="cmp-box cmp-bad">
+          <h3>❌ 如果不做路由，多台机器直接写 TiKV 会怎样？</h3>
+          <p style="font-size:13.6px;">
+            SPANN 里的一个倒排链（比如 <code>Posting #5</code>）在 TiKV 里存成一段连续字节。往里面追加向量（Append）或超长分裂（Split）时，要做 <strong>“读出旧数组 → 拼上新向量 → 写回 TiKV”</strong>：
+          </p>
+          <div class="flow-row">
+            <span class="pill pill-red">节点 A 读出 [v1, v2]</span>
+            <span class="pill pill-red">节点 B 也读出 [v1, v2]</span>
+            <span class="arrow">→</span>
+            <span>A 写回 <code>[v1,v2,v3]</code>，B 紧接着写回 <code>[v1,v2,v4]</code> → <strong>v3 直接被覆盖丢了！</strong></span>
+          </div>
+          <p style="font-size:13.4px;margin:0;color:#7f1d1d;">
+            如果每次插一条向量都去 TiKV 抢一次<strong>跨机器分布式锁</strong>，网络来回等锁会把写入性能拖垮一个数量级。
+          </p>
+        </div>
+
+        <div class="cmp-box cmp-good">
+          <h3>✅ 同事的解法：按 HeadID 分派“专属管家”（Owner）</h3>
+          <p style="font-size:13.6px;">
+            用一致性哈希环给每个簇（<code>HeadID</code>）指定<strong>唯一 1 台负责写的计算节点（Owner）</strong>：
+          </p>
+          <div class="flow-row">
+            <span class="pill pill-teal">Head #1, #4 归节点 0 管</span>
+            <span class="pill pill-blue">Head #2, #5 归节点 1 管</span>
+            <span class="pill pill-purple">Head #3, #6 归节点 2 管</span>
+          </div>
+          <p style="font-size:13.4px;margin:0;color:#115e59;">
+            <strong>神奇效果：</strong>全世界想改 <code>Head #5</code> 的数据，都必须先打包快递给<strong>节点 1</strong>，由节点 1 一个人改！既然只有节点 1 会改 <code>Head #5</code>，它只需要用自己进程里的<strong>普通本地内存锁</strong>排队即可，<strong>彻底干掉了 99% 的跨机锁！</strong>
+          </p>
+        </div>
+      </div>
+
+      <div class="analogy-banner">
+        <strong>💡 最容易记住的比喻：图书馆查书 vs 放书</strong><br>
+        • <strong>查书（Search）：</strong>每台机器手里都有一本一模一样的<strong>《全馆图书目录》（BKT Head 内存索引）</strong>。读者随便找哪台机器问，它翻一下手里的目录，直接自己去底层书库（TiKV）把那几格书抱出来算 Top-K 就行，<strong>完全不用找别的机器帮忙</strong>！<br>
+        • <strong>放新书 / 整理书格（Insert / Split）：</strong>每个书格（<code>HeadID</code>）的钥匙只挂在固定一位管理员腰上。如果读者把书交给了管理员 A，管理员 A 翻目录发现这本书该放进 5 号书格（钥匙在管理员 B 那），A 就把书攒一筐推车送给 B（<code>BatchAppend RPC</code>），由 B 开锁放进书库；万一 5 号书格塞爆了，也由 B 负责拆成两个新书格（<code>Split</code>），然后在黑板报（<code>HeadSyncLog</code>）上写一行：“新增了 9 号书格，大家抄进自己的目录本里！”
+      </div>
+    </section>
+
+    <!-- SECTION 03: INTERACTIVE SIMULATOR -->
+    <section class="block" id="sec-sim">
+      <div class="sec-head">
+        <span class="sec-badge">PART 03</span>
+        <h2>交互式推演：点“下一步”，亲眼看 3 条核心链路怎么跑</h2>
+      </div>
+      <p class="sec-lead">切换下方标签页，点击<strong>“下一步”</strong>逐步观察 Dispatcher、3 台 Compute Node 和共享 TiKV 之间的真实动作：</p>
+
+      <div class="sim-tabs" id="simTabs">
+        <button class="sim-tab active" data-flow="search">🔍 1. Search 查询路径（零跨机通信）</button>
+        <button class="sim-tab" data-flow="insert">📥 2. Insert 写入路径（攒批路由免分布式锁）</button>
+        <button class="sim-tab" data-flow="split">✂️ 3. Split 分裂与 HeadSync（目录同步与防走错兜底）</button>
+      </div>
+
+      <div class="sim-stage">
+        <div class="sim-controls">
+          <div class="step-dots" id="stepDots"></div>
+          <div class="btn-group">
+            <button class="btn" id="prevBtn">← 上一步</button>
+            <button class="btn btn-primary" id="nextBtn">下一步 →</button>
+          </div>
+        </div>
+
+        <div class="explain-card">
+          <h4 id="stepTitle">加载中...</h4>
+          <p id="stepDesc"></p>
+        </div>
+
+        <div class="cluster-grid">
+          <!-- Dispatcher -->
+          <div class="tier-box" id="box-dispatcher">
+            <div class="tier-label">
+              <span>入口调度层 · DispatcherNode</span>
+              <span class="pill pill-blue">维护机器健康列表 &amp; 一致性哈希环 (Epoch)</span>
+            </div>
+            <div id="txt-dispatcher" style="font-size:13.2px;">接收客户端请求，按负载均衡分发给健康的 Compute Node。</div>
+          </div>
+
+          <!-- 3 Compute Nodes -->
+          <div class="workers-row">
+            <div class="node-card" id="box-n0">
+              <div class="node-title">
+                <span>Compute Node 0</span>
+                <span class="pill pill-teal">管 Head #1, #4</span>
+              </div>
+              <div class="sub-slot" id="n0-head">📖 本地内存：完整 BKT Head 目录副本</div>
+              <div class="sub-slot" id="n0-vid">🪪 VID 发号器：只发 <code>3k + 0</code> (0, 3, 6...)</div>
+              <div class="sub-slot" id="n0-job">⚙️ 当前动作：空闲待命</div>
+            </div>
+
+            <div class="node-card" id="box-n1">
+              <div class="node-title">
+                <span>Compute Node 1</span>
+                <span class="pill pill-blue">管 Head #2, #5</span>
+              </div>
+              <div class="sub-slot" id="n1-head">📖 本地内存：完整 BKT Head 目录副本</div>
+              <div class="sub-slot" id="n1-vid">🪪 VID 发号器：只发 <code>3k + 1</code> (1, 4, 7...)</div>
+              <div class="sub-slot" id="n1-job">⚙️ 当前动作：空闲待命</div>
+            </div>
+
+            <div class="node-card" id="box-n2">
+              <div class="node-title">
+                <span>Compute Node 2</span>
+                <span class="pill pill-purple">管 Head #3, #6</span>
+              </div>
+              <div class="sub-slot" id="n2-head">📖 本地内存：完整 BKT Head 目录副本</div>
+              <div class="sub-slot" id="n2-vid">🪪 VID 发号器：只发 <code>3k + 2</code> (2, 5, 8...)</div>
+              <div class="sub-slot" id="n2-job">⚙️ 当前动作：空闲待命</div>
+            </div>
+          </div>
+
+          <!-- Shared TiKV -->
+          <div class="tier-box" id="box-tikv">
+            <div class="tier-label">
+              <span>底层共享存储 · Shared TiKV Cluster</span>
+              <span class="pill pill-amber">持久化源头（Success = 100% 落盘 TiKV）</span>
+            </div>
+            <div class="tikv-slots">
+              <div class="sub-slot" id="tikv-postings">🗄️ <strong>Postings 数据：</strong><br>存所有簇 <code>Head #1..#N</code> 的向量数组</div>
+              <div class="sub-slot" id="tikv-ver">🏷️ <strong>TiKVVersionMap：</strong><br>记录每个 VID 是否被删除或更新了版本</div>
+              <div class="sub-slot" id="tikv-sync">📢 <strong>HeadSyncLog：</strong><br>持久化记录每次目录新增/删除（带版本号游标）</div>
+              <div class="sub-slot" id="tikv-wal">🛡️ <strong>SplitWAL / Lease：</strong><br>防分裂半途崩溃的孤儿块回收日志</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="action-banner" id="keyTakeaway"></div>
+      </div>
+    </section>
+
+    <!-- SECTION 04: MERGE VALUE & 3 ADAPTATIONS -->
+    <section class="block" id="sec-merge">
+      <div class="sec-head">
+        <span class="sec-badge">PART 04</span>
+        <h2>对我们做 Distributed Multi-Tenant 有什么实质帮助？怎么合？</h2>
+      </div>
+      <p class="sec-lead">把同事在 <code>AnnService/inc/Core/SPANN/Distributed/</code> 下写的约 8,000 行代码 Merge 过来，我们<strong>不用重造以下 4 套轮子</strong>：</p>
+
+      <div class="gift-grid">
+        <div class="gift-card">
+          <h4>🎁 白拿 1：全套跨节点通信与攒批流水线</h4>
+          <p><code>NetworkNode</code> / <code>WorkerNode</code> / <code>DistributedProtocol.h</code> 已经把节点互联、<code>QueueRemoteAppend</code> 按目标机器攒批发送、超时重试、错误码回传全部写好了。</p>
+        </div>
+        <div class="gift-card">
+          <h4>🎁 白拿 2：现成的目录增量同步黑板报（HeadSyncLog）</h4>
+          <p>昨天产品组方案里最麻烦的“主节点改了 Head，其他缓存节点怎么增量追平？”，同事已经在 <code>HeadSyncLog.h</code> 里基于 TiKV 做好了<strong>版本号 + 游标增量拉取 + 快照机制</strong>！</p>
+        </div>
+        <div class="gift-card">
+          <h4>🎁 白拿 3：大租户跨机并行读写与免锁状态机</h4>
+          <p>你原本的 <code>#475</code> 里一个租户再大也只能用 1 台机器；合入同事的 <code>RemotePostingOps.h</code> + <code>SplitWAL</code> + <code>RemoteLeaseTable</code> 后，超大租户天然就能拆到多台机器并行扛读写。</p>
+        </div>
+        <div class="gift-card">
+          <h4>🎁 白拿 4：刚好基于同一个分支底座！</h4>
+          <p>同事的 PR <code>#448</code> 和你的 PR <code>#475</code> 都是从同一个基准分支（<code>users/qiazh/pre-merge-tikv-bugfix</code>）拉出来的，依赖环境和底层约定一致。</p>
+        </div>
+      </div>
+
+      <h3 style="margin:6px 0 12px;font-size:17px;">🔧 合并时我们要动手改造的 3 个结合点（这就是你接下来做分布式多租户的核心工作）：</h3>
+      <div class="adapt-list">
+        <div class="adapt-item">
+          <div class="adapt-col">
+            <strong style="color:var(--amber);">同事 #448 现在的假设（单租户）</strong>
+            <p>默认全集群只有 1 个索引，<strong>每台机器内存里永远常驻它的完整 Head 目录</strong>，一分裂就向全集群所有机器广播。</p>
+          </div>
+          <div class="adapt-arrow">➜</div>
+          <div class="adapt-col after">
+            <strong style="color:var(--teal);">结合你的 #475 改造成（弹性多租户）</strong>
+            <p>
+              接入你的 <code>TenantIndexManager</code> + <code>ResidentMemory</code> LRU：<br>
+              • <strong>小租户（占 99%）：</strong>只分给 1 台机器管，冷了直接淘汰出内存，零跨机通信。<br>
+              • <strong>大租户（占 1%）：</strong>分给 <code>K</code> 台机器组成子环，只有当前缓存了该租户的机器才同步它的 <code>HeadSyncLog</code>。
+            </p>
+          </div>
+        </div>
+
+        <div class="adapt-item">
+          <div class="adapt-col">
+            <strong style="color:var(--amber);">同事 #448 现在的跨机消息头</strong>
+            <p>跨机发包只带了 <code>(layer, headID)</code>，接收方通过裸指针回调直接操作全局唯一的那一个索引对象。</p>
+          </div>
+          <div class="adapt-arrow">➜</div>
+          <div class="adapt-col after">
+            <strong style="color:var(--teal);">加上租户门牌号 + ReadEpoch 保护</strong>
+            <p>在跨机消息头里加上 <strong><code>(TenantID, Generation, layer, headID)</code></strong>；接收方收到跨机 Append/Lock 时，先通过你的 <code>TenantIndexManager</code> 安全借出租户句柄（防执行一半被 LRU 淘汰崩溃）。</p>
+          </div>
+        </div>
+
+        <div class="adapt-item">
+          <div class="adapt-col">
+            <strong style="color:var(--amber);">底层存储访问层重叠</strong>
+            <p>两边都改了 <code>ExtraDynamicSearcher.h</code> 和 TiKV 读写客户端（同事还没有你修好的 TiKV 二分路由与高吞吐优化）。</p>
+          </div>
+          <div class="adapt-arrow">➜</div>
+          <div class="adapt-col after">
+            <strong style="color:var(--teal);">下层用你的 #475，上层架他的 #448</strong>
+            <p>底层存储统一保留你 <code>#475</code> 里带租户 Key 前缀隔离且已调优到 1,276 QPS 的 <code>PostingBackend / TiKVPostingBackend</code>；把同事的 <code>Distributed/*</code> 作为上层跨机路由器接进来。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const FLOWS = {
+      search: {
+        takeaway: "🎯 Search 总结：因为每台机器内存里都有完整目录（Head），且底层共享同一个 TiKV，所以查询全程在 1 台机器闭环完成，节点之间 0 通信！加机器就能线性涨 QPS（同事实测 2 台机器 1.97 倍吞吐）。",
+        steps: [
+          {
+            title: "第 1 步：Dispatcher 挑一台机器接单",
+            desc: "客户端发来一条向量查询请求 q。Dispatcher 看一眼健康节点列表，按负载均衡挑中了 Compute Node 1，把查询转发给它（Node 0 和 Node 2 完全不用管这条查询）。",
+            hl: { dispatcher: "hl-active", n1: "hl-active" },
+            txt: {
+              dispatcher: "➡️ 收到客户端 Query(q)，负载均衡转发给 Compute Node 1。",
+              n1Job: "📩 收到查询 q，准备开始本地检索！"
+            }
+          },
+          {
+            title: "第 2 步：在本地内存翻《完整目录》（BKT Head）",
+            desc: "Node 1 直接查自己内存里的 BKT Head 副本，瞬间找出距离 q 最近的几个候选簇，比如 Head #2 和 Head #6。注意：虽然 Head #6 平时归 Node 2 负责“写”，但“读”根本不用找 Node 2！",
+            hl: { n1: "hl-active", n1Head: "hl-owner" },
+            txt: {
+              n1Head: "🔍 查本地 BKT 目录 → 命中候选簇：Head #2, Head #6（纯内存，零网络开销）",
+              n1Job: "✅ 拿到候选列表 [Head #2, Head #6]"
+            }
+          },
+          {
+            title: "第 3 步：直接去共享 TiKV 拉取数据并算 Top-K 返回",
+            desc: "Node 1 直接向底层共享 TiKV 发起一次批量读取（FetchPostings），把 Head #2 和 Head #6 的向量拉回来，用 VersionMap 过滤掉已删除旧数据，算出最终 Top-K 结果返回客户端！",
+            hl: { n1: "hl-owner", tikv: "hl-active", tikvPostings: "hl-owner", tikvVer: "hl-active" },
+            txt: {
+              n1Job: "🏆 拉回 Posting → 过滤旧版本 → 算完 Top-K 直接回传给 Dispatcher！",
+              tikvPostings: "📤 返回 Head #2 和 Head #6 的原始字节给 Node 1"
+            }
+          }
+        ]
+      },
+      insert: {
+        takeaway: "🎯 Insert 总结：本地查目录算出该去哪几个 Head → 归自己管的本地加锁直接写，归别人管的攒成一车快递（BatchAppend RPC）发给专属管家写 → 全程零分布式锁！",
+        steps: [
+          {
+            title: "第 1 步：Dispatcher 把一批新向量切片分给各节点，免沟通发全局 ID",
+            desc: "客户端塞进来一批新向量。Dispatcher 切一片分给 Node 0。Node 0 用交错公式（3k + 0）在本地直接给新向量发身份证号 VID=6 —— 因为 Node 1 只发 3k+1、Node 2 只发 3k+2，三台机器永远不会发出重号的 VID！",
+            hl: { dispatcher: "hl-active", n0: "hl-active", n0Vid: "hl-owner" },
+            txt: {
+              dispatcher: "➡️ 把 Insert Batch 切片发给 Compute Node 0。",
+              n0Vid: "🪪 本地无锁分配 VID = 6（绝不跟 Node 1/2 撞号！）",
+              n0Job: "📥 收到新向量，已分配全局唯一 VID = 6"
+            }
+          },
+          {
+            title: "第 2 步：本地查目录 + 查哈希环看“钥匙在谁手里”",
+            desc: "Node 0 查自己内存里的 BKT Head（RNG 选点），算出这条向量需要存两份副本：一份进 Head #4，另一份进 Head #5。接着查哈希环 GetOwner()：发现 Head #4 归自己（Node 0）管，而 Head #5 归 Node 1 管！",
+            hl: { n0: "hl-active", n0Head: "hl-active" },
+            txt: {
+              n0Head: "🧭 RNG 选出目标簇：Head #4（归本机 Node 0）+ Head #5（归远端 Node 1）",
+              n0Job: "🔀 分流：本地写 #4，远端进待发快递箱 → Node 1"
+            }
+          },
+          {
+            title: "第 3 步：归自己管的本地加锁写，归别人管的攒一车发 Batch RPC",
+            desc: "对于 Head #4：Node 0 直接拿本进程内存锁，写进 TiKV。对于 Head #5：先放进 QueueRemoteAppend 队列，等这一小批处理完，打包发一次 BatchAppendRequest RPC 给专属管家 Node 1！",
+            hl: { n0: "hl-active", n1: "hl-owner", tikv: "hl-active", tikvPostings: "hl-owner" },
+            txt: {
+              n0Job: "📦 本地写完 Head #4；同时把攒好的一批请求发 BatchAppend RPC 给 Node 1",
+              n1Job: "🔑 我是 Head #5 唯一管家！用本机内存锁排队把数据追加进 TiKV，零跨机抢锁！"
+            }
+          },
+          {
+            title: "第 4 步：等待本机 + 远端全部确认落盘 TiKV 后返回成功",
+            desc: "Node 1 把整批数据安全写进 TiKV 后，回一个汇总响应（successCount）给 Node 0。Node 0 确认本地和远端都 100% 落盘 TiKV 后，向客户端返回 SUCCESS（若超时失败，客户端可放心重试，后续 GC 会自动去重）。",
+            hl: { n0: "hl-owner", n1: "hl-owner", tikv: "hl-owner" },
+            txt: {
+              n0Job: "✅ 收到 Node 1 确认！本批全部持久化进 TiKV，向 Dispatcher 返回 SUCCESS。",
+              n1Job: "✅ 已回传 BatchAppendResponse(全部成功) 给 Node 0"
+            }
+          }
+        ]
+      },
+      split: {
+        takeaway: "🎯 Split & HeadSync 总结：谁管钥匙谁负责分裂；目录变更持久化写进 TiKV 的 HeadSyncLog（黑板报）再广播通知；万一别的机器还没抄完新目录发错了门，用 Reassign 自动改投兜底！",
+        steps: [
+          {
+            title: "第 1 步：Head #5 被塞满了，只有它的专属管家 Node 1 会触发分裂",
+            desc: "随着不断写入，Node 1 发现自己管的 Head #5 超过了长度上限。因为只有 Node 1 管 Head #5，所以不会出现两台机器同时去拆 Head #5 的混乱场面。",
+            hl: { n1: "hl-warn" },
+            txt: {
+              n1Job: "⚠️ 检测到我管的 Head #5 超长！启动后台异步分裂（Split），先记一笔 SplitWAL 防崩溃。"
+            }
+          },
+          {
+            title: "第 2 步：K-means 一分为二，把新簇写进 TiKV 并更新黑板报 HeadSyncLog",
+            desc: "Node 1 清理掉里面的已删除数据，跑 K-means 把 Head #5 拆成更新后的 Head #5 和新生的 Head #9，写进 TiKV，并在 TiKV 的 HeadSyncLog 里原子记下一笔『版本 v7：新增 Head #9』，同时发广播喊 Node 0 和 Node 2 来抄作业。",
+            hl: { n1: "hl-owner", tikv: "hl-active", tikvPostings: "hl-owner", tikvSync: "hl-owner", tikvWal: "hl-active" },
+            txt: {
+              n1Head: "📖 本地目录已更新：加入新簇 Head #9",
+              n1Job: "📢 把新簇写入 TiKV + 记入 HeadSyncLog(v7) + 发 BroadcastHeadSync 广播！",
+              tikvSync: "📝 最新版本 v7：记录『Split 新增 Head #9』（就算广播丢包，各节点定期看游标也能追平！）"
+            }
+          },
+          {
+            title: "第 3 步：其他节点抄黑板更新目录 + 万一广播慢了怎么兜底？",
+            desc: "Node 0 和 Node 2 收到广播（或定期比对 TiKV 游标），把 Head #9 补进自己的内存目录。如果在抄完之前，Node 0 按旧目录把写请求发给了已被合并删掉的旧簇怎么办？接收方不会报错，而是自动触发 Reassign 按最新目录重新找最近邻簇投递！",
+            hl: { n0: "hl-owner", n2: "hl-owner", n0Head: "hl-owner", n2Head: "hl-owner", tikvSync: "hl-active" },
+            txt: {
+              n0Head: "✅ 游标追平到 v7：已把新 Head #9 补进本地 BKT 目录！",
+              n2Head: "✅ 游标追平到 v7：已把新 Head #9 补进本地 BKT 目录！",
+              n0Job: "🛡️ 兜底机制：即使短暂目录滞后发给了已消失的旧簇，接收方也会自动 Reassign 重算落点！"
+            }
+          }
+        ]
+      }
+    };
+
+    let currentFlow = "search";
+    let currentStep = 0;
+
+    const DEFAULTS = {
+      dispatcher: "接收客户端请求，按负载均衡分发给健康的 Compute Node。",
+      n0Head: "📖 本地内存：完整 BKT Head 目录副本",
+      n1Head: "📖 本地内存：完整 BKT Head 目录副本",
+      n2Head: "📖 本地内存：完整 BKT Head 目录副本",
+      n0Vid: "🪪 VID 发号器：只发 <code>3k + 0</code> (0, 3, 6...)",
+      n1Vid: "🪪 VID 发号器：只发 <code>3k + 1</code> (1, 4, 7...)",
+      n2Vid: "🪪 VID 发号器：只发 <code>3k + 2</code> (2, 5, 8...)",
+      n0Job: "⚙️ 当前动作：空闲待命",
+      n1Job: "⚙️ 当前动作：空闲待命",
+      n2Job: "⚙️ 当前动作：空闲待命",
+      tikvPostings: "🗄️ <strong>Postings 数据：</strong><br>存所有簇 <code>Head #1..#N</code> 的向量数组",
+      tikvVer: "🏷️ <strong>TiKVVersionMap：</strong><br>记录每个 VID 是否被删除或更新了版本",
+      tikvSync: "📢 <strong>HeadSyncLog：</strong><br>持久化记录每次目录新增/删除（带版本号游标）",
+      tikvWal: "🛡️ <strong>SplitWAL / Lease：</strong><br>防分裂半途崩溃的孤儿块回收日志"
+    };
+
+    const EL_MAP = {
+      dispatcher: "box-dispatcher",
+      n0: "box-n0",
+      n1: "box-n1",
+      n2: "box-n2",
+      n0Head: "n0-head",
+      n1Head: "n1-head",
+      n2Head: "n2-head",
+      n0Vid: "n0-vid",
+      n1Vid: "n1-vid",
+      n2Vid: "n2-vid",
+      tikv: "box-tikv",
+      tikvPostings: "tikv-postings",
+      tikvVer: "tikv-ver",
+      tikvSync: "tikv-sync",
+      tikvWal: "tikv-wal"
+    };
+
+    const TXT_MAP = {
+      dispatcher: "txt-dispatcher",
+      n0Head: "n0-head",
+      n1Head: "n1-head",
+      n2Head: "n2-head",
+      n0Vid: "n0-vid",
+      n1Vid: "n1-vid",
+      n2Vid: "n2-vid",
+      n0Job: "n0-job",
+      n1Job: "n1-job",
+      n2Job: "n2-job",
+      tikvPostings: "tikv-postings",
+      tikvVer: "tikv-ver",
+      tikvSync: "tikv-sync",
+      tikvWal: "tikv-wal"
+    };
+
+    function render() {
+      const flow = FLOWS[currentFlow];
+      const step = flow.steps[currentStep];
+
+      document.getElementById("stepTitle").textContent = step.title;
+      document.getElementById("stepDesc").textContent = step.desc;
+      document.getElementById("keyTakeaway").textContent = flow.takeaway;
+
+      // Reset highlights & texts
+      Object.values(EL_MAP).forEach(id => {
+        const el = document.getElementById(id);
+        el.classList.remove("hl-active", "hl-owner", "hl-warn");
+      });
+      Object.entries(TXT_MAP).forEach(([key, id]) => {
+        document.getElementById(id).innerHTML = DEFAULTS[key];
+      });
+
+      // Apply step highlights & texts
+      Object.entries(step.hl || {}).forEach(([key, cls]) => {
+        const el = document.getElementById(EL_MAP[key]);
+        if (el) el.classList.add(cls);
+      });
+      Object.entries(step.txt || {}).forEach(([key, val]) => {
+        const el = document.getElementById(TXT_MAP[key]);
+        if (el) el.innerHTML = val;
+      });
+
+      // Render step dots
+      const dotsEl = document.getElementById("stepDots");
+      dotsEl.innerHTML = "";
+      flow.steps.forEach((_, idx) => {
+        const btn = document.createElement("button");
+        btn.className = "step-dot" + (idx === currentStep ? " active" : "");
+        btn.textContent = String(idx + 1);
+        btn.addEventListener("click", () => {
+          currentStep = idx;
+          render();
+        });
+        dotsEl.appendChild(btn);
+      });
+
+      document.getElementById("prevBtn").disabled = currentStep === 0;
+      document.getElementById("nextBtn").disabled = currentStep === flow.steps.length - 1;
+    }
+
+    document.querySelectorAll(".sim-tab").forEach(tab => {
+      tab.addEventListener("click", () => {
+        document.querySelectorAll(".sim-tab").forEach(t => t.classList.remove("active"));
+        tab.classList.add("active");
+        currentFlow = tab.dataset.flow;
+        currentStep = 0;
+        render();
+      });
+    });
+
+    document.getElementById("prevBtn").addEventListener("click", () => {
+      if (currentStep > 0) {
+        currentStep--;
+        render();
+      }
+    });
+
+    document.getElementById("nextBtn").addEventListener("click", () => {
+      const len = FLOWS[currentFlow].steps.length;
+      if (currentStep < len - 1) {
+        currentStep++;
+        render();
+      }
+    });
+
+    render();
+  </script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+{
+  "commit": "539f6a60711c490d72902176cb0aad608bcb60e4",
+  "compatibility_patch_sha256": "9f466ab212bcb970737546ffef530c1990367894286c3484399b6694b9bf1a1c",
+  "compiled_binary_sha256": "926b0cf2a23563a87248178c10834a687fe8610ce799eb0d6b00caa132cd9ca9",
+  "links_new_adapters": false,
+  "native_tikv_completion_queues": 8,
+  "native_tikv_connections": 16,
+  "original_build": "/home/baotonglu/SPTAG/evaluation/2026-11-12-native-spann-10k",
+  "source_archive_sha256": "2c4818abb4442cc1aed81e978eafebeabdb3f1eff338c4eb4e35aa10d9fe186b"
+}

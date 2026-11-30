@@ -1,0 +1,170 @@
+{
+  "fileio": {
+    "DeletedIDs.bin_0": {
+      "sha256": "6faf559e7a5d098a3ece4a749ad09c0d5373ed0e270b59dacd12a8457a0c46af",
+      "size": 5000004
+    },
+    "DeletedIDs.bin_1": {
+      "sha256": "a98bdbcd0696b9c26bcae87f5ceaf414d299c7faf52f4c862278187580b0903a",
+      "size": 1002929
+    },
+    "HeadIndex/deletes.bin": {
+      "sha256": "5c4dc57c9cffe8e5b943b273023fd9947d123edd87617cd2d6a16d662fac3d0e",
+      "size": 39906
+    },
+    "HeadIndex/graph.bin": {
+      "sha256": "38ebdc07ccdf35524bdb6c538c7cfa2cdb0216cb2d00ba8dcc57d79b92fe83ab",
+      "size": 5106440
+    },
+    "HeadIndex/tree.bin": {
+      "sha256": "85c5ba7e0849ed284410dd580fafb1a2379378a488e870e287e4c84b16b3f328",
+      "size": 478764
+    },
+    "HeadIndex/vectors.bin": {
+      "sha256": "6aed8e2e1eac010c841bfdc91bfc79875122eda69afd13093438b47d66d54623",
+      "size": 5106440
+    },
+    "SPTAGHeadVectorIDs.bin": {
+      "sha256": "872089d3cc205782651d08bb85c66bdb231b347f24a1e378558cb02b1b1df8b1",
+      "size": 159584
+    },
+    "ssdmapping_0": {
+      "sha256": "1d1c9857b53484553435d3b5a567465bb51d671328302b91d3d22ac631ddd80e",
+      "size": 19238328
+    },
+    "ssdmapping_0_postings": {
+      "sha256": "0303840e3480a90207efbbbda95bb7ed81a660e32b04b6cb1c05866b272a37f1",
+      "size": 11811160064
+    },
+    "ssdmapping_0_postings_blockpool": {
+      "sha256": "9e7ad3c311ee6d31b2be7aa4998eb3a8fed08a49b2f862cd9e16ee9ab04004d0",
+      "size": 19750104
+    }
+  },
+  "rocksdb": {
+    "DeletedIDs.bin_0": {
+      "sha256": "6faf559e7a5d098a3ece4a749ad09c0d5373ed0e270b59dacd12a8457a0c46af",
+      "size": 5000004
+    },
+    "DeletedIDs.bin_1": {
+      "sha256": "a98bdbcd0696b9c26bcae87f5ceaf414d299c7faf52f4c862278187580b0903a",
+      "size": 1002929
+    },
+    "HeadIndex/deletes.bin": {
+      "sha256": "5c4dc57c9cffe8e5b943b273023fd9947d123edd87617cd2d6a16d662fac3d0e",
+      "size": 39906
+    },
+    "HeadIndex/graph.bin": {
+      "sha256": "38ebdc07ccdf35524bdb6c538c7cfa2cdb0216cb2d00ba8dcc57d79b92fe83ab",
+      "size": 5106440
+    },
+    "HeadIndex/tree.bin": {
+      "sha256": "85c5ba7e0849ed284410dd580fafb1a2379378a488e870e287e4c84b16b3f328",
+      "size": 478764
+    },
+    "HeadIndex/vectors.bin": {
+      "sha256": "6aed8e2e1eac010c841bfdc91bfc79875122eda69afd13093438b47d66d54623",
+      "size": 5106440
+    },
+    "SPTAGHeadVectorIDs.bin": {
+      "sha256": "872089d3cc205782651d08bb85c66bdb231b347f24a1e378558cb02b1b1df8b1",
+      "size": 159584
+    },
+    "rocksdb_0/000102.blob": {
+      "sha256": "bdc6dace8c6f6b85d25a4c7026b66524663885c729b2e676ca851ebf5a3e0765",
+      "size": 62711365
+    },
+    "rocksdb_0/000120.blob": {
+      "sha256": "ec8fe3078f921a78e2b5cd1dc03bfe65ed519c90e3b74b849ce467a002114614",
+      "size": 70389068
+    },
+    "rocksdb_0/000121.blob": {
+      "sha256": "36366dc6641b8e264ebc7b519b5daea30fd004275aa508c7b806cad05bd18620",
+      "size": 292264438
+    },
+    "rocksdb_0/000159.blob": {
+      "sha256": "0c1fcea2361e2fda6195b1d19783492c4ba0f7885e1fd691044e23d94c15bc09",
+      "size": 401363333
+    },
+    "rocksdb_0/000160.sst": {
+      "sha256": "b6476fd26c9ea77a2c9aac3c9ed55d32a3fba7fe2871b9e8d67c47a73a44d29a",
+      "size": 2827844
+    },
+    "rocksdb_0/000161.sst": {
+      "sha256": "847ebcf241e5c7fed33ac9dcb15e8dbd1ee1fe21789172e26438f58c0c1ad9ce",
+      "size": 418600
+    },
+    "rocksdb_0/000162.sst": {
+      "sha256": "e73c3cb87f2704b689d44f55ab2ed2e9c567aa4655728c0afc2d9770822cc05a",
+      "size": 2733880
+    },
+    "rocksdb_0/000163.blob": {
+      "sha256": "7c65e8544fa43b2ccdfd1b908eac801dfc489d8f19ece072a2369132bcd37fa5",
+      "size": 36725029
+    },
+    "rocksdb_0/000164.blob": {
+      "sha256": "e3aeef3de77256344d428fc7636aac29629116465405336ca5b04d58cc20c255",
+      "size": 349872365
+    }
+  },
+  "tikv": {
+    "DeletedIDs.bin_0": {
+      "sha256": "6faf559e7a5d098a3ece4a749ad09c0d5373ed0e270b59dacd12a8457a0c46af",
+      "size": 5000004
+    },
+    "DeletedIDs.bin_1": {
+      "sha256": "a98bdbcd0696b9c26bcae87f5ceaf414d299c7faf52f4c862278187580b0903a",
+      "size": 1002929
+    },
+    "HeadIndex/deletes.bin": {
+      "sha256": "5c4dc57c9cffe8e5b943b273023fd9947d123edd87617cd2d6a16d662fac3d0e",
+      "size": 39906
+    },
+    "HeadIndex/graph.bin": {
+      "sha256": "38ebdc07ccdf35524bdb6c538c7cfa2cdb0216cb2d00ba8dcc57d79b92fe83ab",
+      "size": 5106440
+    },
+    "HeadIndex/tree.bin": {
+      "sha256": "85c5ba7e0849ed284410dd580fafb1a2379378a488e870e287e4c84b16b3f328",
+      "size": 478764
+    },
+    "HeadIndex/vectors.bin": {
+      "sha256": "6aed8e2e1eac010c841bfdc91bfc79875122eda69afd13093438b47d66d54623",
+      "size": 5106440
+    },
+    "SPTAGHeadVectorIDs.bin": {
+      "sha256": "872089d3cc205782651d08bb85c66bdb231b347f24a1e378558cb02b1b1df8b1",
+      "size": 159584
+    }
+  },
+  "tikv-distributed": {
+    "DeletedIDs.bin_0": {
+      "sha256": "6faf559e7a5d098a3ece4a749ad09c0d5373ed0e270b59dacd12a8457a0c46af",
+      "size": 5000004
+    },
+    "DeletedIDs.bin_1": {
+      "sha256": "a98bdbcd0696b9c26bcae87f5ceaf414d299c7faf52f4c862278187580b0903a",
+      "size": 1002929
+    },
+    "HeadIndex/deletes.bin": {
+      "sha256": "5c4dc57c9cffe8e5b943b273023fd9947d123edd87617cd2d6a16d662fac3d0e",
+      "size": 39906
+    },
+    "HeadIndex/graph.bin": {
+      "sha256": "38ebdc07ccdf35524bdb6c538c7cfa2cdb0216cb2d00ba8dcc57d79b92fe83ab",
+      "size": 5106440
+    },
+    "HeadIndex/tree.bin": {
+      "sha256": "85c5ba7e0849ed284410dd580fafb1a2379378a488e870e287e4c84b16b3f328",
+      "size": 478764
+    },
+    "HeadIndex/vectors.bin": {
+      "sha256": "6aed8e2e1eac010c841bfdc91bfc79875122eda69afd13093438b47d66d54623",
+      "size": 5106440
+    },
+    "SPTAGHeadVectorIDs.bin": {
+      "sha256": "872089d3cc205782651d08bb85c66bdb231b347f24a1e378558cb02b1b1df8b1",
+      "size": 159584
+    }
+  }
+}

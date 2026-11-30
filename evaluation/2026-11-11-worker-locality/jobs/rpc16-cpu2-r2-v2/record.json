@@ -1,0 +1,25 @@
+{
+  "command": [
+    "nice",
+    "-n",
+    "10",
+    "taskset",
+    "-c",
+    "2",
+    "/home/baotonglu/.copilot/session-state/bdc176fc-dad0-4047-b20e-44617f35d16f/files/worker-cause-20261111/bin/driver",
+    "query",
+    "client",
+    "127.0.0.1:35699",
+    "/home/baotonglu/.copilot/session-state/bdc176fc-dad0-4047-b20e-44617f35d16f/files/serving-multitenant-20261110/input/query.public.10K.u8bin",
+    "/home/baotonglu/.copilot/session-state/bdc176fc-dad0-4047-b20e-44617f35d16f/files/worker-cause-20261111/jobs/rpc16-cpu2-r2-v2/results.csv",
+    "1",
+    "1",
+    "8",
+    "5",
+    "uniform",
+    "only"
+  ],
+  "returncode": 0,
+  "wall_s": 13.303774815052748,
+  "cpus": "2"
+}

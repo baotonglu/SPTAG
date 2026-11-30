@@ -1,0 +1,18 @@
+{
+  "production_source_unchanged": true,
+  "original_formal_results_unchanged": true,
+  "scaling_timing_processes": 12,
+  "smaller_batch_processes": 6,
+  "initial_completion_processes": 3,
+  "interleaved_completion_processes": 6,
+  "same_layout_control_processes": 6,
+  "diagnostic_variant_concurrent_answer_rows": 100000,
+  "same_layout_native_equal_answer_rows": 1200000,
+  "root_cause_closed": false,
+  "retained_invalid_attempts": [
+    "process-exit procfs sampler failure",
+    "system-disk direct working files and timed-out synchronization attempts"
+  ],
+  "perf_permission_unavailable": true,
+  "global_host_settings_changed": false
+}

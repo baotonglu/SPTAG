@@ -1,0 +1,9 @@
+{
+  "index-3/DeletedIDs.bin_0": "6faf559e7a5d098a3ece4a749ad09c0d5373ed0e270b59dacd12a8457a0c46af",
+  "index-3/DeletedIDs.bin_1": "a98bdbcd0696b9c26bcae87f5ceaf414d299c7faf52f4c862278187580b0903a",
+  "index-3/HeadIndex/deletes.bin": "5c4dc57c9cffe8e5b943b273023fd9947d123edd87617cd2d6a16d662fac3d0e",
+  "index-3/HeadIndex/graph.bin": "38ebdc07ccdf35524bdb6c538c7cfa2cdb0216cb2d00ba8dcc57d79b92fe83ab",
+  "index-3/HeadIndex/tree.bin": "85c5ba7e0849ed284410dd580fafb1a2379378a488e870e287e4c84b16b3f328",
+  "index-3/HeadIndex/vectors.bin": "6aed8e2e1eac010c841bfdc91bfc79875122eda69afd13093438b47d66d54623",
+  "index-3/SPTAGHeadVectorIDs.bin": "872089d3cc205782651d08bb85c66bdb231b347f24a1e378558cb02b1b1df8b1"
+}

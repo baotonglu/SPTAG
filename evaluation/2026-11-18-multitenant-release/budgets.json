@@ -1,0 +1,30 @@
+{
+  "1m-1-equal": {
+    "all_resident_bytes": 133113201,
+    "pressure_bytes": 66556601
+  },
+  "1m-128-equal": {
+    "all_resident_bytes": 1254365827,
+    "pressure_bytes": 627182914
+  },
+  "1m-32-equal": {
+    "all_resident_bytes": 421657392,
+    "pressure_bytes": 210828696
+  },
+  "1m-8-equal": {
+    "all_resident_bytes": 208016729,
+    "pressure_bytes": 104008365
+  },
+  "1m-8-mixed": {
+    "all_resident_bytes": 207532000,
+    "pressure_bytes": 103766000
+  },
+  "1m-128-mixed": {
+    "all_resident_bytes": 1254596905,
+    "pressure_bytes": 627298453
+  },
+  "1m-32-mixed": {
+    "all_resident_bytes": 420704678,
+    "pressure_bytes": 210352339
+  }
+}

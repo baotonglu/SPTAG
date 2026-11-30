@@ -1,0 +1,273 @@
+{
+  "actual_runtime_nice_affinity": "raw/r*/client-runtime.json",
+  "dependency_ldd": "\tlinux-vdso.so.1 (0x00007c01dfec5000)\n\tlibsnappy.so.1 => /lib/x86_64-linux-gnu/libsnappy.so.1 (0x00007c01dfea4000)\n\tlibbz2.so.1.0 => /lib/x86_64-linux-gnu/libbz2.so.1.0 (0x00007c01dfe90000)\n\tliblz4.so.1 => /lib/x86_64-linux-gnu/liblz4.so.1 (0x00007c01dfe6e000)\n\tlibzstd.so.1 => /lib/x86_64-linux-gnu/libzstd.so.1 (0x00007c01dfdb4000)\n\tlibtbb.so.12 => /lib/x86_64-linux-gnu/libtbb.so.12 (0x00007c01dfd60000)\n\tlibgrpc++.so.1.51 => /lib/x86_64-linux-gnu/libgrpc++.so.1.51 (0x00007c01def46000)\n\tlibgrpc.so.29 => /lib/x86_64-linux-gnu/libgrpc.so.29 (0x00007c01de800000)\n\tlibz.so.1 => /lib/x86_64-linux-gnu/libz.so.1 (0x00007c01dfd42000)\n\tlibgpr.so.29 => /lib/x86_64-linux-gnu/libgpr.so.29 (0x00007c01dfd32000)\n\tlibm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x00007c01dee5d000)\n\tlibabsl_synchronization.so.20220623 => /lib/x86_64-linux-gnu/libabsl_synchronization.so.20220623 (0x00007c01dfd21000)\n\tlibprotobuf.so.32 => /lib/x86_64-linux-gnu/libprotobuf.so.32 (0x00007c01de400000)\n\tlibstdc++.so.6 => /lib/x86_64-linux-gnu/libstdc++.so.6 (0x00007c01de000000)\n\tlibgcc_s.so.1 => /lib/x86_64-linux-gnu/libgcc_s.so.1 (0x00007c01dfcf1000)\n\tlibc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x00007c01ddc00000)\n\t/lib64/ld-linux-x86-64.so.2 (0x00007c01dfec7000)\n\tlibupb.so.29 => /lib/x86_64-linux-gnu/libupb.so.29 (0x00007c01dee30000)\n\tlibabsl_raw_hash_set.so.20220623 => /lib/x86_64-linux-gnu/libabsl_raw_hash_set.so.20220623 (0x00007c01dfcea000)\n\tlibabsl_hash.so.20220623 => /lib/x86_64-linux-gnu/libabsl_hash.so.20220623 (0x00007c01dfce5000)\n\tlibabsl_statusor.so.20220623 => /lib/x86_64-linux-gnu/libabsl_statusor.so.20220623 (0x00007c01dfcdf000)\n\tlibabsl_status.so.20220623 => /lib/x86_64-linux-gnu/libabsl_status.so.20220623 (0x00007c01dee25000)\n\tlibabsl_strings.so.20220623 => /lib/x86_64-linux-gnu/libabsl_strings.so.20220623 (0x00007c01dee06000)\n\tlibabsl_throw_delegate.so.20220623 => /lib/x86_64-linux-gnu/libabsl_throw_delegate.so.20220623 (0x00007c01dedfd000)\n\tlibcares.so.2 => /lib/x86_64-linux-gnu/libcares.so.2 (0x00007c01dedd5000)\n\tlibssl.so.3 => /lib/x86_64-linux-gnu/libssl.so.3 (0x00007c01de756000)\n\tlibcrypto.so.3 => /lib/x86_64-linux-gnu/libcrypto.so.3 (0x00007c01dd600000)\n\tlibaddress_sorting.so.29 => /lib/x86_64-linux-gnu/libaddress_sorting.so.29 (0x00007c01dedd0000)\n\tlibre2.so.10 => /lib/x86_64-linux-gnu/libre2.so.10 (0x00007c01de6f4000)\n\tlibabsl_bad_variant_access.so.20220623 => /lib/x86_64-linux-gnu/libabsl_bad_variant_access.so.20220623 (0x00007c01dedc9000)\n\tlibabsl_random_internal_pool_urbg.so.20220623 => /lib/x86_64-linux-gnu/libabsl_random_internal_pool_urbg.so.20220623 (0x00007c01dedc3000)\n\tlibabsl_random_internal_randen.so.20220623 => /lib/x86_64-linux-gnu/libabsl_random_internal_randen.so.20220623 (0x00007c01dedbe000)\n\tlibabsl_random_internal_randen_hwaes_impl.so.20220623 => /lib/x86_64-linux-gnu/libabsl_random_internal_randen_hwaes_impl.so.20220623 (0x00007c01dedb9000)\n\tlibabsl_random_internal_randen_slow.so.20220623 => /lib/x86_64-linux-gnu/libabsl_random_internal_randen_slow.so.20220623 (0x00007c01dedb1000)\n\tlibabsl_cord.so.20220623 => /lib/x86_64-linux-gnu/libabsl_cord.so.20220623 (0x00007c01ded98000)\n\tlibabsl_bad_optional_access.so.20220623 => /lib/x86_64-linux-gnu/libabsl_bad_optional_access.so.20220623 (0x00007c01ded93000)\n\tlibabsl_cordz_info.so.20220623 => /lib/x86_64-linux-gnu/libabsl_cordz_info.so.20220623 (0x00007c01ded8b000)\n\tlibabsl_str_format_internal.so.20220623 => /lib/x86_64-linux-gnu/libabsl_str_format_internal.so.20220623 (0x00007c01de3e6000)\n\tlibabsl_time.so.20220623 => /lib/x86_64-linux-gnu/libabsl_time.so.20220623 (0x00007c01ded77000)\n\tlibabsl_time_zone.so.20220623 => /lib/x86_64-linux-gnu/libabsl_time_zone.so.20220623 (0x00007c01de3cc000)\n\tlibabsl_spinlock_wait.so.20220623 => /lib/x86_64-linux-gnu/libabsl_spinlock_wait.so.20220623 (0x00007c01ded72000)\n\tlibabsl_raw_logging_internal.so.20220623 => /lib/x86_64-linux-gnu/libabsl_raw_logging_internal.so.20220623 (0x00007c01de6ef000)\n\tlibabsl_graphcycles_internal.so.20220623 => /lib/x86_64-linux-gnu/libabsl_graphcycles_internal.so.20220623 (0x00007c01de3c4000)\n\tlibabsl_stacktrace.so.20220623 => /lib/x86_64-linux-gnu/libabsl_stacktrace.so.20220623 (0x00007c01de3bf000)\n\tlibabsl_symbolize.so.20220623 => /lib/x86_64-linux-gnu/libabsl_symbolize.so.20220623 (0x00007c01de3b7000)\n\tlibabsl_malloc_internal.so.20220623 => /lib/x86_64-linux-gnu/libabsl_malloc_internal.so.20220623 (0x00007c01de3b1000)\n\tlibabsl_base.so.20220623 => /lib/x86_64-linux-gnu/libabsl_base.so.20220623 (0x00007c01de3ab000)\n\tlibabsl_city.so.20220623 => /lib/x86_64-linux-gnu/libabsl_city.so.20220623 (0x00007c01de3a6000)\n\tlibabsl_low_level_hash.so.20220623 => /lib/x86_64-linux-gnu/libabsl_low_level_hash.so.20220623 (0x00007c01de39f000)\n\tlibabsl_strerror.so.20220623 => /lib/x86_64-linux-gnu/libabsl_strerror.so.20220623 (0x00007c01de39a000)\n\tlibabsl_strings_internal.so.20220623 => /lib/x86_64-linux-gnu/libabsl_strings_internal.so.20220623 (0x00007c01de394000)\n\tlibabsl_random_internal_seed_material.so.20220623 => /lib/x86_64-linux-gnu/libabsl_random_internal_seed_material.so.20220623 (0x00007c01de38f000)\n\tlibabsl_random_seed_gen_exception.so.20220623 => /lib/x86_64-linux-gnu/libabsl_random_seed_gen_exception.so.20220623 (0x00007c01de38a000)\n\tlibabsl_random_internal_randen_hwaes.so.20220623 => /lib/x86_64-linux-gnu/libabsl_random_internal_randen_hwaes.so.20220623 (0x00007c01de383000)\n\tlibabsl_random_internal_platform.so.20220623 => /lib/x86_64-linux-gnu/libabsl_random_internal_platform.so.20220623 (0x00007c01de37d000)\n\tlibabsl_cord_internal.so.20220623 => /lib/x86_64-linux-gnu/libabsl_cord_internal.so.20220623 (0x00007c01de361000)\n\tlibabsl_cordz_functions.so.20220623 => /lib/x86_64-linux-gnu/libabsl_cordz_functions.so.20220623 (0x00007c01de35c000)\n\tlibabsl_cordz_handle.so.20220623 => /lib/x86_64-linux-gnu/libabsl_cordz_handle.so.20220623 (0x00007c01de356000)\n\tlibabsl_int128.so.20220623 => /lib/x86_64-linux-gnu/libabsl_int128.so.20220623 (0x00007c01de34d000)\n\tlibabsl_debugging_internal.so.20220623 => /lib/x86_64-linux-gnu/libabsl_debugging_internal.so.20220623 (0x00007c01de346000)\n\tlibabsl_demangle_internal.so.20220623 => /lib/x86_64-linux-gnu/libabsl_demangle_internal.so.20220623 (0x00007c01de33c000)\n\tlibabsl_exponential_biased.so.20220623 => /lib/x86_64-linux-gnu/libabsl_exponential_biased.so.20220623 (0x00007c01de337000)\n",
+  "dependency_sha256": {
+    "/lib/x86_64-linux-gnu/libabsl_bad_optional_access.so.20220623": {
+      "resolved": "/usr/lib/x86_64-linux-gnu/libabsl_bad_optional_access.so.20220623.0.0",
+      "sha256": "5e287863dcdf5703b04fc8ecd4198ce64281dc6bf42571676c702dd53d1cbbdc"
+    },
+    "/lib/x86_64-linux-gnu/libabsl_bad_variant_access.so.20220623": {
+      "resolved": "/usr/lib/x86_64-linux-gnu/libabsl_bad_variant_access.so.20220623.0.0",
+      "sha256": "675c9583fba0c0eb14493c6ebd87e84ba84ca4b4cc496ff986b8db1cf0bf6ac1"
+    },
+    "/lib/x86_64-linux-gnu/libabsl_base.so.20220623": {
+      "resolved": "/usr/lib/x86_64-linux-gnu/libabsl_base.so.20220623.0.0",
+      "sha256": "3e8f0569820421d972053cb4930c8580cf693100826ac5829e7b55dc21e189e7"
+    },
+    "/lib/x86_64-linux-gnu/libabsl_city.so.20220623": {
+      "resolved": "/usr/lib/x86_64-linux-gnu/libabsl_city.so.20220623.0.0",
+      "sha256": "1038475130ce7afb3debd522710930ac3317affeba008026e204798bdb77839b"
+    },
+    "/lib/x86_64-linux-gnu/libabsl_cord.so.20220623": {
+      "resolved": "/usr/lib/x86_64-linux-gnu/libabsl_cord.so.20220623.0.0",
+      "sha256": "9536f841b3a7d0e1acd5fbb5172076b9009f041b01df50c5386e6fc85f770a99"
+    },
+    "/lib/x86_64-linux-gnu/libabsl_cord_internal.so.20220623": {
+      "resolved": "/usr/lib/x86_64-linux-gnu/libabsl_cord_internal.so.20220623.0.0",
+      "sha256": "a603366d3836597ac1f1db7a3876797785cfee70b3686028d145ceb8beaccb88"
+    },
+    "/lib/x86_64-linux-gnu/libabsl_cordz_functions.so.20220623": {
+      "resolved": "/usr/lib/x86_64-linux-gnu/libabsl_cordz_functions.so.20220623.0.0",
+      "sha256": "3a8d0ce172b0b75fcfe38a963b46d79d2e777bf6c3e8669a8b6c1e9b241cd11d"
+    },
+    "/lib/x86_64-linux-gnu/libabsl_cordz_handle.so.20220623": {
+      "resolved": "/usr/lib/x86_64-linux-gnu/libabsl_cordz_handle.so.20220623.0.0",
+      "sha256": "2ac3911de1210b41ddc8a44d44e8b572e2cf01cdfbfbcbf49abc8865e3a95908"
+    },
+    "/lib/x86_64-linux-gnu/libabsl_cordz_info.so.20220623": {
+      "resolved": "/usr/lib/x86_64-linux-gnu/libabsl_cordz_info.so.20220623.0.0",
+      "sha256": "192a5a88729b597f9d6576775dd718600f546046025d9ae54a2805564fc73926"
+    },
+    "/lib/x86_64-linux-gnu/libabsl_debugging_internal.so.20220623": {
+      "resolved": "/usr/lib/x86_64-linux-gnu/libabsl_debugging_internal.so.20220623.0.0",
+      "sha256": "c87455d57d7b9c8b434fd3c251899acf98073f411bf6a3caf0dd73e836cf0706"
+    },
+    "/lib/x86_64-linux-gnu/libabsl_demangle_internal.so.20220623": {
+      "resolved": "/usr/lib/x86_64-linux-gnu/libabsl_demangle_internal.so.20220623.0.0",
+      "sha256": "7b5dedce477e918b7acb98cad7245c291bdc56e64bd77a1c43fd66203c9094e3"
+    },
+    "/lib/x86_64-linux-gnu/libabsl_exponential_biased.so.20220623": {
+      "resolved": "/usr/lib/x86_64-linux-gnu/libabsl_exponential_biased.so.20220623.0.0",
+      "sha256": "93f649d7ee65a8505bc8080bbb51206bbcf7a66900ac6c710a6d9d15ac97a994"
+    },
+    "/lib/x86_64-linux-gnu/libabsl_graphcycles_internal.so.20220623": {
+      "resolved": "/usr/lib/x86_64-linux-gnu/libabsl_graphcycles_internal.so.20220623.0.0",
+      "sha256": "fbfb724d7b37cd3e459bbfede0cd1baa3b85a50449440512f7fba54b315d0cb1"
+    },
+    "/lib/x86_64-linux-gnu/libabsl_hash.so.20220623": {
+      "resolved": "/usr/lib/x86_64-linux-gnu/libabsl_hash.so.20220623.0.0",
+      "sha256": "824f52e9a21a512ec7d34112ae4cb446dd4078c62f74a26f0a672456ad82910f"
+    },
+    "/lib/x86_64-linux-gnu/libabsl_int128.so.20220623": {
+      "resolved": "/usr/lib/x86_64-linux-gnu/libabsl_int128.so.20220623.0.0",
+      "sha256": "d1a033657b97b6467f6a1a1d5aceff6ea56d00608840db7966dcbc0fd3c91ffb"
+    },
+    "/lib/x86_64-linux-gnu/libabsl_low_level_hash.so.20220623": {
+      "resolved": "/usr/lib/x86_64-linux-gnu/libabsl_low_level_hash.so.20220623.0.0",
+      "sha256": "24e2a51f5ff92730c41658431651d8653f0c19e26069e7ec1bd086fa38d46cab"
+    },
+    "/lib/x86_64-linux-gnu/libabsl_malloc_internal.so.20220623": {
+      "resolved": "/usr/lib/x86_64-linux-gnu/libabsl_malloc_internal.so.20220623.0.0",
+      "sha256": "8fe5552915edab38e7879e836555b252d84aff8356d4c485a851948775a4b8d1"
+    },
+    "/lib/x86_64-linux-gnu/libabsl_random_internal_platform.so.20220623": {
+      "resolved": "/usr/lib/x86_64-linux-gnu/libabsl_random_internal_platform.so.20220623.0.0",
+      "sha256": "eb62c3cf28a7dafb062478877d79b52f13e906902217457cd46052db2aaf4e3e"
+    },
+    "/lib/x86_64-linux-gnu/libabsl_random_internal_pool_urbg.so.20220623": {
+      "resolved": "/usr/lib/x86_64-linux-gnu/libabsl_random_internal_pool_urbg.so.20220623.0.0",
+      "sha256": "28136f88cd2ed39b1c7824891b65b7169f2f2d542113f9ded827398de5fcdd94"
+    },
+    "/lib/x86_64-linux-gnu/libabsl_random_internal_randen.so.20220623": {
+      "resolved": "/usr/lib/x86_64-linux-gnu/libabsl_random_internal_randen.so.20220623.0.0",
+      "sha256": "72e0ae2dd208b77f6895fe74026f5edda95f63eba77eb42f66ba95ac38f394dc"
+    },
+    "/lib/x86_64-linux-gnu/libabsl_random_internal_randen_hwaes.so.20220623": {
+      "resolved": "/usr/lib/x86_64-linux-gnu/libabsl_random_internal_randen_hwaes.so.20220623.0.0",
+      "sha256": "087420dde48dd8681c4459f3908e762e277ae4197e996ad5df8949e978c863e8"
+    },
+    "/lib/x86_64-linux-gnu/libabsl_random_internal_randen_hwaes_impl.so.20220623": {
+      "resolved": "/usr/lib/x86_64-linux-gnu/libabsl_random_internal_randen_hwaes_impl.so.20220623.0.0",
+      "sha256": "da2a08240e3f161dd433f7e1153db71a53c71f7e2c4d7c7f556bd20e81ffc0f7"
+    },
+    "/lib/x86_64-linux-gnu/libabsl_random_internal_randen_slow.so.20220623": {
+      "resolved": "/usr/lib/x86_64-linux-gnu/libabsl_random_internal_randen_slow.so.20220623.0.0",
+      "sha256": "356c8efd20d55a84a4d71e09b0aad11ab6f42e493d283e116332a8ae23b9a094"
+    },
+    "/lib/x86_64-linux-gnu/libabsl_random_internal_seed_material.so.20220623": {
+      "resolved": "/usr/lib/x86_64-linux-gnu/libabsl_random_internal_seed_material.so.20220623.0.0",
+      "sha256": "00caa0eecc2e80e866cfc59c0d95ecd9ea2bdbd4ead0731f39ee4ffa05364146"
+    },
+    "/lib/x86_64-linux-gnu/libabsl_random_seed_gen_exception.so.20220623": {
+      "resolved": "/usr/lib/x86_64-linux-gnu/libabsl_random_seed_gen_exception.so.20220623.0.0",
+      "sha256": "1352877f2b51661cf721e152e964705e04f0b5631c8f71941f480238d2a23bbf"
+    },
+    "/lib/x86_64-linux-gnu/libabsl_raw_hash_set.so.20220623": {
+      "resolved": "/usr/lib/x86_64-linux-gnu/libabsl_raw_hash_set.so.20220623.0.0",
+      "sha256": "4c774c98e3c9d16d6b12aafda688a6af5391ecb7ee46ac0a7d10ddb2205970ed"
+    },
+    "/lib/x86_64-linux-gnu/libabsl_raw_logging_internal.so.20220623": {
+      "resolved": "/usr/lib/x86_64-linux-gnu/libabsl_raw_logging_internal.so.20220623.0.0",
+      "sha256": "ba514da06b84f6a27765b91b2c4180b82d82eea2f4518c95e6f6ac556a9122d8"
+    },
+    "/lib/x86_64-linux-gnu/libabsl_spinlock_wait.so.20220623": {
+      "resolved": "/usr/lib/x86_64-linux-gnu/libabsl_spinlock_wait.so.20220623.0.0",
+      "sha256": "40710162278d96975c7fe4829d56c6b5bddc2c4dee7636a348ecdf62e0353f5c"
+    },
+    "/lib/x86_64-linux-gnu/libabsl_stacktrace.so.20220623": {
+      "resolved": "/usr/lib/x86_64-linux-gnu/libabsl_stacktrace.so.20220623.0.0",
+      "sha256": "b61e56ed0db93a439cff450f3b558e8827d58bf41c84a4fea0172831b546b90b"
+    },
+    "/lib/x86_64-linux-gnu/libabsl_status.so.20220623": {
+      "resolved": "/usr/lib/x86_64-linux-gnu/libabsl_status.so.20220623.0.0",
+      "sha256": "e867fc72890f1051896ff7c4eef7c4d30fdce9423230b682a1b75c5f34d3d0da"
+    },
+    "/lib/x86_64-linux-gnu/libabsl_statusor.so.20220623": {
+      "resolved": "/usr/lib/x86_64-linux-gnu/libabsl_statusor.so.20220623.0.0",
+      "sha256": "a5ef8a976ca8f2c3a3d4e057595375e66c104d506fb185a9024774aeabdd794c"
+    },
+    "/lib/x86_64-linux-gnu/libabsl_str_format_internal.so.20220623": {
+      "resolved": "/usr/lib/x86_64-linux-gnu/libabsl_str_format_internal.so.20220623.0.0",
+      "sha256": "9731d4767a609b4a5b894bc967a3acc76b0d4105140663b9bb00995f765c7067"
+    },
+    "/lib/x86_64-linux-gnu/libabsl_strerror.so.20220623": {
+      "resolved": "/usr/lib/x86_64-linux-gnu/libabsl_strerror.so.20220623.0.0",
+      "sha256": "7e80dd6d2ade7163f3b4e7ee1900bf4be516d99eb41384afb443ad7e627c1722"
+    },
+    "/lib/x86_64-linux-gnu/libabsl_strings.so.20220623": {
+      "resolved": "/usr/lib/x86_64-linux-gnu/libabsl_strings.so.20220623.0.0",
+      "sha256": "7c14e122c7bf05eaac2bd31c74cf1677c01898e6421e40c50767c33e9e9564b2"
+    },
+    "/lib/x86_64-linux-gnu/libabsl_strings_internal.so.20220623": {
+      "resolved": "/usr/lib/x86_64-linux-gnu/libabsl_strings_internal.so.20220623.0.0",
+      "sha256": "f69b22ba9219d57b6dfeb86aee1591b93268b2cca86801af4ac6c8f057a738d8"
+    },
+    "/lib/x86_64-linux-gnu/libabsl_symbolize.so.20220623": {
+      "resolved": "/usr/lib/x86_64-linux-gnu/libabsl_symbolize.so.20220623.0.0",
+      "sha256": "9ddd86a02f02c1e9e73965e4cfd68444e5909d14432b7d1b2368a470538e122b"
+    },
+    "/lib/x86_64-linux-gnu/libabsl_synchronization.so.20220623": {
+      "resolved": "/usr/lib/x86_64-linux-gnu/libabsl_synchronization.so.20220623.0.0",
+      "sha256": "91d691623fd231670ca8f0b8d7c784f04e6e14a7a36284b508da9189a495d416"
+    },
+    "/lib/x86_64-linux-gnu/libabsl_throw_delegate.so.20220623": {
+      "resolved": "/usr/lib/x86_64-linux-gnu/libabsl_throw_delegate.so.20220623.0.0",
+      "sha256": "336db4303a23bdbadedd27d41901bcef40aeaf81a63589a23aee9d76575d81b7"
+    },
+    "/lib/x86_64-linux-gnu/libabsl_time.so.20220623": {
+      "resolved": "/usr/lib/x86_64-linux-gnu/libabsl_time.so.20220623.0.0",
+      "sha256": "32701d0d0b7ac7bc5b701f15ec38c40c4bea499cf910393f6b6fa90a43926d54"
+    },
+    "/lib/x86_64-linux-gnu/libabsl_time_zone.so.20220623": {
+      "resolved": "/usr/lib/x86_64-linux-gnu/libabsl_time_zone.so.20220623.0.0",
+      "sha256": "1f2c9c6bedd75a526d10243d5093fb8688cdeca987c02cfef8476fc64097d984"
+    },
+    "/lib/x86_64-linux-gnu/libaddress_sorting.so.29": {
+      "resolved": "/usr/lib/x86_64-linux-gnu/libaddress_sorting.so.29.0.0",
+      "sha256": "f31aad11d3bda33e03436ca6cb6a68bb5e0bb5a3c4807c97a723f95280804484"
+    },
+    "/lib/x86_64-linux-gnu/libbz2.so.1.0": {
+      "resolved": "/usr/lib/x86_64-linux-gnu/libbz2.so.1.0.4",
+      "sha256": "cc08c9f50a8009ffd6391e0116a100369b11ca9238fa52392c019e6645b122a1"
+    },
+    "/lib/x86_64-linux-gnu/libc.so.6": {
+      "resolved": "/usr/lib/x86_64-linux-gnu/libc.so.6",
+      "sha256": "3a15d66867d83762c7f2f1e37359cb8f6c5743edb369c65285cb0b1c4f7498bf"
+    },
+    "/lib/x86_64-linux-gnu/libcares.so.2": {
+      "resolved": "/usr/lib/x86_64-linux-gnu/libcares.so.2.12.0",
+      "sha256": "ed2b63475a9370c08fe7d7340f84200f836638c2341e686846e1218dd3324040"
+    },
+    "/lib/x86_64-linux-gnu/libcrypto.so.3": {
+      "resolved": "/usr/lib/x86_64-linux-gnu/libcrypto.so.3",
+      "sha256": "6866ed711dab8927e1bf82bf1cd30e828bdfc34f3cc1e83b1c9eb01ce6c37d9a"
+    },
+    "/lib/x86_64-linux-gnu/libgcc_s.so.1": {
+      "resolved": "/usr/lib/x86_64-linux-gnu/libgcc_s.so.1",
+      "sha256": "d93224d2b0dab4247598be683adca02f5cf00586f99c187579cd7e92058fb7cb"
+    },
+    "/lib/x86_64-linux-gnu/libgpr.so.29": {
+      "resolved": "/usr/lib/x86_64-linux-gnu/libgpr.so.29.0.0",
+      "sha256": "3b7455754a67368fd408300b9303614829eba59e26464ce56d563d2a932f9088"
+    },
+    "/lib/x86_64-linux-gnu/libgrpc++.so.1.51": {
+      "resolved": "/usr/lib/x86_64-linux-gnu/libgrpc++.so.1.51.1",
+      "sha256": "03d68719ace1dc26d3bd5740b98e36edf178ec8e212797f706777a8d36ad0303"
+    },
+    "/lib/x86_64-linux-gnu/libgrpc.so.29": {
+      "resolved": "/usr/lib/x86_64-linux-gnu/libgrpc.so.29.0.0",
+      "sha256": "be73a4fd477883fc443f67485854f05a4fc2ca496f59601574ebcfb983c8dbad"
+    },
+    "/lib/x86_64-linux-gnu/liblz4.so.1": {
+      "resolved": "/usr/lib/x86_64-linux-gnu/liblz4.so.1.9.4",
+      "sha256": "40bffd0a098387368b16b992abd5f7cf43c0fa2f05cabe5a6d483719554adfda"
+    },
+    "/lib/x86_64-linux-gnu/libm.so.6": {
+      "resolved": "/usr/lib/x86_64-linux-gnu/libm.so.6",
+      "sha256": "fce00b6f25f459cf4ae0b7fae4257909a1a8a86f9149e7c029a5d617baf1ccd0"
+    },
+    "/lib/x86_64-linux-gnu/libprotobuf.so.32": {
+      "resolved": "/usr/lib/x86_64-linux-gnu/libprotobuf.so.32.0.12",
+      "sha256": "53a2a625a30418d6ea84438b04c9196214dec51a30476596ee9be45ccadb0404"
+    },
+    "/lib/x86_64-linux-gnu/libre2.so.10": {
+      "resolved": "/usr/lib/x86_64-linux-gnu/libre2.so.10.0.0",
+      "sha256": "579f3d2c1c1344086271e421d8f3565e80da1878976b8fcc1f567f7f450b39ae"
+    },
+    "/lib/x86_64-linux-gnu/libsnappy.so.1": {
+      "resolved": "/usr/lib/x86_64-linux-gnu/libsnappy.so.1.1.10",
+      "sha256": "955acc8eec21bea1fe890ebf75e73d1c94438264d55e042c10ad1a7a57c2e065"
+    },
+    "/lib/x86_64-linux-gnu/libssl.so.3": {
+      "resolved": "/usr/lib/x86_64-linux-gnu/libssl.so.3",
+      "sha256": "a40e7b67489bbd257e432c700ff8f6a1ad796425b5eccecdc2930127fdd86624"
+    },
+    "/lib/x86_64-linux-gnu/libstdc++.so.6": {
+      "resolved": "/usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.33",
+      "sha256": "1fd75fe70354a416d75aef22bcae68c47bd25d20e2d0568c30b1a9838cf62f11"
+    },
+    "/lib/x86_64-linux-gnu/libtbb.so.12": {
+      "resolved": "/usr/lib/x86_64-linux-gnu/libtbb.so.12.11",
+      "sha256": "1e2a936d4519f2a4f2e62411a9f680f967a4742525ecf5c2dcac57f1b82501e7"
+    },
+    "/lib/x86_64-linux-gnu/libupb.so.29": {
+      "resolved": "/usr/lib/x86_64-linux-gnu/libupb.so.29.0.0",
+      "sha256": "fff550056acdd8d310adada266d9f66135fb72d2e47115d01fc97f6ddfee5e49"
+    },
+    "/lib/x86_64-linux-gnu/libz.so.1": {
+      "resolved": "/usr/lib/x86_64-linux-gnu/libz.so.1.3",
+      "sha256": "f61677c7bdb7c2aa2a243ea781bfd16afcb361cede7b4ef76127a9d8eb9a5242"
+    },
+    "/lib/x86_64-linux-gnu/libzstd.so.1": {
+      "resolved": "/usr/lib/x86_64-linux-gnu/libzstd.so.1.5.5",
+      "sha256": "0a2128bc10841fb29e76d08d945864dfb0b6a66da5df6df5d8299197439e54bb"
+    },
+    "/lib64/ld-linux-x86-64.so.2": {
+      "resolved": "/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2",
+      "sha256": "c20a2dc8917c755f02b94049356320fe1f62ac7d9f8994731f807d9df39302da"
+    }
+  },
+  "executable_sha256": "a277d4cca733c00eee2a105659bbf2621454e86d9a71dd38b56e30c3ff86f725",
+  "numpy": "1.26.4",
+  "platform": {
+    "machine": "x86_64",
+    "node": "GCRAZGDL1547",
+    "processor": "x86_64",
+    "release": "7.0.0-1017-azure",
+    "system": "Linux",
+    "version": "#17~24.04.1-Ubuntu SMP PREEMPT Thu Sep 24 18:46:57 UTC 2026"
+  },
+  "preserved_executable": "configs/postingbackendperf",
+  "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+  "scope": "Capture after timing; executable hash must equal pre-campaign identity.",
+  "selected_environment": {
+    "OMP_NUM_THREADS": "8",
+    "OPENBLAS_NUM_THREADS": "1"
+  },
+  "tool_versions": {
+    "cmake": "cmake version 3.28.3\n\nCMake suite maintained and supported by Kitware (kitware.com/cmake).\n",
+    "compiler": "g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0\nCopyright (C) 2023 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n",
+    "libc": "ldd (Ubuntu GLIBC 2.39-0ubuntu8.9) 2.39\nCopyright (C) 2024 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\nWritten by Roland McGrath and Ulrich Drepper.\n",
+    "ninja": "1.11.1\n"
+  }
+}

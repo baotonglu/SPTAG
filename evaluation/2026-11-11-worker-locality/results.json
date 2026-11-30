@@ -1,0 +1,340 @@
+{
+  "successful_windows": 60,
+  "affinity": {
+    "windows": 24,
+    "matched_prefix": 1981,
+    "groups": {
+      "inproc-wide": {
+        "qps": 365.625,
+        "means": {
+          "total_ms": 2.742446228840653,
+          "search_ms": 2.742446228840653,
+          "search_cpu_ms": 2.7432980593976106,
+          "outside_ms": 0.0
+        }
+      },
+      "rpc1-wide": {
+        "qps": 311.75,
+        "means": {
+          "total_ms": 3.124014127881541,
+          "search_ms": 2.9856068527679622,
+          "search_cpu_ms": 2.986800700992765,
+          "outside_ms": 0.138407275113579
+        }
+      },
+      "rpc16-wide": {
+        "qps": 258.75,
+        "means": {
+          "total_ms": 3.897158028268551,
+          "search_ms": 3.7283904671041563,
+          "search_cpu_ms": 3.7299342104997475,
+          "outside_ms": 0.1687675611643951
+        }
+      },
+      "inproc-cpu2": {
+        "qps": 345.0,
+        "means": {
+          "total_ms": 2.882264969207471,
+          "search_ms": 2.882264969207471,
+          "search_cpu_ms": 2.8833131357900053,
+          "outside_ms": 0.0
+        }
+      },
+      "rpc1-cpu2": {
+        "qps": 303.5,
+        "means": {
+          "total_ms": 3.297316183913848,
+          "search_ms": 3.1542003769140163,
+          "search_cpu_ms": 3.1308512382635034,
+          "outside_ms": 0.14311580699983173
+        }
+      },
+      "rpc16-cpu2": {
+        "qps": 279.625,
+        "means": {
+          "total_ms": 3.5371683806158507,
+          "search_ms": 3.415532075046273,
+          "search_cpu_ms": 3.3774965179202425,
+          "outside_ms": 0.12163630556957766
+        }
+      },
+      "rpc1-l3": {
+        "qps": 319.0,
+        "means": {
+          "total_ms": 3.12767415867407,
+          "search_ms": 2.9887128356049133,
+          "search_cpu_ms": 2.989968879353862,
+          "outside_ms": 0.13896132306915698
+        }
+      },
+      "rpc16-l3": {
+        "qps": 272.75,
+        "means": {
+          "total_ms": 3.6319467935386167,
+          "search_ms": 3.4810819787985867,
+          "search_cpu_ms": 3.4827167799091368,
+          "outside_ms": 0.15086481474003027
+        }
+      }
+    }
+  },
+  "stages": {
+    "windows": 27,
+    "matched_prefix": 2046,
+    "groups": {
+      "inproc-tls": {
+        "qps": 352.625,
+        "means": {
+          "total_ms": 2.8063374001303356,
+          "search_ms": 2.8063374001303356,
+          "search_cpu_ms": 2.807077359074617,
+          "allocation_ms": 0.004544274519387423,
+          "head_ms": 0.2978008388725969,
+          "disk_ms": 2.5017430702183123,
+          "finalization_ms": 0.0005559855001629195,
+          "workspace_get_ms": 0.00014209954382535028,
+          "workspace_init_ms": 0.00018861420658194852,
+          "setup_ms": 0.022039657706093188,
+          "multiget_ms": 1.2157781335940046,
+          "posting_loop_ms": 1.2541124812642555,
+          "reported_comp_ms": 1.1851749755620724,
+          "outside_ms": 0.0
+        }
+      },
+      "rpc1-tls": {
+        "qps": 320.5,
+        "means": {
+          "total_ms": 3.1093820402411207,
+          "search_ms": 2.968649769631802,
+          "search_cpu_ms": 2.9698541238188336,
+          "allocation_ms": 0.005683111111111111,
+          "head_ms": 0.32000796823069405,
+          "disk_ms": 2.64036940892799,
+          "finalization_ms": 0.0006809983708048224,
+          "workspace_get_ms": 0.00014172482893450635,
+          "workspace_init_ms": 0.00010528152492668622,
+          "setup_ms": 0.022674319322254808,
+          "multiget_ms": 1.265141301401108,
+          "posting_loop_ms": 1.342231349299446,
+          "reported_comp_ms": 1.273273541870316,
+          "outside_ms": 0.14073227060931898
+        }
+      },
+      "rpc16-tls": {
+        "qps": 265.375,
+        "means": {
+          "total_ms": 3.766044449006191,
+          "search_ms": 3.6014315671228414,
+          "search_cpu_ms": 3.602979141251222,
+          "allocation_ms": 0.008470252362333008,
+          "head_ms": 0.4393529869664386,
+          "disk_ms": 3.1501581339198435,
+          "finalization_ms": 0.0006836397849462366,
+          "workspace_get_ms": 0.00029737080482241773,
+          "workspace_init_ms": 0.0004815822743564679,
+          "setup_ms": 0.04306255620723363,
+          "multiget_ms": 1.4341101098077549,
+          "posting_loop_ms": 1.6612091441837733,
+          "reported_comp_ms": 1.5918975236233301,
+          "outside_ms": 0.16461288188334963
+        }
+      },
+      "rpc1-tls-cpu2": {
+        "qps": 326.0,
+        "means": {
+          "total_ms": 3.05015655392636,
+          "search_ms": 2.9081710995438255,
+          "search_cpu_ms": 2.90954160133594,
+          "allocation_ms": 0.00475250293255132,
+          "head_ms": 0.313622692245031,
+          "disk_ms": 2.5874172776148585,
+          "finalization_ms": 0.0005836528185076572,
+          "workspace_get_ms": 0.00013595063538611926,
+          "workspace_init_ms": 0.00011105588139459107,
+          "setup_ms": 0.022309778755294885,
+          "multiget_ms": 1.2586855795047247,
+          "posting_loop_ms": 1.2963517798957316,
+          "reported_comp_ms": 1.227152329749104,
+          "outside_ms": 0.14198545438253501
+        }
+      },
+      "rpc16-tls-cpu2": {
+        "qps": 283.625,
+        "means": {
+          "total_ms": 3.5218460992179863,
+          "search_ms": 3.373160462202672,
+          "search_cpu_ms": 3.3744413978494623,
+          "allocation_ms": 0.007898764418377321,
+          "head_ms": 0.399264954056696,
+          "disk_ms": 2.9631169592701205,
+          "finalization_ms": 0.0006142160312805474,
+          "workspace_get_ms": 0.00026347100032583906,
+          "workspace_init_ms": 0.0004953670576735092,
+          "setup_ms": 0.04692538497882046,
+          "multiget_ms": 1.3507279594330401,
+          "posting_loop_ms": 1.5544996844248942,
+          "reported_comp_ms": 1.4852347670250896,
+          "outside_ms": 0.14868563701531443
+        }
+      },
+      "rpc16-pool-spann": {
+        "qps": 276.75,
+        "means": {
+          "total_ms": 3.5407555881394592,
+          "search_ms": 3.381926178071033,
+          "search_cpu_ms": 3.383455714565005,
+          "allocation_ms": 0.0060286575431736725,
+          "head_ms": 0.4116447849462366,
+          "disk_ms": 2.961072407135875,
+          "finalization_ms": 0.0007065529488432715,
+          "workspace_get_ms": 0.00021104887585532748,
+          "workspace_init_ms": 0.00025483659172368853,
+          "setup_ms": 0.031531543173672204,
+          "multiget_ms": 1.3895220697295536,
+          "posting_loop_ms": 1.52913748647768,
+          "reported_comp_ms": 1.4598655913978495,
+          "outside_ms": 0.15882941006842619
+        }
+      },
+      "rpc16-pool-head": {
+        "qps": 281.375,
+        "means": {
+          "total_ms": 3.5707765461062237,
+          "search_ms": 3.410027805474096,
+          "search_cpu_ms": 3.4113573154121863,
+          "allocation_ms": 0.008013934832192897,
+          "head_ms": 0.38929868931247963,
+          "disk_ms": 3.009564711795373,
+          "finalization_ms": 0.0006082174975562073,
+          "workspace_get_ms": 0.00041026621049201694,
+          "workspace_init_ms": 0.00036245845552297163,
+          "setup_ms": 0.04294669468882372,
+          "multiget_ms": 1.4089384662756599,
+          "posting_loop_ms": 1.5457544491691104,
+          "reported_comp_ms": 1.4764530791788855,
+          "outside_ms": 0.16074874063212774
+        }
+      },
+      "rpc16-pool-both": {
+        "qps": 293.75,
+        "means": {
+          "total_ms": 3.4430341842619745,
+          "search_ms": 3.2833004879439556,
+          "search_cpu_ms": 3.284792567937439,
+          "allocation_ms": 0.005674603616813294,
+          "head_ms": 0.3788905241120886,
+          "disk_ms": 2.8955857608341478,
+          "finalization_ms": 0.0007434281524926686,
+          "workspace_get_ms": 0.00016130058651026393,
+          "workspace_init_ms": 0.00019963897034864776,
+          "setup_ms": 0.03435377305311176,
+          "multiget_ms": 1.3961086596611274,
+          "posting_loop_ms": 1.4542244292929294,
+          "reported_comp_ms": 1.3850423590746173,
+          "outside_ms": 0.1597336963180189
+        }
+      },
+      "rpc16-pool-both-cpu2": {
+        "qps": 313.75,
+        "means": {
+          "total_ms": 3.1490056143695013,
+          "search_ms": 3.0044129517758225,
+          "search_cpu_ms": 3.005737291463017,
+          "allocation_ms": 0.004773254969045291,
+          "head_ms": 0.3191055366568915,
+          "disk_ms": 2.6779727934180513,
+          "finalization_ms": 0.0006111884978820463,
+          "workspace_get_ms": 0.00010708651026392962,
+          "workspace_init_ms": 0.00015158634734441185,
+          "setup_ms": 0.02206404871293581,
+          "multiget_ms": 1.303850899641577,
+          "posting_loop_ms": 1.342021907135875,
+          "reported_comp_ms": 1.2728057999348321,
+          "outside_ms": 0.14459266259367873
+        }
+      }
+    }
+  },
+  "no_tcp": {
+    "windows": 9,
+    "matched_prefix": 2179,
+    "groups": {
+      "serial1-tls": {
+        "qps": 352.25,
+        "means": {
+          "total_ms": 2.811258990209576,
+          "search_ms": 2.7748841115190457,
+          "search_cpu_ms": 2.7760568332568454,
+          "allocation_ms": 0.004884353067156188,
+          "head_ms": 0.2937636611595533,
+          "disk_ms": 2.4733307635000767,
+          "finalization_ms": 0.0004925605017592167,
+          "workspace_get_ms": 0.00018069404925806945,
+          "workspace_init_ms": 0.00016778614043139057,
+          "setup_ms": 0.021571656570292183,
+          "multiget_ms": 1.2040029222885116,
+          "posting_loop_ms": 1.2379974575493347,
+          "reported_comp_ms": 1.1690729692519504,
+          "outside_ms": 0.036374878690530826
+        }
+      },
+      "serial16-tls": {
+        "qps": 283.125,
+        "means": {
+          "total_ms": 3.5269522019274895,
+          "search_ms": 3.4830186512161543,
+          "search_cpu_ms": 3.4842597463668348,
+          "allocation_ms": 0.007130994186935903,
+          "head_ms": 0.42285689215236344,
+          "disk_ms": 3.0497080715924736,
+          "finalization_ms": 0.0005543633165060425,
+          "workspace_get_ms": 0.00039175952271684256,
+          "workspace_init_ms": 0.0005187098057212789,
+          "setup_ms": 0.05009552271684259,
+          "multiget_ms": 1.3453062189077558,
+          "posting_loop_ms": 1.6431760777114885,
+          "reported_comp_ms": 1.5741340064249656,
+          "outside_ms": 0.04393355071133548
+        }
+      },
+      "serial16-pool-both-cpu2": {
+        "qps": 323.375,
+        "means": {
+          "total_ms": 3.0819631936668195,
+          "search_ms": 3.040738910203457,
+          "search_cpu_ms": 3.0419304934985467,
+          "allocation_ms": 0.005128210494110448,
+          "head_ms": 0.3156069054612207,
+          "disk_ms": 2.7166497226556525,
+          "finalization_ms": 0.0006407234205292948,
+          "workspace_get_ms": 0.00012682820865840598,
+          "workspace_init_ms": 0.00018253051858650756,
+          "setup_ms": 0.02206420131558819,
+          "multiget_ms": 1.255003085360257,
+          "posting_loop_ms": 1.4296186212329816,
+          "reported_comp_ms": 1.3606853296619243,
+          "outside_ms": 0.0412242834633624
+        }
+      }
+    }
+  },
+  "validation": {
+    "total_measured_requests": 147553,
+    "raw_requests_and_timestamps_checked": true,
+    "matched_queries_and_layer_work_verified": true,
+    "result_hashes_match_across_rpc_and_no_tcp": true,
+    "result_hash_cross_study_prefix": 2046,
+    "actual_factory_type_and_workspace_identity_verified": true,
+    "search_only_cpu_affinity_verified": true
+  },
+  "limitations": [
+    "Shared virtual machine, three serving repeats on one fixed graph, no independent rebuilds.",
+    "CLOCK_MONOTONIC timing and thread CPU clocks; hardware performance counters unavailable.",
+    "The original archive controls, instrumented-core study, and no-TCP study are separate campaigns; do not subtract their individual window QPS as additive causal percentages.",
+    "Workspace-pool and CPU-affinity interventions identify execution-environment effects, not exact L1/L2/LLC miss counts, allocator costs, CPU-frequency or VM-host scheduling contributions.",
+    "Search-only CPU2 cases exclude CPU2 from startup, socket and caller masks; all search workers are pinned to CPU2. These are diagnostic C1 controls, not proposed C16 defaults.",
+    "SharedPoolWorkSpaceFactory is an isolated diagnostic ablation. No production factory, server defaults or scheduling code was changed.",
+    "C1 means only one in-flight request throughout, including the 16-worker no-TCP controls.",
+    "Result hashes cover five result IDs and distance bit patterns, not a new independent ground-truth recall evaluation."
+  ]
+}

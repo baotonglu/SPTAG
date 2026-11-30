@@ -1,0 +1,33 @@
+--- a/AnnService/inc/Helper/ConcurrentSet.h
++++ b/AnnService/inc/Helper/ConcurrentSet.h
+@@ -233,6 +233,10 @@
+                 using const_iterator = typename ConcurrentMap<K, V>::const_iterator;
+ 
+             public:
++                // Diagnostic only: the experiment never mutates the loaded version map.
++                iterator ReadOnlyFindUnlocked(const K &k) { return m_data.find(k); }
++                iterator ReadOnlyEndUnlocked() { return m_data.end(); }
++
+                 iterator find(const K &k)
+                 {
+                     std::shared_lock<std::shared_timed_mutex> lock(m_lock);
+--- a/AnnService/inc/Core/Common/LocalVersionMap.h
++++ b/AnnService/inc/Core/Common/LocalVersionMap.h
+@@ -9,6 +9,7 @@
+ #include <array>
+ #include <atomic>
+ #include <cassert>
++#include <cstdlib>
+ #include <limits>
+ #include <mutex>
+ #include <shared_mutex>
+@@ -42,6 +43,9 @@
+             }
+ 
+             bool Deleted(const SizeType& key) override {
++                static const bool readOnlyUnlocked = std::getenv("HOT70_READONLY_UNLOCKED") != nullptr;
++                if (readOnlyUnlocked)
++                    return m_label.ReadOnlyFindUnlocked(key) == m_label.ReadOnlyEndUnlocked();
+                 if (m_label.find(key) != m_label.end()) return false;
+                 return true;
+             }

@@ -1,0 +1,16 @@
+{
+  "95bcb20_16channels_8cq_is_ancestor": true,
+  "TenantIndexManager_header_absent": true,
+  "build_dependencies": "System RocksDB, zstd, Boost, TBB, gRPC/protobuf; generated kvproto stubs from exact archived commit.",
+  "commit": "539f6a60711c490d72902176cb0aad608bcb60e4",
+  "compatibility": "Exactly compatibility-complete.patch: original baseline null-merge/MultiGet buffer/missing-key and CAS compatibility fixes; duplicate io_uring symbol removal; header include ordering/path fix. No native TiKV/FileIO/LocalVersionMap/TiKVVersionMap/search-logic modifications.",
+  "pretenant": true,
+  "source_choice": "Last retained validated pretenant report revision; descendant of native TiKV transport optimization. The later tenant implementation starts after this revision. No current shared-adapter source linked.",
+  "unmodified_native_component_hashes": {
+    "AnnService/inc/Core/Common/LocalVersionMap.h": "b6e9275653368b59caa566bc93c6e6902332e9a6b9967bb9f28178a17891f639",
+    "AnnService/inc/Core/Common/TiKVVersionMap.h": "d5adab2aa614f5bbbccdb94cb0c414695f5a03b82db77c8d95120610ea11ddbb",
+    "AnnService/inc/Core/SPANN/ExtraFileController.h": "0842cf3b2e535ff60d910dc044814fd133cedbe511745d4b37f548f77ec3d6c3",
+    "AnnService/inc/Core/SPANN/ExtraTiKVController.h": "755304b13da630cb5d7931e4d67e9435327943429c6a1731d1dde3a26b94a589"
+  },
+  "zstd_submodule": "e47e674cd09583ff0503f0f6defd6d23d8b718d3"
+}

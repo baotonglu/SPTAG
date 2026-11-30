@@ -1,0 +1,611 @@
+[
+  {
+    "name": "copy-shared",
+    "command": [
+      "cp",
+      "-a",
+      "--reflink=auto",
+      "/home/baotonglu/.copilot/session-state/bdc176fc-dad0-4047-b20e-44617f35d16f/files/serving-multitenant-20261110/nodes/1m-1-equal",
+      "/datadisk/sptag-bdc176fc-matched-query-20261111/shared"
+    ],
+    "cpu_affinity": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "nice": 10,
+    "started_utc": "2026-11-11T15:29:17Z",
+    "environment": {
+      "OMP_NUM_THREADS": "8",
+      "OPENBLAS_NUM_THREADS": "1"
+    },
+    "exit_code": 0,
+    "elapsed_s": 0.9668292086571455
+  },
+  {
+    "name": "clone-private",
+    "command": [
+      "/home/baotonglu/.copilot/session-state/bdc176fc-dad0-4047-b20e-44617f35d16f/files/serving-multitenant-20261110/bin/servingperf",
+      "clone-private",
+      "/datadisk/sptag-bdc176fc-matched-query-20261111/shared",
+      "/datadisk/sptag-bdc176fc-matched-query-20261111/rocksdb-cached",
+      "tenant-000"
+    ],
+    "cpu_affinity": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "nice": 10,
+    "started_utc": "2026-11-11T15:29:18Z",
+    "environment": {
+      "OMP_NUM_THREADS": "8",
+      "OPENBLAS_NUM_THREADS": "1"
+    },
+    "exit_code": 0,
+    "elapsed_s": 10.09176830900833
+  },
+  {
+    "name": "pack-fileio",
+    "command": [
+      "/home/baotonglu/.copilot/session-state/bdc176fc-dad0-4047-b20e-44617f35d16f/files/private-backends-20261111/native-v4",
+      "convert-fileio",
+      "/datadisk/sptag-bdc176fc-matched-query-20261111/rocksdb-cached",
+      "/datadisk/sptag-bdc176fc-matched-query-20261111/fileio",
+      "/home/baotonglu/.copilot/session-state/bdc176fc-dad0-4047-b20e-44617f35d16f/files/matched200-20261111/postings.csv"
+    ],
+    "cpu_affinity": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "nice": 10,
+    "started_utc": "2026-11-11T15:29:29Z",
+    "environment": {
+      "OMP_NUM_THREADS": "8",
+      "OPENBLAS_NUM_THREADS": "1"
+    },
+    "exit_code": 0,
+    "elapsed_s": 29.546651017852128
+  },
+  {
+    "name": "pilot-copy-before-native-compaction",
+    "command": [
+      "cp",
+      "-a",
+      "--reflink=auto",
+      "/datadisk/sptag-bdc176fc-matched-query-20261111/rocksdb-cached",
+      "/datadisk/sptag-bdc176fc-matched-query-20261111/rocksdb-nocache"
+    ],
+    "cpu_affinity": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "nice": 10,
+    "started_utc": "2026-11-11T15:29:58Z",
+    "environment": {
+      "OMP_NUM_THREADS": "8",
+      "OPENBLAS_NUM_THREADS": "1"
+    },
+    "exit_code": 0,
+    "elapsed_s": 0.41516610514372587,
+    "excluded": "Native-open pilot compacted the cached clone; recreate uncached copy from settled layout before both audited/measured settings."
+  },
+  {
+    "name": "pilot-header-not-selected",
+    "command": [
+      "/home/baotonglu/.copilot/session-state/bdc176fc-dad0-4047-b20e-44617f35d16f/files/matched200-20261111/bench",
+      "/datadisk/sptag-bdc176fc-matched-query-20261111/rocksdb-cached",
+      "/home/baotonglu/.copilot/session-state/bdc176fc-dad0-4047-b20e-44617f35d16f/files/serving-multitenant-20261110/input/queries-200.u8bin",
+      "/home/baotonglu/.copilot/session-state/bdc176fc-dad0-4047-b20e-44617f35d16f/files/matched200-20261111/audit-rocksdb-cached"
+    ],
+    "cpu_affinity": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "nice": 10,
+    "started_utc": "2026-11-11T15:30:00Z",
+    "environment": {
+      "OMP_NUM_THREADS": "8",
+      "OPENBLAS_NUM_THREADS": "1",
+      "SPTAG_BENCH_CACHE_AUDIT": "1"
+    },
+    "exit_code": 0,
+    "elapsed_s": 1.2678232290782034,
+    "excluded": "Cache audit failed: relative include selected original header before diagnostic overlay. Preserved but excluded from measurements; include selection corrected before any reported runs."
+  },
+  {
+    "name": "copy-uncached",
+    "command": [
+      "cp",
+      "-a",
+      "--reflink=auto",
+      "/datadisk/sptag-bdc176fc-matched-query-20261111/rocksdb-cached",
+      "/datadisk/sptag-bdc176fc-matched-query-20261111/rocksdb-nocache"
+    ],
+    "cpu_affinity": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "nice": 10,
+    "started_utc": "2026-11-11T15:33:54Z",
+    "environment": {
+      "OMP_NUM_THREADS": "8",
+      "OPENBLAS_NUM_THREADS": "1"
+    },
+    "exit_code": 0,
+    "elapsed_s": 0.4158397149294615
+  },
+  {
+    "name": "audit-rocksdb-cached",
+    "command": [
+      "/home/baotonglu/.copilot/session-state/bdc176fc-dad0-4047-b20e-44617f35d16f/files/matched200-20261111/bench",
+      "/datadisk/sptag-bdc176fc-matched-query-20261111/rocksdb-cached",
+      "/home/baotonglu/.copilot/session-state/bdc176fc-dad0-4047-b20e-44617f35d16f/files/serving-multitenant-20261110/input/queries-200.u8bin",
+      "/home/baotonglu/.copilot/session-state/bdc176fc-dad0-4047-b20e-44617f35d16f/files/matched200-20261111/audit-rocksdb-cached"
+    ],
+    "cpu_affinity": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "nice": 10,
+    "started_utc": "2026-11-11T15:33:56Z",
+    "environment": {
+      "OMP_NUM_THREADS": "8",
+      "OPENBLAS_NUM_THREADS": "1",
+      "SPTAG_BENCH_CACHE_AUDIT": "1"
+    },
+    "exit_code": 0,
+    "elapsed_s": 0.7164494525641203
+  },
+  {
+    "name": "audit-rocksdb-nocache",
+    "command": [
+      "/home/baotonglu/.copilot/session-state/bdc176fc-dad0-4047-b20e-44617f35d16f/files/matched200-20261111/bench",
+      "/datadisk/sptag-bdc176fc-matched-query-20261111/rocksdb-nocache",
+      "/home/baotonglu/.copilot/session-state/bdc176fc-dad0-4047-b20e-44617f35d16f/files/serving-multitenant-20261110/input/queries-200.u8bin",
+      "/home/baotonglu/.copilot/session-state/bdc176fc-dad0-4047-b20e-44617f35d16f/files/matched200-20261111/audit-rocksdb-nocache"
+    ],
+    "cpu_affinity": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "nice": 10,
+    "started_utc": "2026-11-11T15:33:56Z",
+    "environment": {
+      "OMP_NUM_THREADS": "8",
+      "OPENBLAS_NUM_THREADS": "1",
+      "SPTAG_BENCH_NO_READ_CACHE": "1",
+      "SPTAG_BENCH_CACHE_AUDIT": "1"
+    },
+    "exit_code": 0,
+    "elapsed_s": 3.220502275042236
+  },
+  {
+    "name": "r0-fileio",
+    "command": [
+      "/home/baotonglu/.copilot/session-state/bdc176fc-dad0-4047-b20e-44617f35d16f/files/matched200-20261111/bench",
+      "/datadisk/sptag-bdc176fc-matched-query-20261111/fileio",
+      "/home/baotonglu/.copilot/session-state/bdc176fc-dad0-4047-b20e-44617f35d16f/files/serving-multitenant-20261110/input/queries-200.u8bin",
+      "/home/baotonglu/.copilot/session-state/bdc176fc-dad0-4047-b20e-44617f35d16f/files/matched200-20261111/r0-fileio"
+    ],
+    "cpu_affinity": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "nice": 10,
+    "started_utc": "2026-11-11T15:34:00Z",
+    "environment": {
+      "OMP_NUM_THREADS": "8",
+      "OPENBLAS_NUM_THREADS": "1"
+    },
+    "exit_code": 0,
+    "elapsed_s": 1.868470043875277
+  },
+  {
+    "name": "r0-rocksdb-cached",
+    "command": [
+      "/home/baotonglu/.copilot/session-state/bdc176fc-dad0-4047-b20e-44617f35d16f/files/matched200-20261111/bench",
+      "/datadisk/sptag-bdc176fc-matched-query-20261111/rocksdb-cached",
+      "/home/baotonglu/.copilot/session-state/bdc176fc-dad0-4047-b20e-44617f35d16f/files/serving-multitenant-20261110/input/queries-200.u8bin",
+      "/home/baotonglu/.copilot/session-state/bdc176fc-dad0-4047-b20e-44617f35d16f/files/matched200-20261111/r0-rocksdb-cached"
+    ],
+    "cpu_affinity": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "nice": 10,
+    "started_utc": "2026-11-11T15:34:01Z",
+    "environment": {
+      "OMP_NUM_THREADS": "8",
+      "OPENBLAS_NUM_THREADS": "1"
+    },
+    "exit_code": 0,
+    "elapsed_s": 0.7165542989969254
+  },
+  {
+    "name": "r0-rocksdb-nocache",
+    "command": [
+      "/home/baotonglu/.copilot/session-state/bdc176fc-dad0-4047-b20e-44617f35d16f/files/matched200-20261111/bench",
+      "/datadisk/sptag-bdc176fc-matched-query-20261111/rocksdb-nocache",
+      "/home/baotonglu/.copilot/session-state/bdc176fc-dad0-4047-b20e-44617f35d16f/files/serving-multitenant-20261110/input/queries-200.u8bin",
+      "/home/baotonglu/.copilot/session-state/bdc176fc-dad0-4047-b20e-44617f35d16f/files/matched200-20261111/r0-rocksdb-nocache"
+    ],
+    "cpu_affinity": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "nice": 10,
+    "started_utc": "2026-11-11T15:34:02Z",
+    "environment": {
+      "OMP_NUM_THREADS": "8",
+      "OPENBLAS_NUM_THREADS": "1",
+      "SPTAG_BENCH_NO_READ_CACHE": "1"
+    },
+    "exit_code": 0,
+    "elapsed_s": 2.2186433649621904
+  },
+  {
+    "name": "r1-rocksdb-nocache",
+    "command": [
+      "/home/baotonglu/.copilot/session-state/bdc176fc-dad0-4047-b20e-44617f35d16f/files/matched200-20261111/bench",
+      "/datadisk/sptag-bdc176fc-matched-query-20261111/rocksdb-nocache",
+      "/home/baotonglu/.copilot/session-state/bdc176fc-dad0-4047-b20e-44617f35d16f/files/serving-multitenant-20261110/input/queries-200.u8bin",
+      "/home/baotonglu/.copilot/session-state/bdc176fc-dad0-4047-b20e-44617f35d16f/files/matched200-20261111/r1-rocksdb-nocache"
+    ],
+    "cpu_affinity": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "nice": 10,
+    "started_utc": "2026-11-11T15:34:04Z",
+    "environment": {
+      "OMP_NUM_THREADS": "8",
+      "OPENBLAS_NUM_THREADS": "1",
+      "SPTAG_BENCH_NO_READ_CACHE": "1"
+    },
+    "exit_code": 0,
+    "elapsed_s": 2.2186738257296383
+  },
+  {
+    "name": "r1-rocksdb-cached",
+    "command": [
+      "/home/baotonglu/.copilot/session-state/bdc176fc-dad0-4047-b20e-44617f35d16f/files/matched200-20261111/bench",
+      "/datadisk/sptag-bdc176fc-matched-query-20261111/rocksdb-cached",
+      "/home/baotonglu/.copilot/session-state/bdc176fc-dad0-4047-b20e-44617f35d16f/files/serving-multitenant-20261110/input/queries-200.u8bin",
+      "/home/baotonglu/.copilot/session-state/bdc176fc-dad0-4047-b20e-44617f35d16f/files/matched200-20261111/r1-rocksdb-cached"
+    ],
+    "cpu_affinity": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "nice": 10,
+    "started_utc": "2026-11-11T15:34:07Z",
+    "environment": {
+      "OMP_NUM_THREADS": "8",
+      "OPENBLAS_NUM_THREADS": "1"
+    },
+    "exit_code": 0,
+    "elapsed_s": 0.716551074758172
+  },
+  {
+    "name": "r1-fileio",
+    "command": [
+      "/home/baotonglu/.copilot/session-state/bdc176fc-dad0-4047-b20e-44617f35d16f/files/matched200-20261111/bench",
+      "/datadisk/sptag-bdc176fc-matched-query-20261111/fileio",
+      "/home/baotonglu/.copilot/session-state/bdc176fc-dad0-4047-b20e-44617f35d16f/files/serving-multitenant-20261110/input/queries-200.u8bin",
+      "/home/baotonglu/.copilot/session-state/bdc176fc-dad0-4047-b20e-44617f35d16f/files/matched200-20261111/r1-fileio"
+    ],
+    "cpu_affinity": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "nice": 10,
+    "started_utc": "2026-11-11T15:34:07Z",
+    "environment": {
+      "OMP_NUM_THREADS": "8",
+      "OPENBLAS_NUM_THREADS": "1"
+    },
+    "exit_code": 0,
+    "elapsed_s": 1.8709628898650408
+  },
+  {
+    "name": "r2-rocksdb-cached",
+    "command": [
+      "/home/baotonglu/.copilot/session-state/bdc176fc-dad0-4047-b20e-44617f35d16f/files/matched200-20261111/bench",
+      "/datadisk/sptag-bdc176fc-matched-query-20261111/rocksdb-cached",
+      "/home/baotonglu/.copilot/session-state/bdc176fc-dad0-4047-b20e-44617f35d16f/files/serving-multitenant-20261110/input/queries-200.u8bin",
+      "/home/baotonglu/.copilot/session-state/bdc176fc-dad0-4047-b20e-44617f35d16f/files/matched200-20261111/r2-rocksdb-cached"
+    ],
+    "cpu_affinity": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "nice": 10,
+    "started_utc": "2026-11-11T15:34:09Z",
+    "environment": {
+      "OMP_NUM_THREADS": "8",
+      "OPENBLAS_NUM_THREADS": "1"
+    },
+    "exit_code": 0,
+    "elapsed_s": 0.7164301723241806
+  },
+  {
+    "name": "r2-fileio",
+    "command": [
+      "/home/baotonglu/.copilot/session-state/bdc176fc-dad0-4047-b20e-44617f35d16f/files/matched200-20261111/bench",
+      "/datadisk/sptag-bdc176fc-matched-query-20261111/fileio",
+      "/home/baotonglu/.copilot/session-state/bdc176fc-dad0-4047-b20e-44617f35d16f/files/serving-multitenant-20261110/input/queries-200.u8bin",
+      "/home/baotonglu/.copilot/session-state/bdc176fc-dad0-4047-b20e-44617f35d16f/files/matched200-20261111/r2-fileio"
+    ],
+    "cpu_affinity": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "nice": 10,
+    "started_utc": "2026-11-11T15:34:10Z",
+    "environment": {
+      "OMP_NUM_THREADS": "8",
+      "OPENBLAS_NUM_THREADS": "1"
+    },
+    "exit_code": 0,
+    "elapsed_s": 1.8702158140949905
+  },
+  {
+    "name": "r2-rocksdb-nocache",
+    "command": [
+      "/home/baotonglu/.copilot/session-state/bdc176fc-dad0-4047-b20e-44617f35d16f/files/matched200-20261111/bench",
+      "/datadisk/sptag-bdc176fc-matched-query-20261111/rocksdb-nocache",
+      "/home/baotonglu/.copilot/session-state/bdc176fc-dad0-4047-b20e-44617f35d16f/files/serving-multitenant-20261110/input/queries-200.u8bin",
+      "/home/baotonglu/.copilot/session-state/bdc176fc-dad0-4047-b20e-44617f35d16f/files/matched200-20261111/r2-rocksdb-nocache"
+    ],
+    "cpu_affinity": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "nice": 10,
+    "started_utc": "2026-11-11T15:34:12Z",
+    "environment": {
+      "OMP_NUM_THREADS": "8",
+      "OPENBLAS_NUM_THREADS": "1",
+      "SPTAG_BENCH_NO_READ_CACHE": "1"
+    },
+    "exit_code": 0,
+    "elapsed_s": 2.219002072699368
+  }
+]

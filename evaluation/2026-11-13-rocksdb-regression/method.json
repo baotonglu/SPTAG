@@ -1,0 +1,32 @@
+{
+  "cpu": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+  ],
+  "environment": {
+    "OMP_NUM_THREADS": "8",
+    "OPENBLAS_NUM_THREADS": "1"
+  },
+  "input": "/datadisk/sptag-backends-bdc176fc/sift10m-all-20261112",
+  "native_binary_sha256": "926b0cf2a23563a87248178c10834a687fe8610ce799eb0d6b00caa132cd9ca9",
+  "nice": 10,
+  "no_global_cache_drop": true,
+  "no_server_or_production_changes": true,
+  "profile": "userspace SIGPROF, 250Hz, first measured pass only; perf denied at paranoid=4",
+  "shared_binary_sha256": "780de7256dfd2cc63779071f7d85f7fa7b8acb08b19e242a599046961e95b665",
+  "work": "/datadisk/sptag-backends-bdc176fc/rocksdb-diagnosis-20261113"
+}

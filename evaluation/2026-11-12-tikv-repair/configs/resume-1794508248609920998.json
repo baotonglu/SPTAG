@@ -1,0 +1,8 @@
+{
+  "already_verified": [
+    "r0-tikv-direct-1"
+  ],
+  "controller_sha256": "ae29ffc739545c47bec0f5f400bf1c7553335c9de0ae0d36cc83882a1cad1ac3",
+  "reason": "Continue unattempted cases after a pre-query infrastructure interruption",
+  "time": 1794508248.6099281
+}

@@ -1,0 +1,17 @@
+{
+  "inproc-c1-r1": "inproc-c1-r1",
+  "cpp-c1-w16-r1": "cpp-c1-w16-r1",
+  "cpp-c1-w1-r1": "cpp-c1-w1-r1",
+  "inproc-c16-r1": "inproc-c16-r1",
+  "cpp-c16-w16-r1": "cpp-c16-w16-r1",
+  "cpp-c1-w16-r2": "cpp-c1-w16-r2",
+  "cpp-c1-w1-r2": "cpp-c1-w1-r2",
+  "inproc-c16-r2": "inproc-c16-r2",
+  "cpp-c16-w16-r2": "cpp-c16-w16-r2-retry1",
+  "inproc-c1-r2": "inproc-c1-r2",
+  "cpp-c1-w1-r3": "cpp-c1-w1-r3",
+  "inproc-c16-r3": "inproc-c16-r3",
+  "cpp-c16-w16-r3": "cpp-c16-w16-r3",
+  "inproc-c1-r3": "inproc-c1-r3",
+  "cpp-c1-w16-r3": "cpp-c1-w16-r3"
+}

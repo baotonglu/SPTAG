@@ -1,0 +1,25 @@
+{
+  "binaries": {
+    "/home/baotonglu/SPTAG/evaluation/2026-11-12-sift10m-all-backends/nativebench-error-evidence": "40238fdae42e02cd12a9bd74ad35db846fc9e3bc74df0a157ba985cacaf1b0e8",
+    "/home/baotonglu/SPTAG/evaluation/2026-11-12-sift10m-all-backends/postingbackendperf-error-evidence": "0e2971cd3f54057267fcd86fdb5ab80c32354f8415c603baffc48a35de6084ef"
+  },
+  "changes": "Only serialize existing status/result buffers after the timed interval before fatal validation; append attempted/buffer-slot flags. Shared namespace identity is recorded before restore. No production source/client/retry/deadline/core change; no extra query/priming pass.",
+  "core_static_library_sha256": {
+    "/home/baotonglu/SPTAG/Release/libDistanceUtils.a": "032a0205cd486696a2930948656010168ef399ab37343f4a8d9519c594543bc9",
+    "/home/baotonglu/SPTAG/Release/libSPTAGLibStatic.a": "70deef55f37eabdc0af0897aa6d3221684017a4755d00fe43ab12f186dae34c7",
+    "/home/baotonglu/SPTAG/Release/libzstd.a": "42c33d6fc32fcddab980b375d85af719301dd9b1e995afc9d925528b0aedf5c3",
+    "/home/baotonglu/SPTAG/evaluation/2026-11-12-native-spann-10k/source/Release/libDistanceUtils.a": "e6ad742315a13da9e4cf759c0594c86cd3f009111c81edb3f4b5970f064be245",
+    "/home/baotonglu/SPTAG/evaluation/2026-11-12-native-spann-10k/source/Release/libSPTAGLibStatic.a": "18caa4f37ac5cd4d2fdd440c27fae58777b858ecfe912defa6f64a956712746e",
+    "/usr/lib/x86_64-linux-gnu/libnuma.a": "ca7be4d61c027a7340ede18078070283831118558338ae104629a258b609dc3e",
+    "/usr/lib/x86_64-linux-gnu/libpthread.a": "f0a17a43c74d2fe5474fa2fd29c8f14799e777d7d75a2cc4d11c20a6e7b161c5",
+    "/usr/lib/x86_64-linux-gnu/librocksdb.a": "aebbbe520611f2efc6efea6ca08ac8bc0250c8f1b73924c082d60886abbb6095",
+    "/usr/lib/x86_64-linux-gnu/librt.a": "f0a17a43c74d2fe5474fa2fd29c8f14799e777d7d75a2cc4d11c20a6e7b161c5"
+  },
+  "native": "/home/baotonglu/SPTAG/evaluation/2026-11-12-sift10m-all-backends/nativebench-error-evidence",
+  "native_timed_body_sha256": "015d9d2bdde653f7c4bd54c341a103954a8135cd2651507efca0dbde4a2f8804",
+  "original_binaries_unchanged": true,
+  "scope": "Remaining planned independent processes only; original query binaries and prior evidence retained. Synthetic serialization self-test is not a SIFT benchmark workload.",
+  "shared": "/home/baotonglu/SPTAG/evaluation/2026-11-12-sift10m-all-backends/postingbackendperf-error-evidence",
+  "shared_timed_body_sha256": "f5e37680fc850baaeb4bd170dff8bcd54c257eb304c20229aeb36a7876d9a100",
+  "timed_worker_bodies_byte_identical_source": true
+}

@@ -1,0 +1,6 @@
+{
+  "profiler": "gperftools 2.15, CPU SIGPROF100Hz, auto start/exit stop, no allocator replacement",
+  "scope": "Entire lifecycle in separate diagnostic runs, including restore/warmups/serialization. Use cumulative search fraction to bound non-search contamination. Profiled QPS excluded from throughput medians.",
+  "signal_attempt": "Preserved failed symbolization log and stalled signal-toggle direct profile. Baseline queries unaffected; no production deadlock established. Replaced signal control with supported auto lifecycle mode.",
+  "perf": "Unavailable: perf_event_paranoid=4; no sysctl/capability changes."
+}

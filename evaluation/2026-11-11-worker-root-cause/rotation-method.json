@@ -1,0 +1,42 @@
+{
+  "cases": [
+    [
+      "tls1",
+      0,
+      ""
+    ],
+    [
+      "rotate1",
+      1,
+      ""
+    ],
+    [
+      "rotate16",
+      16,
+      ""
+    ],
+    [
+      "rotate16-shared-hash",
+      16,
+      "both"
+    ],
+    [
+      "rotate16-shared-head-hash",
+      16,
+      "head"
+    ],
+    [
+      "rotate16-shared-spann-hash",
+      16,
+      "spann"
+    ]
+  ],
+  "repetitions": 3,
+  "warmup_s": 5,
+  "measurement_s": 8,
+  "concurrency": 1,
+  "search_threads": 1,
+  "search_cpu": 2,
+  "transport": "No TCP. Exactly the same one search thread runs every query on CPU2; only workspace/storage identity changes.",
+  "hash_control": "Head swaps only OptHashPosVector storage before Reset/after Search. SPANN uses existing Deduper override. Query algorithm and other workspace state stay unchanged. C1/single-tenant-only diagnostic."
+}

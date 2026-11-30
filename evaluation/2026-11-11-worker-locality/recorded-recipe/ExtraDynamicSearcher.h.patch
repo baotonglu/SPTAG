@@ -1,0 +1,49 @@
+diff --git a/home/baotonglu/SPTAG/AnnService/inc/Core/SPANN/ExtraDynamicSearcher.h b/home/baotonglu/.copilot/session-state/bdc176fc-dad0-4047-b20e-44617f35d16f/files/worker-cause-20261111/overlay/inc/Core/SPANN/ExtraDynamicSearcher.h
+index f84ae5ab..07f4c401 100644
+--- a/home/baotonglu/SPTAG/AnnService/inc/Core/SPANN/ExtraDynamicSearcher.h
++++ b/home/baotonglu/.copilot/session-state/bdc176fc-dad0-4047-b20e-44617f35d16f/files/worker-cause-20261111/overlay/inc/Core/SPANN/ExtraDynamicSearcher.h
+@@ -37,6 +37,7 @@
+ #include <unordered_map>
+ #include <unordered_set>
+ #include <utility>
++#include "rpc_profile.h"
+ 
+ #ifdef SPDK
+ #include "ExtraSPDKController.h"
+@@ -1973,6 +1974,7 @@ namespace SPTAG::SPANN {
+             SearchStats* p_stats, std::set<SizeType>* truth, std::map<SizeType, std::set<SizeType>>* found,
+             bool p_checkVersionMap) override
+         {
++            RPCProfile::Row diag{'L'};
+             if (p_stats) p_stats->m_exSetUpLatency = 0;
+ 
+             auto layerTotalStart = std::chrono::high_resolution_clock::now();
+@@ -1991,6 +1993,7 @@ namespace SPTAG::SPANN {
+             else remainLimit = m_hardLatencyLimit;
+ 
+             auto readStart = std::chrono::high_resolution_clock::now();
++            diag.t[0] = RPCProfile::Now();
+             {
+                 auto keys = DBKeys(p_exWorkSpace->m_postingIDs);
+                 if (db->MultiGet(*keys, p_exWorkSpace->m_pageBuffers, remainLimit, &(p_exWorkSpace->m_diskRequests)) != ErrorCode::Success)
+@@ -2000,6 +2003,7 @@ namespace SPTAG::SPANN {
+                 }
+             }
+             auto readEnd = std::chrono::high_resolution_clock::now();
++            diag.t[1] = RPCProfile::Now();
+             readLatency += ((double)std::chrono::duration_cast<std::chrono::microseconds>(readEnd - readStart).count());
+ 
+             const auto postingListCount = static_cast<uint32_t>(p_exWorkSpace->m_postingIDs.size());
+@@ -2091,6 +2095,12 @@ namespace SPTAG::SPANN {
+             }
+ 
+             auto layerTotalEnd = std::chrono::high_resolution_clock::now();
++            diag.t[2] = RPCProfile::Now();
++            diag.t[3] = static_cast<uint64_t>(compLatency * 1000);
++            diag.t[4] = m_layer;
++            diag.t[5] = listElements;
++            diag.t[6] = diskIO;
++            RPCProfile::store.Add(diag);
+             double layerTotalLatency = ((double)std::chrono::duration_cast<std::chrono::microseconds>(layerTotalEnd - layerTotalStart).count()) / 1000;
+ 
+             if (p_stats)

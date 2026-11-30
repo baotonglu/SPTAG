@@ -1,0 +1,28 @@
+{
+  "sst_blob_hashes": {
+    "rocksdb-cached": {
+      "rocksdb_0/000161.blob": "355e724896f86c3161d94c85935e285cd47047764972b02953a2867140480662",
+      "rocksdb_0/000114.blob": "704887969be6e9419916068cbf6c5dbc2b1a1bae20911fbdacabfb8cbf7f844d",
+      "rocksdb_0/000162.blob": "53e9064fc8f656dcd3bf91fa4f1449f69eab4787c6cfd253aff77c6af2e3b537",
+      "rocksdb_0/000160.blob": "fd55b547e85deebee211e54fc743a001b09ed7a9d4dae60344c8f16705991be9",
+      "rocksdb_0/000159.sst": "af61ea5b9328c179e9d459d4ae91139a87cd86aabf8c69e98a24bac30f43148a",
+      "rocksdb_0/000164.sst": "2d440c8cd847bef70c3c53e329dde6ca5a16b2d6a200acde7dad8cef1499f1fd",
+      "rocksdb_0/000163.sst": "792c3e4c08049d852dbff770a40a127e0b0af039fd04e9175785f1c9819d3617",
+      "rocksdb_0/000115.blob": "6a8d0ac9e56c6b05c83e79a2d43c78e1271a6d1571b8deb6a94ff62e91593259",
+      "rocksdb_0/000096.blob": "a54f6947486fcadd2ed6eb382fb93a06b1b43ef8648b5f2765cdcbf72e27326e"
+    },
+    "rocksdb-nocache": {
+      "rocksdb_0/000161.blob": "355e724896f86c3161d94c85935e285cd47047764972b02953a2867140480662",
+      "rocksdb_0/000114.blob": "704887969be6e9419916068cbf6c5dbc2b1a1bae20911fbdacabfb8cbf7f844d",
+      "rocksdb_0/000162.blob": "53e9064fc8f656dcd3bf91fa4f1449f69eab4787c6cfd253aff77c6af2e3b537",
+      "rocksdb_0/000160.blob": "fd55b547e85deebee211e54fc743a001b09ed7a9d4dae60344c8f16705991be9",
+      "rocksdb_0/000159.sst": "af61ea5b9328c179e9d459d4ae91139a87cd86aabf8c69e98a24bac30f43148a",
+      "rocksdb_0/000164.sst": "2d440c8cd847bef70c3c53e329dde6ca5a16b2d6a200acde7dad8cef1499f1fd",
+      "rocksdb_0/000163.sst": "792c3e4c08049d852dbff770a40a127e0b0af039fd04e9175785f1c9819d3617",
+      "rocksdb_0/000115.blob": "6a8d0ac9e56c6b05c83e79a2d43c78e1271a6d1571b8deb6a94ff62e91593259",
+      "rocksdb_0/000096.blob": "a54f6947486fcadd2ed6eb382fb93a06b1b43ef8648b5f2765cdcbf72e27326e"
+    }
+  },
+  "unchanged_after_all_measured_and_audit_runs": true,
+  "all_three_graph_and_mapping_files_unchanged": true
+}

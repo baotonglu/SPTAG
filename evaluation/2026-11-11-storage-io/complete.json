@@ -1,0 +1,12 @@
+{
+  "file_requests": 120000,
+  "rocks_gets": 90000,
+  "spann_queries": 30000,
+  "source_fixture": "/home/baotonglu/.copilot/session-state/bdc176fc-dad0-4047-b20e-44617f35d16f/files/serving-multitenant-20261110/client-node",
+  "fixture_copy": "/home/baotonglu/.copilot/session-state/bdc176fc-dad0-4047-b20e-44617f35d16f/files/storage-io-20261111/attempt2/node",
+  "seed": 20261111,
+  "binaries": {
+    "tenantperf": "a8bdef167ff222b0ca4b4e095fc99eb4a533dc9daba3b0bf2898b641fc5d003e",
+    "storageioperf": "4758484c3d717f610acbcbc2112883d523c35cab95711509d2665770acaeb2c7"
+  }
+}

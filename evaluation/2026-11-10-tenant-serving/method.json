@@ -1,0 +1,43 @@
+{
+  "cpu_affinity": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+  ],
+  "warmup_s": 5,
+  "measured_s": 30,
+  "repetitions": 3,
+  "queries": 10000,
+  "accuracy_queries_per_tenant": 200,
+  "query_trace_sha256": "e07100e0e3ba16a9d08b8b169d13ddbced8d076817f2b5d53088c4bfc0819675",
+  "source_commit": "db43fa34f72b21f9fc03a3294b2ea1559067e7fd",
+  "client_fixture_source": "/home/baotonglu/.copilot/session-state/bdc176fc-dad0-4047-b20e-44617f35d16f/files/sift1m-matched-20261110/tenant-3/node",
+  "client_fixture_ack_mapping": "/home/baotonglu/.copilot/session-state/bdc176fc-dad0-4047-b20e-44617f35d16f/files/sift1m-matched-20261110/tenant-3/results/id-map.csv",
+  "builds_per_multi_fixture": 1,
+  "cache_bytes_node_total": 3221225472,
+  "server_worker_threads": 16,
+  "server_socket_threads": 2,
+  "transport": "Persistent shared C++ AnnClient; Python calls the same AnnClient through SWIG; loopback TCP",
+  "resource_budget": "Same 16 allowed logical CPUs for in-process, or client plus server combined; nice 10",
+  "excluded": "No writes/checkpoint/manual compaction in measured windows; startup and connection excluded",
+  "caveats": [
+    "Closed-loop fixed concurrency, no coordinated-omission correction",
+    "Shared host, warm OS page cache, no fixed ANN build RNG seed",
+    "Server CPU sampled over complete client process wall time, including warmup and timing dump",
+    "Per-tenant first-200 exact recall, not full-10K exact recall",
+    "Repeated serving of fixed fixtures, not three independent graph builds"
+  ]
+}

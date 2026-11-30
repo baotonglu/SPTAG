@@ -1,0 +1,1279 @@
+{
+  "conclusion": "Hotspot concurrency contends on LocalVersionMap's per-map shared mutex in the FOLLY=OFF ConcurrentHashMap wrapper. Deleted() locks both find() and end() for each candidate.",
+  "replication_qps": {
+    "uniform": 3864.3,
+    "hot": 3611.8
+  },
+  "replication_records": [
+    {
+      "name": "historical-uniform-0",
+      "command": [
+        "/home/baotonglu/.copilot/session-state/bdc176fc-dad0-4047-b20e-44617f35d16f/files/serving-multitenant-20261110/bin/servingperf",
+        "query",
+        "tenant",
+        "/home/baotonglu/.copilot/session-state/bdc176fc-dad0-4047-b20e-44617f35d16f/files/hot70-investigation/node",
+        "/home/baotonglu/.copilot/session-state/bdc176fc-dad0-4047-b20e-44617f35d16f/files/serving-multitenant-20261110/input/query.public.10K.u8bin",
+        "/home/baotonglu/.copilot/session-state/bdc176fc-dad0-4047-b20e-44617f35d16f/files/hot70-investigation/historical-uniform-0.csv",
+        "32",
+        "16",
+        "10",
+        "5",
+        "uniform",
+        "tenant-000",
+        "tenant-001",
+        "tenant-002",
+        "tenant-003",
+        "tenant-004",
+        "tenant-005",
+        "tenant-006",
+        "tenant-007",
+        "tenant-008",
+        "tenant-009",
+        "tenant-010",
+        "tenant-011",
+        "tenant-012",
+        "tenant-013",
+        "tenant-014",
+        "tenant-015",
+        "tenant-016",
+        "tenant-017",
+        "tenant-018",
+        "tenant-019",
+        "tenant-020",
+        "tenant-021",
+        "tenant-022",
+        "tenant-023",
+        "tenant-024",
+        "tenant-025",
+        "tenant-026",
+        "tenant-027",
+        "tenant-028",
+        "tenant-029",
+        "tenant-030",
+        "tenant-031"
+      ],
+      "row": [
+        "query",
+        "all",
+        "16",
+        "10",
+        "38643",
+        "0",
+        "3864.3",
+        "4.218355",
+        "4.847649",
+        "5.132949",
+        "10.00747948",
+        "15.55471497",
+        "7899760"
+      ]
+    },
+    {
+      "name": "historical-hot-0",
+      "command": [
+        "/home/baotonglu/.copilot/session-state/bdc176fc-dad0-4047-b20e-44617f35d16f/files/serving-multitenant-20261110/bin/servingperf",
+        "query",
+        "tenant",
+        "/home/baotonglu/.copilot/session-state/bdc176fc-dad0-4047-b20e-44617f35d16f/files/hot70-investigation/node",
+        "/home/baotonglu/.copilot/session-state/bdc176fc-dad0-4047-b20e-44617f35d16f/files/serving-multitenant-20261110/input/query.public.10K.u8bin",
+        "/home/baotonglu/.copilot/session-state/bdc176fc-dad0-4047-b20e-44617f35d16f/files/hot70-investigation/historical-hot-0.csv",
+        "32",
+        "16",
+        "10",
+        "5",
+        "hot",
+        "tenant-000",
+        "tenant-001",
+        "tenant-002",
+        "tenant-003",
+        "tenant-004",
+        "tenant-005",
+        "tenant-006",
+        "tenant-007",
+        "tenant-008",
+        "tenant-009",
+        "tenant-010",
+        "tenant-011",
+        "tenant-012",
+        "tenant-013",
+        "tenant-014",
+        "tenant-015",
+        "tenant-016",
+        "tenant-017",
+        "tenant-018",
+        "tenant-019",
+        "tenant-020",
+        "tenant-021",
+        "tenant-022",
+        "tenant-023",
+        "tenant-024",
+        "tenant-025",
+        "tenant-026",
+        "tenant-027",
+        "tenant-028",
+        "tenant-029",
+        "tenant-030",
+        "tenant-031"
+      ],
+      "row": [
+        "query",
+        "all",
+        "16",
+        "10",
+        "40141",
+        "0",
+        "4014.1",
+        "3.824128",
+        "6.170539",
+        "7.701056",
+        "10.00868445",
+        "15.81546004",
+        "7871748"
+      ]
+    },
+    {
+      "name": "historical-hot-1",
+      "command": [
+        "/home/baotonglu/.copilot/session-state/bdc176fc-dad0-4047-b20e-44617f35d16f/files/serving-multitenant-20261110/bin/servingperf",
+        "query",
+        "tenant",
+        "/home/baotonglu/.copilot/session-state/bdc176fc-dad0-4047-b20e-44617f35d16f/files/hot70-investigation/node",
+        "/home/baotonglu/.copilot/session-state/bdc176fc-dad0-4047-b20e-44617f35d16f/files/serving-multitenant-20261110/input/query.public.10K.u8bin",
+        "/home/baotonglu/.copilot/session-state/bdc176fc-dad0-4047-b20e-44617f35d16f/files/hot70-investigation/historical-hot-1.csv",
+        "32",
+        "16",
+        "10",
+        "5",
+        "hot",
+        "tenant-000",
+        "tenant-001",
+        "tenant-002",
+        "tenant-003",
+        "tenant-004",
+        "tenant-005",
+        "tenant-006",
+        "tenant-007",
+        "tenant-008",
+        "tenant-009",
+        "tenant-010",
+        "tenant-011",
+        "tenant-012",
+        "tenant-013",
+        "tenant-014",
+        "tenant-015",
+        "tenant-016",
+        "tenant-017",
+        "tenant-018",
+        "tenant-019",
+        "tenant-020",
+        "tenant-021",
+        "tenant-022",
+        "tenant-023",
+        "tenant-024",
+        "tenant-025",
+        "tenant-026",
+        "tenant-027",
+        "tenant-028",
+        "tenant-029",
+        "tenant-030",
+        "tenant-031"
+      ],
+      "row": [
+        "query",
+        "all",
+        "16",
+        "10",
+        "35746",
+        "0",
+        "3574.6",
+        "4.054597",
+        "7.538706",
+        "9.318576",
+        "10.0082115",
+        "15.84135458",
+        "7866588"
+      ]
+    },
+    {
+      "name": "historical-uniform-1",
+      "command": [
+        "/home/baotonglu/.copilot/session-state/bdc176fc-dad0-4047-b20e-44617f35d16f/files/serving-multitenant-20261110/bin/servingperf",
+        "query",
+        "tenant",
+        "/home/baotonglu/.copilot/session-state/bdc176fc-dad0-4047-b20e-44617f35d16f/files/hot70-investigation/node",
+        "/home/baotonglu/.copilot/session-state/bdc176fc-dad0-4047-b20e-44617f35d16f/files/serving-multitenant-20261110/input/query.public.10K.u8bin",
+        "/home/baotonglu/.copilot/session-state/bdc176fc-dad0-4047-b20e-44617f35d16f/files/hot70-investigation/historical-uniform-1.csv",
+        "32",
+        "16",
+        "10",
+        "5",
+        "uniform",
+        "tenant-000",
+        "tenant-001",
+        "tenant-002",
+        "tenant-003",
+        "tenant-004",
+        "tenant-005",
+        "tenant-006",
+        "tenant-007",
+        "tenant-008",
+        "tenant-009",
+        "tenant-010",
+        "tenant-011",
+        "tenant-012",
+        "tenant-013",
+        "tenant-014",
+        "tenant-015",
+        "tenant-016",
+        "tenant-017",
+        "tenant-018",
+        "tenant-019",
+        "tenant-020",
+        "tenant-021",
+        "tenant-022",
+        "tenant-023",
+        "tenant-024",
+        "tenant-025",
+        "tenant-026",
+        "tenant-027",
+        "tenant-028",
+        "tenant-029",
+        "tenant-030",
+        "tenant-031"
+      ],
+      "row": [
+        "query",
+        "all",
+        "16",
+        "10",
+        "38411",
+        "0",
+        "3841.1",
+        "4.248693",
+        "4.86667",
+        "5.147039",
+        "10.0066326",
+        "15.55501997",
+        "7896800"
+      ]
+    },
+    {
+      "name": "historical-uniform-2",
+      "command": [
+        "/home/baotonglu/.copilot/session-state/bdc176fc-dad0-4047-b20e-44617f35d16f/files/serving-multitenant-20261110/bin/servingperf",
+        "query",
+        "tenant",
+        "/home/baotonglu/.copilot/session-state/bdc176fc-dad0-4047-b20e-44617f35d16f/files/hot70-investigation/node",
+        "/home/baotonglu/.copilot/session-state/bdc176fc-dad0-4047-b20e-44617f35d16f/files/serving-multitenant-20261110/input/query.public.10K.u8bin",
+        "/home/baotonglu/.copilot/session-state/bdc176fc-dad0-4047-b20e-44617f35d16f/files/hot70-investigation/historical-uniform-2.csv",
+        "32",
+        "16",
+        "10",
+        "5",
+        "uniform",
+        "tenant-000",
+        "tenant-001",
+        "tenant-002",
+        "tenant-003",
+        "tenant-004",
+        "tenant-005",
+        "tenant-006",
+        "tenant-007",
+        "tenant-008",
+        "tenant-009",
+        "tenant-010",
+        "tenant-011",
+        "tenant-012",
+        "tenant-013",
+        "tenant-014",
+        "tenant-015",
+        "tenant-016",
+        "tenant-017",
+        "tenant-018",
+        "tenant-019",
+        "tenant-020",
+        "tenant-021",
+        "tenant-022",
+        "tenant-023",
+        "tenant-024",
+        "tenant-025",
+        "tenant-026",
+        "tenant-027",
+        "tenant-028",
+        "tenant-029",
+        "tenant-030",
+        "tenant-031"
+      ],
+      "row": [
+        "query",
+        "all",
+        "16",
+        "10",
+        "38718",
+        "0",
+        "3871.8",
+        "4.20795",
+        "4.840669",
+        "5.150638",
+        "10.0074879",
+        "15.55065552",
+        "7901712"
+      ]
+    },
+    {
+      "name": "historical-hot-2",
+      "command": [
+        "/home/baotonglu/.copilot/session-state/bdc176fc-dad0-4047-b20e-44617f35d16f/files/serving-multitenant-20261110/bin/servingperf",
+        "query",
+        "tenant",
+        "/home/baotonglu/.copilot/session-state/bdc176fc-dad0-4047-b20e-44617f35d16f/files/hot70-investigation/node",
+        "/home/baotonglu/.copilot/session-state/bdc176fc-dad0-4047-b20e-44617f35d16f/files/serving-multitenant-20261110/input/query.public.10K.u8bin",
+        "/home/baotonglu/.copilot/session-state/bdc176fc-dad0-4047-b20e-44617f35d16f/files/hot70-investigation/historical-hot-2.csv",
+        "32",
+        "16",
+        "10",
+        "5",
+        "hot",
+        "tenant-000",
+        "tenant-001",
+        "tenant-002",
+        "tenant-003",
+        "tenant-004",
+        "tenant-005",
+        "tenant-006",
+        "tenant-007",
+        "tenant-008",
+        "tenant-009",
+        "tenant-010",
+        "tenant-011",
+        "tenant-012",
+        "tenant-013",
+        "tenant-014",
+        "tenant-015",
+        "tenant-016",
+        "tenant-017",
+        "tenant-018",
+        "tenant-019",
+        "tenant-020",
+        "tenant-021",
+        "tenant-022",
+        "tenant-023",
+        "tenant-024",
+        "tenant-025",
+        "tenant-026",
+        "tenant-027",
+        "tenant-028",
+        "tenant-029",
+        "tenant-030",
+        "tenant-031"
+      ],
+      "row": [
+        "query",
+        "all",
+        "16",
+        "10",
+        "36118",
+        "0",
+        "3611.8",
+        "4.059878",
+        "7.398829",
+        "9.16663",
+        "10.00676507",
+        "15.84781124",
+        "7863488"
+      ]
+    }
+  ],
+  "diagnostics": {
+    "stages": {
+      "uniform-locked": {
+        "runs": [
+          {
+            "cpu_ns": 4327717.122083333,
+            "wall_ns": 4452216.699083333,
+            "head_ms": 0.3995257916666667,
+            "read_ms": 2.1956435,
+            "scan_ms": 1.66952175,
+            "setup_ms": 0.027184791666666666,
+            "vectors": 3578.850875,
+            "postings": 128.0,
+            "fs_bytes": 268104.8734583333,
+            "db_mutex_ns": 0.0,
+            "qps": 3571.43
+          },
+          {
+            "cpu_ns": 4129210.652625,
+            "wall_ns": 4243686.562833333,
+            "head_ms": 0.37563270833333334,
+            "read_ms": 2.079729791666667,
+            "scan_ms": 1.6081989583333334,
+            "setup_ms": 0.025782708333333335,
+            "vectors": 3578.850875,
+            "postings": 128.0,
+            "fs_bytes": 268186.18545833335,
+            "db_mutex_ns": 0.0,
+            "qps": 3725.77
+          },
+          {
+            "cpu_ns": 4141641.844375,
+            "wall_ns": 4310519.797833334,
+            "head_ms": 0.3805820833333333,
+            "read_ms": 2.144112,
+            "scan_ms": 1.604324125,
+            "setup_ms": 0.025678541666666665,
+            "vectors": 3578.850875,
+            "postings": 128.0,
+            "fs_bytes": 254890.0305,
+            "db_mutex_ns": 0.0,
+            "qps": 3675.5
+          }
+        ],
+        "median": {
+          "cpu_ns": 4141641.844375,
+          "wall_ns": 4310519.797833334,
+          "head_ms": 0.3805820833333333,
+          "read_ms": 2.144112,
+          "scan_ms": 1.6081989583333334,
+          "setup_ms": 0.025782708333333335,
+          "vectors": 3578.850875,
+          "postings": 128.0,
+          "fs_bytes": 268104.8734583333,
+          "db_mutex_ns": 0.0,
+          "qps": 3675.5
+        }
+      },
+      "uniform-unlocked": {
+        "runs": [
+          {
+            "cpu_ns": 4153002.485375,
+            "wall_ns": 4288826.532875,
+            "head_ms": 0.40374204166666666,
+            "read_ms": 2.1995704166666665,
+            "scan_ms": 1.4982004583333333,
+            "setup_ms": 0.027563791666666667,
+            "vectors": 3578.850875,
+            "postings": 128.0,
+            "fs_bytes": 268180.247875,
+            "db_mutex_ns": 0.0,
+            "qps": 3700.67
+          },
+          {
+            "cpu_ns": 4031066.855458333,
+            "wall_ns": 4158275.4027083335,
+            "head_ms": 0.38939629166666667,
+            "read_ms": 2.1452865,
+            "scan_ms": 1.438983125,
+            "setup_ms": 0.026635291666666668,
+            "vectors": 3578.850875,
+            "postings": 128.0,
+            "fs_bytes": 268198.68141666666,
+            "db_mutex_ns": 0.0,
+            "qps": 3790.9
+          },
+          {
+            "cpu_ns": 4004771.5207916666,
+            "wall_ns": 4123403.987833333,
+            "head_ms": 0.38118804166666664,
+            "read_ms": 2.114279708333333,
+            "scan_ms": 1.445795,
+            "setup_ms": 0.026451916666666665,
+            "vectors": 3578.850875,
+            "postings": 128.0,
+            "fs_bytes": 268294.08654166665,
+            "db_mutex_ns": 0.0,
+            "qps": 3845.49
+          }
+        ],
+        "median": {
+          "cpu_ns": 4031066.855458333,
+          "wall_ns": 4158275.4027083335,
+          "head_ms": 0.38939629166666667,
+          "read_ms": 2.1452865,
+          "scan_ms": 1.445795,
+          "setup_ms": 0.026635291666666668,
+          "vectors": 3578.850875,
+          "postings": 128.0,
+          "fs_bytes": 268198.68141666666,
+          "db_mutex_ns": 0.0,
+          "qps": 3790.9
+        }
+      },
+      "hot-locked": {
+        "runs": [
+          {
+            "cpu_ns": 4160010.37675,
+            "wall_ns": 4196934.447625,
+            "head_ms": 0.334313625,
+            "read_ms": 1.3357930416666666,
+            "scan_ms": 2.3776711666666666,
+            "setup_ms": 0.020609,
+            "vectors": 3562.163916666667,
+            "postings": 128.0,
+            "fs_bytes": 38533.446,
+            "db_mutex_ns": 0.0,
+            "qps": 3732.01
+          },
+          {
+            "cpu_ns": 4411714.725708334,
+            "wall_ns": 4445621.099375,
+            "head_ms": 0.31609458333333335,
+            "read_ms": 1.2980117916666667,
+            "scan_ms": 2.683305333333333,
+            "setup_ms": 0.018289666666666666,
+            "vectors": 3562.163916666667,
+            "postings": 128.0,
+            "fs_bytes": 43610.647666666664,
+            "db_mutex_ns": 0.0,
+            "qps": 3527.14
+          },
+          {
+            "cpu_ns": 4195572.762,
+            "wall_ns": 4233657.37275,
+            "head_ms": 0.3234384166666667,
+            "read_ms": 1.3139905833333334,
+            "scan_ms": 2.448366291666667,
+            "setup_ms": 0.018861583333333334,
+            "vectors": 3562.163916666667,
+            "postings": 128.0,
+            "fs_bytes": 40119.506083333334,
+            "db_mutex_ns": 0.0,
+            "qps": 3735.08
+          }
+        ],
+        "median": {
+          "cpu_ns": 4195572.762,
+          "wall_ns": 4233657.37275,
+          "head_ms": 0.3234384166666667,
+          "read_ms": 1.3139905833333334,
+          "scan_ms": 2.448366291666667,
+          "setup_ms": 0.018861583333333334,
+          "vectors": 3562.163916666667,
+          "postings": 128.0,
+          "fs_bytes": 40119.506083333334,
+          "db_mutex_ns": 0.0,
+          "qps": 3732.01
+        }
+      },
+      "hot-unlocked": {
+        "runs": [
+          {
+            "cpu_ns": 3059854.8470416665,
+            "wall_ns": 3128127.04325,
+            "head_ms": 0.3376044166666667,
+            "read_ms": 1.6315950416666667,
+            "scan_ms": 0.9940677083333334,
+            "setup_ms": 0.021626208333333334,
+            "vectors": 3562.163916666667,
+            "postings": 128.0,
+            "fs_bytes": 79054.33216666666,
+            "db_mutex_ns": 0.0,
+            "qps": 5029.76
+          },
+          {
+            "cpu_ns": 2976008.8160416665,
+            "wall_ns": 3045746.899625,
+            "head_ms": 0.3293993333333333,
+            "read_ms": 1.5759645,
+            "scan_ms": 0.9785945833333334,
+            "setup_ms": 0.021440125,
+            "vectors": 3562.163916666667,
+            "postings": 128.0,
+            "fs_bytes": 78450.337625,
+            "db_mutex_ns": 0.0,
+            "qps": 5173.99
+          },
+          {
+            "cpu_ns": 2989162.56775,
+            "wall_ns": 3060169.505875,
+            "head_ms": 0.33436845833333334,
+            "read_ms": 1.5951310416666666,
+            "scan_ms": 0.9683941666666667,
+            "setup_ms": 0.021076166666666667,
+            "vectors": 3562.163916666667,
+            "postings": 128.0,
+            "fs_bytes": 78717.21791666666,
+            "db_mutex_ns": 0.0,
+            "qps": 5109.16
+          }
+        ],
+        "median": {
+          "cpu_ns": 2989162.56775,
+          "wall_ns": 3060169.505875,
+          "head_ms": 0.33436845833333334,
+          "read_ms": 1.5951310416666666,
+          "scan_ms": 0.9785945833333334,
+          "setup_ms": 0.021440125,
+          "vectors": 3562.163916666667,
+          "postings": 128.0,
+          "fs_bytes": 78717.21791666666,
+          "db_mutex_ns": 0.0,
+          "qps": 5109.16
+        }
+      }
+    },
+    "sampling": {
+      "uniform-locked": {
+        "count": 99836,
+        "rwlock_cpu_sample_percent": 2.671381064946512,
+        "top_symbols": [
+          {
+            "symbol": "_ZN3tbb6detail2d125concurrent_unordered_baseINS1_31concurrent_unordered_map_traitsIihSt4hashIiESt8equal_toIiENS1_13tbb_allocatorISt4pairIKihEEELb0EEEE13internal_findIiEEPNS1_10value_nodeISB_mEERKT_",
+            "samples": 29457,
+            "percent": 29.50538883769382
+          },
+          {
+            "symbol": "libc.so.6:unexported",
+            "samples": 20278,
+            "percent": 20.311310549300853
+          },
+          {
+            "symbol": "_ZN5SPTAG6COMMON16OptHashPosVector12_CheckAndSetEPimbi.constprop.0",
+            "samples": 5921,
+            "percent": 5.930726391281702
+          },
+          {
+            "symbol": "librocksdb.so.8.9.1:unexported",
+            "samples": 5888,
+            "percent": 5.897672182379102
+          },
+          {
+            "symbol": "_ZN5SPTAG6COMMON13DistanceUtils21ComputeL2Distance_AVXEPKhS3_i",
+            "samples": 3465,
+            "percent": 3.470691934773028
+          },
+          {
+            "symbol": "_ZN7rocksdb9lru_cache14LRUHandleTable11FindPointerERKNS_5SliceEj",
+            "samples": 3287,
+            "percent": 3.29239953523779
+          },
+          {
+            "symbol": "unknown",
+            "samples": 3174,
+            "percent": 3.1792139108137345
+          },
+          {
+            "symbol": "_ZN7rocksdb14IndexBlockIter8SeekImplERKNS_5SliceE",
+            "samples": 3009,
+            "percent": 3.013942866300733
+          },
+          {
+            "symbol": "_ZNK5SPTAG3BKT5IndexIhE6SearchIXadL_ZNS0_14StaticDispatch10AlwaysTrueIJRKNS_6COMMON8LabelSetEiEEEbDpT_EEXadL_ZNS4_8CheckDupIhEEbRNS6_14QueryResultSetIT_EEifEEXadL_ZNS5_IJRKSt10shared_ptrINS_11MetadataSetEEiSt8functionIFbRKNS_5ArrayIhEEEEEEEbSB_EEEEvRNSD_IhEERNS6_9WorkSpaceESS_",
+            "samples": 2933,
+            "percent": 2.937818021555351
+          },
+          {
+            "symbol": "pread@@GLIBC_2.2.5",
+            "samples": 2654,
+            "percent": 2.6583597099242757
+          },
+          {
+            "symbol": "_ZN5SPTAG5SPANN20ExtraDynamicSearcherIhE11SearchIndexEPNS0_14ExtraWorkSpaceERNS_11QueryResultEPNS0_11SearchStatsEPSt3setIiSt4lessIiESaIiEEPSt3mapIiSD_SB_SaISt4pairIKiSD_EEEb",
+            "samples": 1822,
+            "percent": 1.824992988501142
+          },
+          {
+            "symbol": "pthread_rwlock_unlock@GLIBC_2.2.5",
+            "samples": 1641,
+            "percent": 1.6436956608838496
+          },
+          {
+            "symbol": "_ZN7rocksdb9lru_cache13LRUCacheShard10LRU_RemoveEPNS0_9LRUHandleE",
+            "samples": 1493,
+            "percent": 1.4954525421691574
+          },
+          {
+            "symbol": "free@@GLIBC_2.2.5",
+            "samples": 1064,
+            "percent": 1.0657478264353542
+          },
+          {
+            "symbol": "pthread_rwlock_rdlock@GLIBC_2.2.5",
+            "samples": 1026,
+            "percent": 1.0276854040626626
+          },
+          {
+            "symbol": "_ZN7rocksdb9lru_cache13LRUCacheShard10LRU_InsertEPNS0_9LRUHandleE",
+            "samples": 964,
+            "percent": 0.9655835570335349
+          },
+          {
+            "symbol": "pthread_mutex_lock@@GLIBC_2.2.5",
+            "samples": 933,
+            "percent": 0.934532633518971
+          },
+          {
+            "symbol": "malloc@@GLIBC_2.2.5",
+            "samples": 814,
+            "percent": 0.8153371529308066
+          },
+          {
+            "symbol": "_ZN7rocksdb5Block15NewDataIteratorEPKNS_10ComparatorEmPNS_13DataBlockIterEPNS_10StatisticsEbb",
+            "samples": 803,
+            "percent": 0.8043190832966065
+          },
+          {
+            "symbol": "_ZNK5SPTAG6COMMON6BKTree11SearchTreesIhEEvRKNS0_7DatasetIT_EESt8functionIFfPKS4_SA_iEERNS0_14QueryResultSetIS4_EERNS0_9WorkSpaceEi",
+            "samples": 745,
+            "percent": 0.7462238070435514
+          },
+          {
+            "symbol": "__lll_lock_wake_private@@GLIBC_PRIVATE",
+            "samples": 736,
+            "percent": 0.7372090227973878
+          },
+          {
+            "symbol": "_ZN7rocksdb15BlockBasedTable8MultiGetERKNS_11ReadOptionsEPKNS_15MultiGetContext5RangeEPKNS_14SliceTransformEb",
+            "samples": 551,
+            "percent": 0.5519051244040226
+          },
+          {
+            "symbol": "_ZN7rocksdb9lru_cache13LRUCacheShard16MaintainPoolSizeEv",
+            "samples": 510,
+            "percent": 0.5108377739492768
+          },
+          {
+            "symbol": "pthread_mutex_unlock@@GLIBC_2.2.5",
+            "samples": 430,
+            "percent": 0.43070635842782157
+          }
+        ]
+      },
+      "uniform-unlocked": {
+        "count": 95588,
+        "rwlock_cpu_sample_percent": 0.017784659162237936,
+        "top_symbols": [
+          {
+            "symbol": "_ZN5SPTAG6COMMON15LocalVersionMap7DeletedERKi",
+            "samples": 30788,
+            "percent": 32.209063899234216
+          },
+          {
+            "symbol": "libc.so.6:unexported",
+            "samples": 20194,
+            "percent": 21.126082771896055
+          },
+          {
+            "symbol": "librocksdb.so.8.9.1:unexported",
+            "samples": 6017,
+            "percent": 6.294723187010922
+          },
+          {
+            "symbol": "_ZN5SPTAG6COMMON13DistanceUtils21ComputeL2Distance_AVXEPKhS3_i",
+            "samples": 3604,
+            "percent": 3.770347742394443
+          },
+          {
+            "symbol": "_ZN5SPTAG6COMMON16OptHashPosVector12_CheckAndSetEPimbi.constprop.0",
+            "samples": 3363,
+            "percent": 3.5182240448591875
+          },
+          {
+            "symbol": "_ZN7rocksdb9lru_cache14LRUHandleTable11FindPointerERKNS_5SliceEj",
+            "samples": 3252,
+            "percent": 3.4021006820939865
+          },
+          {
+            "symbol": "unknown",
+            "samples": 3147,
+            "percent": 3.2922542578566345
+          },
+          {
+            "symbol": "_ZN7rocksdb14IndexBlockIter8SeekImplERKNS_5SliceE",
+            "samples": 2988,
+            "percent": 3.1259153868686447
+          },
+          {
+            "symbol": "pread@@GLIBC_2.2.5",
+            "samples": 2909,
+            "percent": 3.0432690295853035
+          },
+          {
+            "symbol": "_ZNK5SPTAG3BKT5IndexIhE6SearchIXadL_ZNS0_14StaticDispatch10AlwaysTrueIJRKNS_6COMMON8LabelSetEiEEEbDpT_EEXadL_ZNS4_8CheckDupIhEEbRNS6_14QueryResultSetIT_EEifEEXadL_ZNS5_IJRKSt10shared_ptrINS_11MetadataSetEEiSt8functionIFbRKNS_5ArrayIhEEEEEEEbSB_EEEEvRNSD_IhEERNS6_9WorkSpaceESS_",
+            "samples": 2893,
+            "percent": 3.026530526844374
+          },
+          {
+            "symbol": "_ZN5SPTAG5SPANN20ExtraDynamicSearcherIhE11SearchIndexEPNS0_14ExtraWorkSpaceERNS_11QueryResultEPNS0_11SearchStatsEPSt3setIiSt4lessIiESaIiEEPSt3mapIiSD_SB_SaISt4pairIKiSD_EEEb",
+            "samples": 1630,
+            "percent": 1.7052349667322257
+          },
+          {
+            "symbol": "_ZN7rocksdb9lru_cache13LRUCacheShard10LRU_RemoveEPNS0_9LRUHandleE",
+            "samples": 1412,
+            "percent": 1.477172866887057
+          },
+          {
+            "symbol": "free@@GLIBC_2.2.5",
+            "samples": 1006,
+            "percent": 1.0524333598359625
+          },
+          {
+            "symbol": "_ZN7rocksdb9lru_cache13LRUCacheShard10LRU_InsertEPNS0_9LRUHandleE",
+            "samples": 1000,
+            "percent": 1.0461564213081138
+          },
+          {
+            "symbol": "pthread_mutex_lock@@GLIBC_2.2.5",
+            "samples": 909,
+            "percent": 0.9509561869690757
+          },
+          {
+            "symbol": "malloc@@GLIBC_2.2.5",
+            "samples": 773,
+            "percent": 0.8086789136711721
+          },
+          {
+            "symbol": "__lll_lock_wake_private@@GLIBC_PRIVATE",
+            "samples": 763,
+            "percent": 0.798217349458091
+          },
+          {
+            "symbol": "_ZN7rocksdb5Block15NewDataIteratorEPKNS_10ComparatorEmPNS_13DataBlockIterEPNS_10StatisticsEbb",
+            "samples": 749,
+            "percent": 0.7835711595597774
+          },
+          {
+            "symbol": "_ZNK5SPTAG6COMMON6BKTree11SearchTreesIhEEvRKNS0_7DatasetIT_EESt8functionIFfPKS4_SA_iEERNS0_14QueryResultSetIS4_EERNS0_9WorkSpaceEi",
+            "samples": 723,
+            "percent": 0.7563710926057664
+          },
+          {
+            "symbol": "_ZN7rocksdb15BlockBasedTable8MultiGetERKNS_11ReadOptionsEPKNS_15MultiGetContext5RangeEPKNS_14SliceTransformEb",
+            "samples": 537,
+            "percent": 0.5617859982424572
+          },
+          {
+            "symbol": "_ZN7rocksdb9lru_cache13LRUCacheShard16MaintainPoolSizeEv",
+            "samples": 507,
+            "percent": 0.5304013056032137
+          },
+          {
+            "symbol": "pthread_mutex_unlock@@GLIBC_2.2.5",
+            "samples": 434,
+            "percent": 0.45403188684772144
+          },
+          {
+            "symbol": "_ZN7rocksdb6DBImpl14MultiGetCommonERKNS_11ReadOptionsEPNS_18ColumnFamilyHandleEmPKNS_5SliceEPNS_13PinnableSliceEPNS_19PinnableWideColumnsEPNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEPNS_6StatusEb",
+            "samples": 347,
+            "percent": 0.3630162781939156
+          },
+          {
+            "symbol": "__lll_lock_wait_private@@GLIBC_PRIVATE",
+            "samples": 328,
+            "percent": 0.34313930618906135
+          }
+        ]
+      },
+      "hot-locked": {
+        "count": 97712,
+        "rwlock_cpu_sample_percent": 27.68032585557557,
+        "top_symbols": [
+          {
+            "symbol": "pthread_rwlock_unlock@GLIBC_2.2.5",
+            "samples": 17972,
+            "percent": 18.392827902407074
+          },
+          {
+            "symbol": "_ZN3tbb6detail2d125concurrent_unordered_baseINS1_31concurrent_unordered_map_traitsIihSt4hashIiESt8equal_toIiENS1_13tbb_allocatorISt4pairIKihEEELb0EEEE13internal_findIiEEPNS1_10value_nodeISB_mEERKT_",
+            "samples": 17707,
+            "percent": 18.12162272801703
+          },
+          {
+            "symbol": "libc.so.6:unexported",
+            "samples": 13008,
+            "percent": 13.312592107417718
+          },
+          {
+            "symbol": "pthread_rwlock_rdlock@GLIBC_2.2.5",
+            "samples": 9075,
+            "percent": 9.287497953168495
+          },
+          {
+            "symbol": "_ZN5SPTAG5SPANN20ExtraDynamicSearcherIhE11SearchIndexEPNS0_14ExtraWorkSpaceERNS_11QueryResultEPNS0_11SearchStatsEPSt3setIiSt4lessIiESaIiEEPSt3mapIiSD_SB_SaISt4pairIKiSD_EEEb",
+            "samples": 6565,
+            "percent": 6.718724414606189
+          },
+          {
+            "symbol": "_ZN5SPTAG6COMMON16OptHashPosVector12_CheckAndSetEPimbi.constprop.0",
+            "samples": 5615,
+            "percent": 5.746479449811692
+          },
+          {
+            "symbol": "librocksdb.so.8.9.1:unexported",
+            "samples": 5023,
+            "percent": 5.140617324381857
+          },
+          {
+            "symbol": "_ZN5SPTAG6COMMON13DistanceUtils21ComputeL2Distance_AVXEPKhS3_i",
+            "samples": 2753,
+            "percent": 2.817463566399214
+          },
+          {
+            "symbol": "_ZN7rocksdb9lru_cache14LRUHandleTable11FindPointerERKNS_5SliceEj",
+            "samples": 2561,
+            "percent": 2.620967741935484
+          },
+          {
+            "symbol": "_ZNK5SPTAG3BKT5IndexIhE6SearchIXadL_ZNS0_14StaticDispatch10AlwaysTrueIJRKNS_6COMMON8LabelSetEiEEEbDpT_EEXadL_ZNS4_8CheckDupIhEEbRNS6_14QueryResultSetIT_EEifEEXadL_ZNS5_IJRKSt10shared_ptrINS_11MetadataSetEEiSt8functionIFbRKNS_5ArrayIhEEEEEEEbSB_EEEEvRNSD_IhEERNS6_9WorkSpaceESS_",
+            "samples": 2471,
+            "percent": 2.5288603242181105
+          },
+          {
+            "symbol": "unknown",
+            "samples": 1912,
+            "percent": 1.9567709186179794
+          },
+          {
+            "symbol": "_ZN7rocksdb14IndexBlockIter8SeekImplERKNS_5SliceE",
+            "samples": 1901,
+            "percent": 1.9455133453414115
+          },
+          {
+            "symbol": "_ZN7rocksdb9lru_cache13LRUCacheShard10LRU_RemoveEPNS0_9LRUHandleE",
+            "samples": 1147,
+            "percent": 1.1738578680203047
+          },
+          {
+            "symbol": "pthread_mutex_lock@@GLIBC_2.2.5",
+            "samples": 887,
+            "percent": 0.9077697723923367
+          },
+          {
+            "symbol": "_ZN7rocksdb5Block15NewDataIteratorEPKNS_10ComparatorEmPNS_13DataBlockIterEPNS_10StatisticsEbb",
+            "samples": 707,
+            "percent": 0.7235549369575897
+          },
+          {
+            "symbol": "_ZN7rocksdb9lru_cache13LRUCacheShard10LRU_InsertEPNS0_9LRUHandleE",
+            "samples": 626,
+            "percent": 0.6406582610119534
+          },
+          {
+            "symbol": "_ZNK5SPTAG6COMMON6BKTree11SearchTreesIhEEvRKNS0_7DatasetIT_EESt8functionIFfPKS4_SA_iEERNS0_14QueryResultSetIS4_EERNS0_9WorkSpaceEi",
+            "samples": 599,
+            "percent": 0.6130260356967414
+          },
+          {
+            "symbol": "free@@GLIBC_2.2.5",
+            "samples": 569,
+            "percent": 0.5823235631242836
+          },
+          {
+            "symbol": "malloc@@GLIBC_2.2.5",
+            "samples": 493,
+            "percent": 0.5045439659407238
+          },
+          {
+            "symbol": "_ZN5SPTAG6COMMON15LocalVersionMap7DeletedERKi",
+            "samples": 458,
+            "percent": 0.46872441460618963
+          },
+          {
+            "symbol": "_ZN7rocksdb15BlockBasedTable8MultiGetERKNS_11ReadOptionsEPKNS_15MultiGetContext5RangeEPKNS_14SliceTransformEb",
+            "samples": 408,
+            "percent": 0.41755362698542653
+          },
+          {
+            "symbol": "pread@@GLIBC_2.2.5",
+            "samples": 398,
+            "percent": 0.40731946946127395
+          },
+          {
+            "symbol": "pthread_mutex_unlock@@GLIBC_2.2.5",
+            "samples": 346,
+            "percent": 0.35410185033568037
+          },
+          {
+            "symbol": "_ZN7rocksdb9lru_cache13LRUCacheShard16MaintainPoolSizeEv",
+            "samples": 302,
+            "percent": 0.3090715572294089
+          }
+        ]
+      },
+      "hot-unlocked": {
+        "count": 71017,
+        "rwlock_cpu_sample_percent": 0.01971358970387372,
+        "top_symbols": [
+          {
+            "symbol": "_ZN5SPTAG6COMMON15LocalVersionMap7DeletedERKi",
+            "samples": 19719,
+            "percent": 27.766591097906137
+          },
+          {
+            "symbol": "libc.so.6:unexported",
+            "samples": 17159,
+            "percent": 24.161820409197798
+          },
+          {
+            "symbol": "librocksdb.so.8.9.1:unexported",
+            "samples": 5413,
+            "percent": 7.6221186476477465
+          },
+          {
+            "symbol": "_ZN5SPTAG6COMMON16OptHashPosVector12_CheckAndSetEPimbi.constprop.0",
+            "samples": 2741,
+            "percent": 3.859639241308419
+          },
+          {
+            "symbol": "_ZN7rocksdb9lru_cache14LRUHandleTable11FindPointerERKNS_5SliceEj",
+            "samples": 2725,
+            "percent": 3.837109424503992
+          },
+          {
+            "symbol": "_ZNK5SPTAG3BKT5IndexIhE6SearchIXadL_ZNS0_14StaticDispatch10AlwaysTrueIJRKNS_6COMMON8LabelSetEiEEEbDpT_EEXadL_ZNS4_8CheckDupIhEEbRNS6_14QueryResultSetIT_EEifEEXadL_ZNS5_IJRKSt10shared_ptrINS_11MetadataSetEEiSt8functionIFbRKNS_5ArrayIhEEEEEEEbSB_EEEEvRNSD_IhEERNS6_9WorkSpaceESS_",
+            "samples": 2661,
+            "percent": 3.7469901572862834
+          },
+          {
+            "symbol": "_ZN5SPTAG6COMMON13DistanceUtils21ComputeL2Distance_AVXEPKhS3_i",
+            "samples": 2501,
+            "percent": 3.5216919892420124
+          },
+          {
+            "symbol": "unknown",
+            "samples": 2080,
+            "percent": 2.928876184575524
+          },
+          {
+            "symbol": "_ZN7rocksdb14IndexBlockIter8SeekImplERKNS_5SliceE",
+            "samples": 1931,
+            "percent": 2.7190672655842967
+          },
+          {
+            "symbol": "_ZN5SPTAG5SPANN20ExtraDynamicSearcherIhE11SearchIndexEPNS0_14ExtraWorkSpaceERNS_11QueryResultEPNS0_11SearchStatsEPSt3setIiSt4lessIiESaIiEEPSt3mapIiSD_SB_SaISt4pairIKiSD_EEEb",
+            "samples": 1644,
+            "percent": 2.314938676654885
+          },
+          {
+            "symbol": "_ZN7rocksdb9lru_cache13LRUCacheShard10LRU_RemoveEPNS0_9LRUHandleE",
+            "samples": 1241,
+            "percent": 1.7474689158933778
+          },
+          {
+            "symbol": "pthread_mutex_lock@@GLIBC_2.2.5",
+            "samples": 934,
+            "percent": 1.3151780559584325
+          },
+          {
+            "symbol": "_ZN7rocksdb5Block15NewDataIteratorEPKNS_10ComparatorEmPNS_13DataBlockIterEPNS_10StatisticsEbb",
+            "samples": 844,
+            "percent": 1.18844783643353
+          },
+          {
+            "symbol": "pread@@GLIBC_2.2.5",
+            "samples": 820,
+            "percent": 1.1546531112268892
+          },
+          {
+            "symbol": "_ZN7rocksdb9lru_cache13LRUCacheShard10LRU_InsertEPNS0_9LRUHandleE",
+            "samples": 713,
+            "percent": 1.0039849613472829
+          },
+          {
+            "symbol": "free@@GLIBC_2.2.5",
+            "samples": 697,
+            "percent": 0.981455144542856
+          },
+          {
+            "symbol": "_ZNK5SPTAG6COMMON6BKTree11SearchTreesIhEEvRKNS0_7DatasetIT_EESt8functionIFfPKS4_SA_iEERNS0_14QueryResultSetIS4_EERNS0_9WorkSpaceEi",
+            "samples": 688,
+            "percent": 0.9687821225903657
+          },
+          {
+            "symbol": "malloc@@GLIBC_2.2.5",
+            "samples": 596,
+            "percent": 0.8392356759649099
+          },
+          {
+            "symbol": "_ZN7rocksdb15BlockBasedTable8MultiGetERKNS_11ReadOptionsEPKNS_15MultiGetContext5RangeEPKNS_14SliceTransformEb",
+            "samples": 503,
+            "percent": 0.7082811157891772
+          },
+          {
+            "symbol": "pthread_mutex_unlock@@GLIBC_2.2.5",
+            "samples": 405,
+            "percent": 0.5702859878620612
+          },
+          {
+            "symbol": "_ZN7rocksdb6DBImpl14MultiGetCommonERKNS_11ReadOptionsEPNS_18ColumnFamilyHandleEmPKNS_5SliceEPNS_13PinnableSliceEPNS_19PinnableWideColumnsEPNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEPNS_6StatusEb",
+            "samples": 305,
+            "percent": 0.42947463283439175
+          },
+          {
+            "symbol": "_ZN7rocksdb7Version8MultiGetERKNS_11ReadOptionsEPNS_15MultiGetContext5RangeEPNS_12ReadCallbackE",
+            "samples": 288,
+            "percent": 0.405536702479688
+          },
+          {
+            "symbol": "__lll_lock_wake_private@@GLIBC_PRIVATE",
+            "samples": 228,
+            "percent": 0.32104988946308627
+          },
+          {
+            "symbol": "__tls_get_addr@@GLIBC_2.3",
+            "samples": 211,
+            "percent": 0.2971119591083825
+          }
+        ]
+      }
+    },
+    "without_stats_or_sampling": {
+      "c1-uniform-locked": {
+        "runs": [
+          {
+            "cpu_ns": 3394936.0493333335,
+            "wall_ns": 3394077.0166666666,
+            "qps": 294.201
+          },
+          {
+            "cpu_ns": 2801381.7266666666,
+            "wall_ns": 2800316.918,
+            "qps": 356.539
+          }
+        ],
+        "median": {
+          "cpu_ns": 3098158.8880000003,
+          "wall_ns": 3097196.9673333336,
+          "qps": 325.37
+        }
+      },
+      "c1-uniform-unlocked": {
+        "runs": [
+          {
+            "cpu_ns": 3309021.858,
+            "wall_ns": 3308343.7673333334,
+            "qps": 301.802
+          },
+          {
+            "cpu_ns": 2779590.02,
+            "wall_ns": 2792544.728,
+            "qps": 357.511
+          }
+        ],
+        "median": {
+          "cpu_ns": 3044305.9390000002,
+          "wall_ns": 3050444.2476666667,
+          "qps": 329.65650000000005
+        }
+      },
+      "c1-hot-locked": {
+        "runs": [
+          {
+            "cpu_ns": 2061333.17,
+            "wall_ns": 2060238.882,
+            "qps": 484.344
+          },
+          {
+            "cpu_ns": 2118922.208,
+            "wall_ns": 2117877.6873333333,
+            "qps": 471.222
+          }
+        ],
+        "median": {
+          "cpu_ns": 2090127.689,
+          "wall_ns": 2089058.2846666668,
+          "qps": 477.783
+        }
+      },
+      "c1-hot-unlocked": {
+        "runs": [
+          {
+            "cpu_ns": 2043300.0626666667,
+            "wall_ns": 2042099.8813333334,
+            "qps": 488.556
+          },
+          {
+            "cpu_ns": 2046487.804,
+            "wall_ns": 2045405.9986666667,
+            "qps": 487.819
+          }
+        ],
+        "median": {
+          "cpu_ns": 2044893.9333333333,
+          "wall_ns": 2043752.94,
+          "qps": 488.1875
+        }
+      },
+      "c16-uniform-locked": {
+        "runs": [
+          {
+            "cpu_ns": 4016788.2737083333,
+            "wall_ns": 4107756.8532916666,
+            "qps": 3824.99
+          },
+          {
+            "cpu_ns": 4015116.6304583335,
+            "wall_ns": 4105050.57225,
+            "qps": 3834.72
+          }
+        ],
+        "median": {
+          "cpu_ns": 4015952.4520833334,
+          "wall_ns": 4106403.7127708336,
+          "qps": 3829.8549999999996
+        }
+      },
+      "c16-uniform-unlocked": {
+        "runs": [
+          {
+            "cpu_ns": 3914802.6209583334,
+            "wall_ns": 4019801.904208333,
+            "qps": 3928.48
+          },
+          {
+            "cpu_ns": 3850141.707041667,
+            "wall_ns": 3949549.8475416666,
+            "qps": 4013.05
+          }
+        ],
+        "median": {
+          "cpu_ns": 3882472.164,
+          "wall_ns": 3984675.875875,
+          "qps": 3970.7650000000003
+        }
+      },
+      "c16-hot-locked": {
+        "runs": [
+          {
+            "cpu_ns": 4204171.637583333,
+            "wall_ns": 4244493.0955,
+            "qps": 3713.27
+          },
+          {
+            "cpu_ns": 4198724.895166666,
+            "wall_ns": 4232200.332,
+            "qps": 3725.63
+          }
+        ],
+        "median": {
+          "cpu_ns": 4201448.266375,
+          "wall_ns": 4238346.71375,
+          "qps": 3719.45
+        }
+      },
+      "c16-hot-unlocked": {
+        "runs": [
+          {
+            "cpu_ns": 2733264.8465,
+            "wall_ns": 2795424.938208333,
+            "qps": 5586.2
+          },
+          {
+            "cpu_ns": 2684731.985625,
+            "wall_ns": 2745540.0960833333,
+            "qps": 5753.79
+          }
+        ],
+        "median": {
+          "cpu_ns": 2708998.4160625003,
+          "wall_ns": 2770482.517145833,
+          "qps": 5669.995
+        }
+      }
+    },
+    "matched_counterfactual_queries": 246000,
+    "result_validation": "Per-query ordered 64-bit hashes of five VID/float-distance bit pairs; matching tenant/query IDs, scanned counts and, when enabled, posting/page/vector counts. Not new exact recall."
+  },
+  "interpretation": "Hot traffic improves locality/read stages but adds version-map scan lock contention; their net balance and VM noise vary. Do not assign exactly all of the historical 5.73% to one factor. No tenant reload is required for this bottleneck.",
+  "production_change": false
+}

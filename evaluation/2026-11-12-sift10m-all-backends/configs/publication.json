@@ -1,0 +1,13 @@
+{
+  "attempted_processes": 37,
+  "campaign_complete": false,
+  "complete_settings": 11,
+  "published_at": "2026-11-12T15:42:37.274393+00:00",
+  "requested_all15_goal_unmet_for": [
+    "tikv-direct-1",
+    "tikv-managed-1",
+    "tikv-direct-32",
+    "tikv-managed-32"
+  ],
+  "verified_processes": 33
+}

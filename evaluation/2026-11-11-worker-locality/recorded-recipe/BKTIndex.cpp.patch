@@ -1,0 +1,44 @@
+diff --git a/home/baotonglu/SPTAG/AnnService/src/Core/BKT/BKTIndex.cpp b/home/baotonglu/.copilot/session-state/bdc176fc-dad0-4047-b20e-44617f35d16f/files/worker-cause-20261111/source/BKTIndex.cpp
+index 749fc7f5..a83e3bd1 100644
+--- a/home/baotonglu/SPTAG/AnnService/src/Core/BKT/BKTIndex.cpp
++++ b/home/baotonglu/.copilot/session-state/bdc176fc-dad0-4047-b20e-44617f35d16f/files/worker-cause-20261111/source/BKTIndex.cpp
+@@ -4,6 +4,7 @@
+ #include "inc/Core/BKT/Index.h"
+ #include "inc/Core/ResultIterator.h"
+ #include <chrono>
++#include "rpc_profile.h"
+ 
+ namespace SPTAG
+ {
+@@ -86,6 +87,9 @@ template <typename T> ErrorCode Index<T>::LoadIndexDataFromMemory(const std::vec
+ template <typename T>
+ ErrorCode Index<T>::LoadIndexData(const std::vector<std::shared_ptr<Helper::DiskIO>> &p_indexStreams)
+ {
++    if (const char *pool = std::getenv("DIAG_WORKSPACE_POOL"))
++        if (std::string(pool) == "head" || std::string(pool) == "both")
++            m_workSpaceFactory = std::make_unique<COMMON::SharedPoolWorkSpaceFactory<COMMON::WorkSpace>>();
+     if (p_indexStreams.size() < 4)
+         return ErrorCode::LackOfInputs;
+ 
+@@ -694,14 +698,21 @@ bool Index<T>::SearchIndexIterativeFromNeareast(QueryResult &p_query, COMMON::Wo
+ 
+ template <typename T> ErrorCode Index<T>::SearchIndex(QueryResult &p_query, bool p_searchDeleted) const
+ {
++    RPCProfile::Row diag{'H'};
++    diag.t[0] = RPCProfile::Now();
++    diag.resource = dynamic_cast<COMMON::SharedPoolWorkSpaceFactory<COMMON::WorkSpace>*>(m_workSpaceFactory.get()) != nullptr;
+     if (!m_bReady)
+         return ErrorCode::EmptyIndex;
+ 
+     auto workSpace = RentWorkSpace(p_query.GetResultNum(), nullptr, m_iMaxCheck);
++    diag.t[1] = RPCProfile::Now();
++    diag.t[3] = reinterpret_cast<uintptr_t>(workSpace.get());
+ 
+     SearchIndex(*((COMMON::QueryResultSet<T> *)&p_query), *workSpace, p_searchDeleted, true);
+ 
+     m_workSpaceFactory->ReturnWorkSpace(std::move(workSpace));
++    diag.t[2] = RPCProfile::Now();
++    RPCProfile::store.Add(diag);
+ 
+     if (p_query.WithMeta() && nullptr != m_pMetadata)
+     {

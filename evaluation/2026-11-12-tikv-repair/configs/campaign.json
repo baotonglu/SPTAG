@@ -1,0 +1,65 @@
+{
+  "binary_sha256": "780de7256dfd2cc63779071f7d85f7fa7b8acb08b19e242a599046961e95b665",
+  "cpus": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+  ],
+  "environment": {
+    "OMP_NUM_THREADS": "8",
+    "OPENBLAS_NUM_THREADS": "1"
+  },
+  "original_campaign": "/home/baotonglu/SPTAG/evaluation/2026-11-12-sift10m-all-backends",
+  "passes": [
+    "warmup",
+    "measured",
+    "warmup",
+    "measured"
+  ],
+  "prefix": "sptag/sift10m-all-20261112/",
+  "queries": 10000,
+  "query_sha256": "eca755831fc9a8004e14886df48b81109a8ed3bfc6b632509c93c0460a30d552",
+  "repetitions": 3,
+  "settings": [
+    {
+      "backend": "tikv",
+      "mode": "direct",
+      "name": "tikv-direct-1",
+      "tenants": 1
+    },
+    {
+      "backend": "tikv",
+      "mode": "managed",
+      "name": "tikv-managed-1",
+      "tenants": 1
+    },
+    {
+      "backend": "tikv",
+      "mode": "direct",
+      "name": "tikv-direct-32",
+      "tenants": 32
+    },
+    {
+      "backend": "tikv",
+      "mode": "managed",
+      "name": "tikv-managed-32",
+      "tenants": 32
+    }
+  ],
+  "source_sha256": "91bfeac732cac5b51b8627c53c62bdf26e6873487128abee7eb5ce12a5203af2",
+  "top_k": 5,
+  "vectors": 10000000
+}

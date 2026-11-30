@@ -1,0 +1,42 @@
+{
+  "native_binary_sha256": "f13a91eb76efb4d76185bedd66659bdf28fc87d2f8c166958ff2a3ae1270e474",
+  "original_native_binary_sha256": "352c86203084ae10b2f112e56f208e8d415307f757f12f622942e7fcedc88f3f",
+  "original_archive_sha256": "0d1a1616943055a48ed4faaf8ad1be3596b548d29f1d4fd13f1852639488bba1",
+  "query_200_sha256": "2caf396d4e73c19b7552937fadf72beda841c4f58a1f12d2f4660435501f6676",
+  "historical_query_200_sha256": "2caf396d4e73c19b7552937fadf72beda841c4f58a1f12d2f4660435501f6676",
+  "historical_source_sha256": "92babfa29cbd0cc0c8c601e83d8ffc475414adb22658f22d14fe350f7dc0c410",
+  "historical_timing_header_sha256": "71d46e98ac03b36ecb5b4a072bd928c3c82d183f526f8c8f871b94723e521e77",
+  "graph_and_mapping_hashes": {
+    "HeadIndex/tree.bin": "85c5ba7e0849ed284410dd580fafb1a2379378a488e870e287e4c84b16b3f328",
+    "HeadIndex/graph.bin": "38ebdc07ccdf35524bdb6c538c7cfa2cdb0216cb2d00ba8dcc57d79b92fe83ab",
+    "HeadIndex/vectors.bin": "6aed8e2e1eac010c841bfdc91bfc79875122eda69afd13093438b47d66d54623",
+    "HeadIndex/deletes.bin": "5c4dc57c9cffe8e5b943b273023fd9947d123edd87617cd2d6a16d662fac3d0e",
+    "SPTAGHeadVectorIDs.bin": "872089d3cc205782651d08bb85c66bdb231b347f24a1e378558cb02b1b1df8b1"
+  },
+  "rocksdb_sst_blob_hashes": {
+    "rocksdb-cached": {
+      "rocksdb_0/000114.blob": "704887969be6e9419916068cbf6c5dbc2b1a1bae20911fbdacabfb8cbf7f844d",
+      "rocksdb_0/000129.sst": "4e1e728a73f907264bc352c777d8a9e6d96bb133c4a6cedc1df19976e37b97d6",
+      "rocksdb_0/000146.sst": "30e212a47ba3add84b90563ff15bcf1987a60a678f2f674a58fe7a8ecd2b97b6",
+      "rocksdb_0/000079.blob": "3e18f6940407def84cac676bf126d3e1a4b147c20dc3ed3aad4e06bb6bc67163",
+      "rocksdb_0/000149.sst": "8d1299bc6a76ae8a1d09479c2bf126dbda3c72e9f84e5430eedd9a0c7a9ee741",
+      "rocksdb_0/000113.sst": "2ac93c850c4fe255d8f69e97c3e2fc5c1a653e70287dddcd8904fd68089ad58f",
+      "rocksdb_0/000126.sst": "6eb2537ded90b694436910d94e71439aee0697a6b653e9fe03857941ca048a34",
+      "rocksdb_0/000116.sst": "ee0aa3900ee626968df0db434fe3cc20e957e0d3399861839786f0c192b2965e",
+      "rocksdb_0/000115.blob": "6a8d0ac9e56c6b05c83e79a2d43c78e1271a6d1571b8deb6a94ff62e91593259",
+      "rocksdb_0/000096.blob": "a54f6947486fcadd2ed6eb382fb93a06b1b43ef8648b5f2765cdcbf72e27326e"
+    },
+    "rocksdb-nocache": {
+      "rocksdb_0/000114.blob": "704887969be6e9419916068cbf6c5dbc2b1a1bae20911fbdacabfb8cbf7f844d",
+      "rocksdb_0/000129.sst": "4e1e728a73f907264bc352c777d8a9e6d96bb133c4a6cedc1df19976e37b97d6",
+      "rocksdb_0/000146.sst": "30e212a47ba3add84b90563ff15bcf1987a60a678f2f674a58fe7a8ecd2b97b6",
+      "rocksdb_0/000079.blob": "3e18f6940407def84cac676bf126d3e1a4b147c20dc3ed3aad4e06bb6bc67163",
+      "rocksdb_0/000149.sst": "8d1299bc6a76ae8a1d09479c2bf126dbda3c72e9f84e5430eedd9a0c7a9ee741",
+      "rocksdb_0/000113.sst": "2ac93c850c4fe255d8f69e97c3e2fc5c1a653e70287dddcd8904fd68089ad58f",
+      "rocksdb_0/000126.sst": "6eb2537ded90b694436910d94e71439aee0697a6b653e9fe03857941ca048a34",
+      "rocksdb_0/000116.sst": "ee0aa3900ee626968df0db434fe3cc20e957e0d3399861839786f0c192b2965e",
+      "rocksdb_0/000115.blob": "6a8d0ac9e56c6b05c83e79a2d43c78e1271a6d1571b8deb6a94ff62e91593259",
+      "rocksdb_0/000096.blob": "a54f6947486fcadd2ed6eb382fb93a06b1b43ef8648b5f2765cdcbf72e27326e"
+    }
+  }
+}

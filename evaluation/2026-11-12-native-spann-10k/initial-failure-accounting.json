@@ -1,0 +1,37 @@
+{
+  "build_failures": [
+    "Initial configure: absent archived zstd submodule; restored exact local dependency",
+    "Initial compile: git apply skipped nested archive paths; switched to archive-local patch -p1",
+    "Initial harness link: corrected native Get timeout and MultiGet pointer signatures"
+  ],
+  "complete_processes": 2,
+  "expected_processes": 12,
+  "failed_processes": [
+    {
+      "argv": [
+        "nice",
+        "-n",
+        "10",
+        "taskset",
+        "-c",
+        "0-15",
+        "/home/baotonglu/SPTAG/evaluation/2026-11-12-native-spann-10k/nativebench",
+        "run",
+        "/datadisk/sptag-backends-bdc176fc/native-1m-20261112/tikv",
+        "/home/baotonglu/SPTAG/evaluation/2026-11-12-native-spann-10k/inputs/queries-10000.u8bin",
+        "/datadisk/sptag-backends-bdc176fc/native-1m-20261112/r0-tikv",
+        "10000"
+      ],
+      "backend": "tikv",
+      "end": 1794466486.2239327,
+      "error": "RuntimeError('r0-tikv exited 1')",
+      "label": "r0-tikv",
+      "repetition": 0,
+      "returncode": 1,
+      "start": 1794466380.299146
+    }
+  ],
+  "initial_validation_failure": "Original local-map TiKV failed the all-backend exact-parity assertion; investigated sparse-map bounds defect, preserved diagnostic and added native intended distributed-map row.",
+  "preparation_failures": [],
+  "query_status_policy": "Every native SearchIndex return checked; exceptions rethrown after joins; no retry"
+}

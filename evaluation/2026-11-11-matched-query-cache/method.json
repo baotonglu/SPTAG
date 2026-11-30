@@ -1,0 +1,55 @@
+{
+  "purpose": "Remeasure existing native FILEIO and private RocksDB indexes using the historical Benchmarking.md first200-query collection and batch-timing protocol, with and without RocksDB read caching.",
+  "dataset_and_index": "Existing section22 1M/1 equal fixture: first1000000 SIFT1B rows, UInt8,128D,L2. Same graph, ID mapping and logical postings for all three settings; no ANN rebuild or updates. Native pre-tenant 539f6a60711c490d72902176cb0aad608bcb60e4 plus the compatibility patch already disclosed in ../2026-11-11-private-backends/recorded-recipe/baseline-compatibility.patch.",
+  "historical_query_protocol": {
+    "source": "Test/src/SPFreshTest.cpp at the historical report's documented base bf0f98522d12dd47365b06e0d8fa415ae185e5f3; full source and extracted timed body preserved in recorded-recipe.",
+    "query_input_sha256": "2caf396d4e73c19b7552937fadf72beda841c4f58a1f12d2f4660435501f6676",
+    "query_input": "Byte-identical to the historical generated perftest_query.bin.UInt8_200_128, not just the same vector count. Public10K queries' first200 rows.",
+    "queries_per_batch": 200,
+    "top_k": 5,
+    "search_threads": 16,
+    "sequence": ["primer200", "measured200_round1", "primer200", "measured200_round2"],
+    "scheduling": "Preallocate200 QueryResult objects and SearchStats, then an atomic fetch_add assigns ascending query IDs across16 newly created std::threads in each batch. No persistent worker threads or start barrier.",
+    "timing": "Unchanged historical timed body: high_resolution_clock, start before creating threads, end after joining all16; truncate total duration to integer microseconds, convert to float seconds, QPS=200/float_seconds. Per-query latency is integer microseconds /1000.0f. Search uses native SPANN SearchIndex with SearchStats, as historical harness.",
+    "latency_quantiles": "Sorted zero-based positions100/190/198 for p50/p95/p99 of200 latencies. Calculated outside the batch timer.",
+    "no_time_window_warmup": "No5s warmup,30s window,random10K trace or single-query prefill. Exactly two200-query primer batches and two200-query measured batches per process.",
+    "scope": "The historical final1M caller's query protocol is matched; historical build/update history is deliberately not replayed. A new small harness exports raw latencies and answers after each timed batch instead of invoking the full update test."
+  },
+  "settings": {
+    "fileio": "Native FILEIO; CacheSizeGB=0, posting files hardcode O_DIRECT on Linux even though UseDirectIO=false in loader config.",
+    "rocksdb-cached": "Native RocksDBIO;3GiB block cache,blob cache disabled,buffered reads. OS page cache is allowed and warm from preparation/primers. This is not a3GiB-total-memory-budget measurement.",
+    "rocksdb-nocache": "Diagnostic-only override sets no_block_cache=true,block_cache=null,blob_cache=null; UseDirectIO=true sets native direct reads and direct flush/compaction. Bypasses guest OS page cache for posting reads without any global cache dropping.",
+    "retained_in_all_settings": "Head graph/version map and backend metadata remain in memory. Device/controller/hypervisor caches are not removed. No-cache means no posting-data block/blob/OS read cache, not literally zero caching anywhere.",
+    "same_binary": "All three settings use one executable and the same native archive, replacing only SPANNIndex.cpp.o with a task-private cache-control overlay. Header inclusion ordering corrected in the task-private translation unit; original repository and preserved baseline source/archive untouched.",
+    "instrumentation": "RocksDB statistics enabled only in two separate cache-audit processes, excluded from reported QPS. Measured processes have statistics disabled; /proc/self/io and CPU accounting sampled outside the unchanged timed body."
+  },
+  "storage_and_layout": {
+    "device": "/datadisk on /dev/nvme0n1p1,ext4; all three settings",
+    "preparation": "Copy the existing shared fixture into a new private NVMe directory, clone native private RocksDB without rebuilding the graph, convert identical postings using the preserved native-v4 importer, and verify all240479 postings/1204667982 logical bytes through native FILEIO byte-for-byte readback.",
+    "matched_rocksdb_layout": "An excluded initial native-open pilot triggered ordinary RocksDB compaction. After it settled, recreate the no-cache clone from the settled cached clone. Both settings start with byte-identical SST/blob files; pre/post content hashes verified. Both separate cache audits report zero compaction read/write bytes.",
+    "directory": "/datadisk/sptag-bdc176fc-matched-query-20261111; newly created mode700 owned by the invoking user. No existing directory permissions or global settings changed.",
+    "directory_creation": "After asserting this exact path did not exist: sudo -n install -d -m700 -o \"$(id -u)\" -g \"$(id -g)\" /datadisk/sptag-bdc176fc-matched-query-20261111"
+  },
+  "repetitions": {
+    "processes_per_setting": 3,
+    "measured_rounds_per_setting": 6,
+    "orders": [
+      ["fileio", "rocksdb-cached", "rocksdb-nocache"],
+      ["rocksdb-nocache", "rocksdb-cached", "fileio"],
+      ["rocksdb-cached", "fileio", "rocksdb-nocache"]
+    ],
+    "reported_qps": "Median of all six measured200-query rounds; all individual rounds and separate round1/round2 medians retained.",
+    "affinity": "CPUs0-15 process mask; no individual-worker pinning; nice10; OMP_NUM_THREADS=8; OPENBLAS_NUM_THREADS=1",
+    "host": "Shared nonexclusive24-vCPU VM, no global cache dropping, kernel tuning or unrelated workload termination"
+  },
+  "validation": "Offline analyzer recomputes float timing/QPS and quantiles from raw values, checks all7200 main queries/36000 result rows including primers and1600 audit queries/8000 result rows, verifies exact IDs/order/float distance bits against prior validated direct output, and recomputes historical ID-or-distance Recall@5=97.70% from exact1M truth. Native historical timed body ignores SearchIndex return codes; therefore validation claims exact outputs, not captured per-call API status codes.",
+  "limitations": [
+    "200-query batches last roughly0.1-0.5s, so short-batch scheduling variance matters; these are not sustained serving-capacity numbers.",
+    "Historical machine, graph, update history, source/runtime and affinity differ. Matching queries/timing does not make the18%-22% difference versus historical FILEIO an optimization claim; historical Recall=98.6%, current=97.70%.",
+    "Cache-on versus cache-off disables both block cache and OS page-cache service in the latter; do not attribute the full difference to the3GiB RocksDB block cache alone.",
+    "Native FILEIO versus RocksDB still includes their different lookup, batching, layout and I/O paths; not a storage-engine-only microbenchmark.",
+    "The first include-selection pilot failed the cache audit and is excluded from all reported measurements. Its raw outputs and preparation records are preserved separately.",
+    "Recorded paths/build commands require the external original fixture, native archives and matching dependencies. Offline verification is self-contained; rerunning run.py requires a fresh task-owned directory and must not target existing data."
+  ],
+  "verify": "python3 evaluation/2026-11-11-matched-query-cache/recorded-recipe/analyze.py evaluation/2026-11-11-matched-query-cache"
+}

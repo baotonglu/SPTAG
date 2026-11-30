@@ -1,0 +1,7 @@
+{
+  "single_layout_binary_sha256": "94b550321aad42c0e109529f7ee3d5b95bda759b159b73cb00cd0f04ec8f962d",
+  "single_layout_source_sha256": "5fd8da8e6ae3b74c69a04d602e59de0b8ea3084592836058a865d027c124470a",
+  "multi_layout_and_native_extract_binary_sha256": "6e643ac9e860ee64791aba133c3c07355e6f333719a953b2d630b0c035839143",
+  "multi_layout_source_sha256": "9dc50798625629e30f1f63752a495678b8bf978e0dd360ae98041eae38b36cbf",
+  "difference": "Only benchmark capacity overflow/range guard was added after single-layout process started; both use requested maxVectorsPerTenant10000000 and identical construction/profile/production library."
+}

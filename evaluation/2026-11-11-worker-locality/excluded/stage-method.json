@@ -1,0 +1,62 @@
+{
+  "cases": [
+    [
+      "inproc-tls",
+      0,
+      "0-15",
+      ""
+    ],
+    [
+      "rpc1-tls",
+      1,
+      "0-15",
+      ""
+    ],
+    [
+      "rpc16-tls",
+      16,
+      "0-15",
+      ""
+    ],
+    [
+      "rpc16-tls-cpu2",
+      16,
+      "2",
+      ""
+    ],
+    [
+      "rpc16-pool-spann",
+      16,
+      "0-15",
+      "spann"
+    ],
+    [
+      "rpc16-pool-head",
+      16,
+      "0-15",
+      "head"
+    ],
+    [
+      "rpc16-pool-both",
+      16,
+      "0-15",
+      "both"
+    ],
+    [
+      "rpc16-pool-both-cpu2",
+      16,
+      "2",
+      "both"
+    ]
+  ],
+  "repetitions": 3,
+  "warmup_s": 5,
+  "measurement_s": 8,
+  "binaries": {
+    "server": "27636a4b8bce60b004d4aa7b70ee991542e6dfa8b6eac19ae2852acce345d402",
+    "driver": "d3526c24f2a78563d61d4f45fc281dfa0cd369ed376166563b228525eb4a4be4"
+  },
+  "core_archive_sha256": "afc4d2d42b34fa78396efa82e773dcc994e26a64957efa99b80502ee3e730be3",
+  "instrumentation": "I: SPANN alloc/head/disk/finalization; W: workspace get/init/setup/reuse; L: layer MultiGet/compute",
+  "workspace_ablation": "Existing SharedPoolWorkSpaceFactory, diagnostic copies only; defaults remain instance TLS"
+}

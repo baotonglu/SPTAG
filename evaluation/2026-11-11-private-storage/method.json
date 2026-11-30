@@ -1,0 +1,49 @@
+{
+  "purpose": "Correct the interpretation of the prior system-disk FILEIO baseline with a same-binary, same-graph storage-placement control.",
+  "dataset": "Exactly the first 1000000 SIFT1B vectors, UInt8, 128 dimensions, squared L2; same dataset definition as docs/Benchmarking.md. Dataset identity checks are recorded in dataset-validation.json and recorded-recipe/publish.py; vectors are not published.",
+  "source": "Pre-tenant 539f6a60711c490d72902176cb0aad608bcb60e4 plus the compatibility patch and native import/harness source already published in ../2026-11-11-private-backends/recorded-recipe. Exact same native-v4 binary as that report; no production code changes.",
+  "fixture": "Historical section22 1M/1 equal graph, ID mapping and logical postings. Clone its RocksDB onto NVMe, pack native FILEIO with the same converter, validate every posting through native MultiGet, then copy that exact FILEIO fixture onto the system disk. Graph and mapping hashes checked for all three conditions. Only IndexDirectory, TmpDir and Storage loader paths are rendered as needed.",
+  "storage": {
+    "fileio-system": "/dev/sdb1, ext4, system filesystem; native O_DIRECT, CacheSizeGB=0",
+    "fileio-nvme": "/dev/nvme0n1p1, ext4, /datadisk; same native O_DIRECT and CacheSizeGB=0",
+    "rocksdb-nvme": "/dev/nvme0n1p1, ext4, /datadisk; native buffered RocksDBIO, 3GiB block cache, no blob cache; data served from memory during this campaign",
+    "private_directory": "Created only /datadisk/sptag-bdc176fc-private-backends-20261111, mode700, owned by the invoking user. Existing mount/directory permissions were not changed.",
+    "directory_creation": "After asserting this exact path did not exist: sudo -n install -d -m 700 -o \"$(id -u)\" -g \"$(id -g)\" /datadisk/sptag-bdc176fc-private-backends-20261111",
+    "evidence": "system-mount.txt, nvme-mount.txt, recorded loader configs, and per-process GNU time resource records",
+    "device_counter_scope": "GNU time File system inputs, Linux 512-byte accounting units. Whole-process counts include loader/prefill/warmup, not just measured windows. O_DIRECT bypasses the guest page cache, not necessarily hypervisor/controller/device caches."
+  },
+  "measurement": {
+    "workers": 16,
+    "top_k": 5,
+    "prefill_queries": 1,
+    "warmup_s": 5,
+    "measured_s": 10,
+    "repeats": 3,
+    "aggregation": "Median of three per-window values, independently for each metric",
+    "orders": [
+      ["fileio-system", "fileio-nvme", "rocksdb-nvme"],
+      ["rocksdb-nvme", "fileio-nvme", "fileio-system"],
+      ["fileio-nvme", "fileio-system", "rocksdb-nvme"]
+    ],
+    "queries": "Same public 10K query bank and original 16x10000 trace; offsets reset for warmup and measurement",
+    "cpu_affinity": "CPUs0-15 process mask, no per-worker pinning",
+    "nice": 10,
+    "omp_threads": 8,
+    "openblas_threads": 1,
+    "latency": "Sorted zero-based floor(p*N); includes requests draining after the window, as in the original harness. QPS counts only requests completed in the 10s window."
+  },
+  "validation": "All 129053 timed request rows validated for trace prefixes, success, completion counts, QPS and p50/p95/p99. Separate 200-query smoke and C16 8000-query exact ID/order/float-distance-bit outputs match the previously validated direct reference. All 240479 postings, 1204667982 logical bytes, have the identical key/length/FNV manifest as the prior campaign and passed native byte-for-byte readback.",
+  "historical_guide": {
+    "report": "../2026-10-28-sift1m/README.md",
+    "final_fileio_qps": [1458.7466, 1411.7415],
+    "differences": "96-logical-CPU AMD EPYC SSD-backed host versus current 24-vCPU VM; different graph, source/runtime and update history; first200-query rounds versus 10K trace windows. Current graph Recall@5=97.70%, historical graph=98.6%. NVMe control is comparable in scale, not an exact reproduction."
+  },
+  "limitations": [
+    "Three short windows on a shared VM and one fixed graph; no independent rebuilds or exclusive-host guarantee. No global cache drops or system tuning.",
+    "FILEIO placement is controlled. FILEIO versus RocksDB is still an overall native-path comparison with unequal cache/I/O policies, not a pure backend or equal-cache-budget ablation.",
+    "System-disk FILEIO retains nonfatal native timeout/continue warnings; all queries complete. NVMe FILEIO has zero such warnings in all three measured processes.",
+    "Recorded run.py retains actual paths and requires the original external fixture, preserved binaries and a fresh task-owned NVMe directory. Do not execute it against existing data.",
+    "Prior 30s-window system-disk results remain unchanged; this separate control uses 10s windows and must not be arithmetically combined with them."
+  ],
+  "verify": "python3 evaluation/2026-11-11-private-storage/recorded-recipe/analyze.py evaluation/2026-11-11-private-storage"
+}

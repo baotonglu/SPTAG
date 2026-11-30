@@ -1,0 +1,235 @@
+{
+  "native": {
+    "individual_lifecycles": [
+      {
+        "containers": {
+          "sptag-bdc176fc-10m-native-pd": {
+            "memory_events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0",
+            "memory_limit_bytes": 2147483648,
+            "memory_peak_bytes": 239497216
+          },
+          "sptag-bdc176fc-10m-native-tikv": {
+            "memory_events": "low 0\nhigh 0\nmax 58753\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0",
+            "memory_limit_bytes": 12884901888,
+            "memory_peak_bytes": 12885196800
+          }
+        },
+        "purpose": "primary-import-and-query"
+      }
+    ],
+    "sptag-bdc176fc-10m-native-pd": {
+      "memory_events": "high 0\nlow 0\nmax 0\noom 0\noom_group_kill 0\noom_kill 0\nsock_throttled 0",
+      "memory_limit_bytes": 2147483648,
+      "memory_peak_bytes": 239497216
+    },
+    "sptag-bdc176fc-10m-native-tikv": {
+      "memory_events": "high 0\nlow 0\nmax 58753\noom 0\noom_group_kill 0\noom_kill 0\nsock_throttled 0",
+      "memory_limit_bytes": 12884901888,
+      "memory_peak_bytes": 12885196800
+    }
+  },
+  "shared1": {
+    "individual_lifecycles": [
+      {
+        "containers": {
+          "sptag-bdc176fc-10m-shared1-pd": {
+            "memory_events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0",
+            "memory_limit_bytes": 2147483648,
+            "memory_peak_bytes": 246906880
+          },
+          "sptag-bdc176fc-10m-shared1-tikv": {
+            "memory_events": "low 0\nhigh 0\nmax 16488\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0",
+            "memory_limit_bytes": 12884901888,
+            "memory_peak_bytes": 12884922368
+          }
+        },
+        "purpose": "primary-import-and-query"
+      }
+    ],
+    "sptag-bdc176fc-10m-shared1-pd": {
+      "memory_events": "high 0\nlow 0\nmax 0\noom 0\noom_group_kill 0\noom_kill 0\nsock_throttled 0",
+      "memory_limit_bytes": 2147483648,
+      "memory_peak_bytes": 246906880
+    },
+    "sptag-bdc176fc-10m-shared1-tikv": {
+      "memory_events": "high 0\nlow 0\nmax 16488\noom 0\noom_group_kill 0\noom_kill 0\nsock_throttled 0",
+      "memory_limit_bytes": 12884901888,
+      "memory_peak_bytes": 12884922368
+    }
+  },
+  "shared1-r0-direct": {
+    "individual_lifecycles": [
+      {
+        "containers": {
+          "sptag-bdc176fc-10m-shared1-r0-direct-pd": {
+            "memory_events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0",
+            "memory_limit_bytes": 2147483648,
+            "memory_peak_bytes": 239988736
+          },
+          "sptag-bdc176fc-10m-shared1-r0-direct-tikv": {
+            "memory_events": "low 0\nhigh 0\nmax 16311\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0",
+            "memory_limit_bytes": 12884901888,
+            "memory_peak_bytes": 12885065728
+          }
+        },
+        "purpose": "primary-import-and-query"
+      },
+      {
+        "containers": {
+          "sptag-bdc176fc-10m-shared1-r0-direct-pd": {
+            "memory_events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0",
+            "memory_limit_bytes": 2147483648,
+            "memory_peak_bytes": 242884608
+          },
+          "sptag-bdc176fc-10m-shared1-r0-direct-tikv": {
+            "memory_events": "low 0\nhigh 0\nmax 4053\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0",
+            "memory_limit_bytes": 12884901888,
+            "memory_peak_bytes": 12884901888
+          }
+        },
+        "purpose": "excluded-failed-generation-retirement"
+      }
+    ],
+    "sptag-bdc176fc-10m-shared1-r0-direct-pd": {
+      "memory_events": "high 0\nlow 0\nmax 0\noom 0\noom_group_kill 0\noom_kill 0\nsock_throttled 0",
+      "memory_limit_bytes": 2147483648,
+      "memory_peak_bytes": 242884608
+    },
+    "sptag-bdc176fc-10m-shared1-r0-direct-tikv": {
+      "memory_events": "high 0\nlow 0\nmax 20364\noom 0\noom_group_kill 0\noom_kill 0\nsock_throttled 0",
+      "memory_limit_bytes": 12884901888,
+      "memory_peak_bytes": 12885065728
+    }
+  },
+  "shared1-r0-managed": {
+    "individual_lifecycles": [
+      {
+        "containers": {
+          "sptag-bdc176fc-10m-shared1-r0-managed-pd": {
+            "memory_events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0",
+            "memory_limit_bytes": 2147483648,
+            "memory_peak_bytes": 240775168
+          },
+          "sptag-bdc176fc-10m-shared1-r0-managed-tikv": {
+            "memory_events": "low 0\nhigh 0\nmax 18454\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0",
+            "memory_limit_bytes": 12884901888,
+            "memory_peak_bytes": 12885078016
+          }
+        },
+        "purpose": "primary-import-and-query"
+      }
+    ],
+    "sptag-bdc176fc-10m-shared1-r0-managed-pd": {
+      "memory_events": "high 0\nlow 0\nmax 0\noom 0\noom_group_kill 0\noom_kill 0\nsock_throttled 0",
+      "memory_limit_bytes": 2147483648,
+      "memory_peak_bytes": 240775168
+    },
+    "sptag-bdc176fc-10m-shared1-r0-managed-tikv": {
+      "memory_events": "high 0\nlow 0\nmax 18454\noom 0\noom_group_kill 0\noom_kill 0\nsock_throttled 0",
+      "memory_limit_bytes": 12884901888,
+      "memory_peak_bytes": 12885078016
+    }
+  },
+  "shared32": {
+    "individual_lifecycles": [
+      {
+        "containers": {
+          "sptag-bdc176fc-10m-shared32-pd": {
+            "memory_events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0",
+            "memory_limit_bytes": 2147483648,
+            "memory_peak_bytes": 238510080
+          },
+          "sptag-bdc176fc-10m-shared32-tikv": {
+            "memory_events": "low 0\nhigh 0\nmax 15217\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0",
+            "memory_limit_bytes": 12884901888,
+            "memory_peak_bytes": 12884934656
+          }
+        },
+        "purpose": "primary-import-and-query"
+      }
+    ],
+    "sptag-bdc176fc-10m-shared32-pd": {
+      "memory_events": "high 0\nlow 0\nmax 0\noom 0\noom_group_kill 0\noom_kill 0\nsock_throttled 0",
+      "memory_limit_bytes": 2147483648,
+      "memory_peak_bytes": 238510080
+    },
+    "sptag-bdc176fc-10m-shared32-tikv": {
+      "memory_events": "high 0\nlow 0\nmax 15217\noom 0\noom_group_kill 0\noom_kill 0\nsock_throttled 0",
+      "memory_limit_bytes": 12884901888,
+      "memory_peak_bytes": 12884934656
+    }
+  },
+  "shared32-r0-direct": {
+    "individual_lifecycles": [
+      {
+        "containers": {
+          "sptag-bdc176fc-10m-shared32-r0-direct-pd": {
+            "memory_events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0",
+            "memory_limit_bytes": 2147483648,
+            "memory_peak_bytes": 237056000
+          },
+          "sptag-bdc176fc-10m-shared32-r0-direct-tikv": {
+            "memory_events": "low 0\nhigh 0\nmax 15876\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0",
+            "memory_limit_bytes": 12884901888,
+            "memory_peak_bytes": 12885045248
+          }
+        },
+        "purpose": "primary-import-and-query"
+      },
+      {
+        "containers": {
+          "sptag-bdc176fc-10m-shared32-r0-direct-pd": {
+            "memory_events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0",
+            "memory_limit_bytes": 2147483648,
+            "memory_peak_bytes": 247349248
+          },
+          "sptag-bdc176fc-10m-shared32-r0-direct-tikv": {
+            "memory_events": "low 0\nhigh 0\nmax 4167\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0",
+            "memory_limit_bytes": 12884901888,
+            "memory_peak_bytes": 12884901888
+          }
+        },
+        "purpose": "excluded-failed-generation-retirement"
+      }
+    ],
+    "sptag-bdc176fc-10m-shared32-r0-direct-pd": {
+      "memory_events": "high 0\nlow 0\nmax 0\noom 0\noom_group_kill 0\noom_kill 0\nsock_throttled 0",
+      "memory_limit_bytes": 2147483648,
+      "memory_peak_bytes": 247349248
+    },
+    "sptag-bdc176fc-10m-shared32-r0-direct-tikv": {
+      "memory_events": "high 0\nlow 0\nmax 20043\noom 0\noom_group_kill 0\noom_kill 0\nsock_throttled 0",
+      "memory_limit_bytes": 12884901888,
+      "memory_peak_bytes": 12885045248
+    }
+  },
+  "shared32-r0-managed": {
+    "individual_lifecycles": [
+      {
+        "containers": {
+          "sptag-bdc176fc-10m-shared32-r0-managed-pd": {
+            "memory_events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0",
+            "memory_limit_bytes": 2147483648,
+            "memory_peak_bytes": 240406528
+          },
+          "sptag-bdc176fc-10m-shared32-r0-managed-tikv": {
+            "memory_events": "low 0\nhigh 0\nmax 17512\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0",
+            "memory_limit_bytes": 12884901888,
+            "memory_peak_bytes": 12885049344
+          }
+        },
+        "purpose": "primary-import-and-query"
+      }
+    ],
+    "sptag-bdc176fc-10m-shared32-r0-managed-pd": {
+      "memory_events": "high 0\nlow 0\nmax 0\noom 0\noom_group_kill 0\noom_kill 0\nsock_throttled 0",
+      "memory_limit_bytes": 2147483648,
+      "memory_peak_bytes": 240406528
+    },
+    "sptag-bdc176fc-10m-shared32-r0-managed-tikv": {
+      "memory_events": "high 0\nlow 0\nmax 17512\noom 0\noom_group_kill 0\noom_kill 0\nsock_throttled 0",
+      "memory_limit_bytes": 12884901888,
+      "memory_peak_bytes": 12885049344
+    }
+  }
+}

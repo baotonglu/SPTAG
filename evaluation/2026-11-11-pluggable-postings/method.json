@@ -1,0 +1,47 @@
+{
+  "accounting": "per-batch client CPU/RSS and /proc/self/io sampled outside timed body. TiKV process I/O is NOT server/device I/O. Parent cluster limits/config recorded separately. Direct uses historical SearchStats argument;manager uses its ordinary SearchIndex path. All direct QueryResults preallocated as historical;manager allocation/copy remains inside its public API call and timed as part of managed serving.",
+  "cache": {
+    "fileio": "new append-only shared posting adapter;O_DIRECT batched native AIO;no application data cache",
+    "rocksdb": "3GiB block cache, OS page cache allowed; no cache disabling",
+    "tikv": "new managed RawKV gRPC adapter against real local PD/TiKV cluster; server block cache3GiB;server/OS caches allowed;not original native TiKVIO"
+  },
+  "fixture": {
+    "dimension": 128,
+    "equivalence": "Identical logical-posting manifest across backends for each tenant count. Single and32 use independently frozen graphs, so single/multi is serving-layout comparison, not manager-overhead isolation. Compare direct/managed within count.",
+    "import": "Copy recovery and published checkpoint only. Never copy mutable work state. Offline export namespaced posting KV, import through backend views, byte-for-byte Get readback per posting, checkpoint standalone backend image. New32-byte identity and consistent format3/backend metadata. No ANN rebuild.",
+    "metric": "L2",
+    "multi": "published checkpoint82 of 1m-32-equal;32 disjoint31250-vector partitions",
+    "single": "published checkpoint16 of 1m-1-equal",
+    "total_vectors": 1000000,
+    "value_type": "UInt8"
+  },
+  "limitations": [
+    "Shared nonexclusive host;200-query batches expose scheduling noise.",
+    "Equal aggregate vector count does not equal identical search work across1 versus32 graphs.",
+    "Direct/managed instrumentation/preallocation/startup differ;not pure dispatch overhead.",
+    "No claim that shared FILEIO numbers match native FILEIO.",
+    "Current all-resident read-only query comparison;not sustained load or update throughput."
+  ],
+  "not_native": "Direct means the new shared posting adapter without TenantIndexManager.Search. It is NOT original private/native FILEIO or TiKV. New shared FILEIO format differs from native FILEIO.",
+  "protocol": {
+    "errors": "All search statuses and result rows checked; exceptions rethrown outside workers",
+    "input": "first200 original SIFT queries, byte-identical historical input",
+    "measured_rounds_per_setting": 6,
+    "passes": [
+      "primer200",
+      "measured200",
+      "primer200",
+      "measured200"
+    ],
+    "per_query": "integer microseconds/1000.0f; p50/p95/p99 sorted positions100/190/198",
+    "queries": 200,
+    "repetitions": 3,
+    "scheduling": "atomic ascending query IDs; tenant=query_id%tenant_count; no random requests",
+    "threads": 16,
+    "timer": "historical high_resolution_clock; thread creation/join inside timer; integer microseconds/1e6f; QPS=200/float_seconds; no barrier or persistent workers",
+    "top_k": 5
+  },
+  "purpose": "Same frozen published graph/postings; direct backend adapter versus managed 1 or 32 tenants, total1M.",
+  "storage": "All imported data and runtime DB/output on dedicated /datadisk/sptag-backends-bdc176fc; source fixtures only copied/read; no global cache dropping or host tuning.",
+  "verify": "python3 evaluation/2026-11-11-pluggable-postings/analyze.py"
+}

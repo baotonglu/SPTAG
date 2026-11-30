@@ -1,0 +1,80 @@
+[
+  {
+    "time": 1794505071.6752203,
+    "topology": "2e83932c02bf95f8dca4bcfa1db77843d2fa0e87ccc29541fd46862001466199",
+    "regions": 504,
+    "background": 0.0
+  },
+  {
+    "time": 1794505076.7120059,
+    "topology": "2e83932c02bf95f8dca4bcfa1db77843d2fa0e87ccc29541fd46862001466199",
+    "regions": 504,
+    "background": 0.0
+  },
+  {
+    "time": 1794505081.7454839,
+    "topology": "2e83932c02bf95f8dca4bcfa1db77843d2fa0e87ccc29541fd46862001466199",
+    "regions": 504,
+    "background": 0.0
+  },
+  {
+    "time": 1794505086.7815495,
+    "topology": "2e83932c02bf95f8dca4bcfa1db77843d2fa0e87ccc29541fd46862001466199",
+    "regions": 504,
+    "background": 0.0
+  },
+  {
+    "time": 1794505091.814945,
+    "topology": "a6e444a5e7e4fd7444efb1573d5e54ffb210d6614b1c3f2a06df6f2e84f0608d",
+    "regions": 505,
+    "background": 0.0
+  },
+  {
+    "time": 1794505096.8491518,
+    "topology": "a6e444a5e7e4fd7444efb1573d5e54ffb210d6614b1c3f2a06df6f2e84f0608d",
+    "regions": 505,
+    "background": 0.0
+  },
+  {
+    "time": 1794505101.8841257,
+    "topology": "30a777da4701ee82344c95c7c0faccb3f8ab13815f3e9f29d6cf119a07036dec",
+    "regions": 506,
+    "background": 0.0
+  },
+  {
+    "time": 1794505106.919361,
+    "topology": "30a777da4701ee82344c95c7c0faccb3f8ab13815f3e9f29d6cf119a07036dec",
+    "regions": 506,
+    "background": 0.0
+  },
+  {
+    "time": 1794505111.9550805,
+    "topology": "30a777da4701ee82344c95c7c0faccb3f8ab13815f3e9f29d6cf119a07036dec",
+    "regions": 506,
+    "background": 0.0
+  },
+  {
+    "time": 1794505116.9875271,
+    "topology": "30a777da4701ee82344c95c7c0faccb3f8ab13815f3e9f29d6cf119a07036dec",
+    "regions": 506,
+    "background": 0.0
+  },
+  {
+    "time": 1794505122.022388,
+    "topology": "30a777da4701ee82344c95c7c0faccb3f8ab13815f3e9f29d6cf119a07036dec",
+    "regions": 506,
+    "background": 0.0
+  },
+  {
+    "time": 1794505127.0554295,
+    "topology": "30a777da4701ee82344c95c7c0faccb3f8ab13815f3e9f29d6cf119a07036dec",
+    "regions": 506,
+    "background": 0.0
+  },
+  {
+    "time": 1794505132.0887582,
+    "topology": "30a777da4701ee82344c95c7c0faccb3f8ab13815f3e9f29d6cf119a07036dec",
+    "regions": 506,
+    "background": 0.0
+  }
+]

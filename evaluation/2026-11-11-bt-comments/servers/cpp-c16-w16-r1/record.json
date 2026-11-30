@@ -1,0 +1,19 @@
+{
+  "command": [
+    "nice",
+    "-n",
+    "10",
+    "taskset",
+    "-c",
+    "0-15",
+    "/home/baotonglu/.copilot/session-state/bdc176fc-dad0-4047-b20e-44617f35d16f/files/bt-comments-20261111/bin/server",
+    "-m",
+    "socket",
+    "-c",
+    "/home/baotonglu/.copilot/session-state/bdc176fc-dad0-4047-b20e-44617f35d16f/files/bt-comments-20261111/servers/cpp-c16-w16-r1/server.ini"
+  ],
+  "pid": 2173332,
+  "returncode": 0,
+  "workers": 16,
+  "profile": "/home/baotonglu/.copilot/session-state/bdc176fc-dad0-4047-b20e-44617f35d16f/files/bt-comments-20261111/servers/cpp-c16-w16-r1/profile.csv"
+}

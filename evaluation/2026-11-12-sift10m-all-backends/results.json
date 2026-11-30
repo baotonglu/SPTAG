@@ -1,0 +1,1159 @@
+{
+  "attempted_processes": 37,
+  "campaign_complete": false,
+  "complete_settings": 11,
+  "exact_ordered_answer_parity_within_layout": true,
+  "expected_answer_rows": 9000000,
+  "expected_processes": 45,
+  "expected_query_rows": 1800000,
+  "failed_processes": 4,
+  "limitations": "Shared host, short fixed full10K workload; direct preallocation vs manager allocation is end-to-end, not pure overhead;1vs32 different work;native TiKV remote version work and16connections8CQ differ",
+  "loaded_graph_and_both_version_layers_equal": true,
+  "measured_rounds": 66,
+  "native_tikv_import_and_post_query_integrity": {
+    "native-versions-after.csv": "exact",
+    "postings-native-tikv-after.csv": "exact",
+    "postings-native-tikv.csv": "exact"
+  },
+  "posting_manifest_parity": {
+    "fileio-1": "exact",
+    "fileio-32": "exact",
+    "tikv-1": "exact",
+    "tikv-32": "exact"
+  },
+  "query_attempted_settings": 15,
+  "query_driver_provenance": {
+    "r0-fileio-direct-1": {
+      "path": "/home/baotonglu/SPTAG/Release/postingbackendperf",
+      "sha256": "8ce538392f71d05ef8557e994f3dad8926ab80fd706e9acf656ebde919cb34e1"
+    },
+    "r0-fileio-direct-32": {
+      "path": "/home/baotonglu/SPTAG/Release/postingbackendperf",
+      "sha256": "8ce538392f71d05ef8557e994f3dad8926ab80fd706e9acf656ebde919cb34e1"
+    },
+    "r0-fileio-managed-1": {
+      "path": "/home/baotonglu/SPTAG/Release/postingbackendperf",
+      "sha256": "8ce538392f71d05ef8557e994f3dad8926ab80fd706e9acf656ebde919cb34e1"
+    },
+    "r0-fileio-managed-32": {
+      "path": "/home/baotonglu/SPTAG/Release/postingbackendperf",
+      "sha256": "8ce538392f71d05ef8557e994f3dad8926ab80fd706e9acf656ebde919cb34e1"
+    },
+    "r0-native-fileio-1": {
+      "path": "/home/baotonglu/SPTAG/evaluation/2026-11-12-sift10m-all-backends/nativebench",
+      "sha256": "926b0cf2a23563a87248178c10834a687fe8610ce799eb0d6b00caa132cd9ca9"
+    },
+    "r0-native-rocksdb-1": {
+      "path": "/home/baotonglu/SPTAG/evaluation/2026-11-12-sift10m-all-backends/nativebench",
+      "sha256": "926b0cf2a23563a87248178c10834a687fe8610ce799eb0d6b00caa132cd9ca9"
+    },
+    "r0-native-tikv-1": {
+      "path": "/home/baotonglu/SPTAG/evaluation/2026-11-12-sift10m-all-backends/nativebench",
+      "sha256": "926b0cf2a23563a87248178c10834a687fe8610ce799eb0d6b00caa132cd9ca9"
+    },
+    "r0-rocksdb-direct-1": {
+      "path": "/home/baotonglu/SPTAG/Release/postingbackendperf",
+      "sha256": "8ce538392f71d05ef8557e994f3dad8926ab80fd706e9acf656ebde919cb34e1"
+    },
+    "r0-rocksdb-direct-32": {
+      "path": "/home/baotonglu/SPTAG/Release/postingbackendperf",
+      "sha256": "8ce538392f71d05ef8557e994f3dad8926ab80fd706e9acf656ebde919cb34e1"
+    },
+    "r0-rocksdb-managed-1": {
+      "path": "/home/baotonglu/SPTAG/Release/postingbackendperf",
+      "sha256": "8ce538392f71d05ef8557e994f3dad8926ab80fd706e9acf656ebde919cb34e1"
+    },
+    "r0-rocksdb-managed-32": {
+      "path": "/home/baotonglu/SPTAG/Release/postingbackendperf",
+      "sha256": "8ce538392f71d05ef8557e994f3dad8926ab80fd706e9acf656ebde919cb34e1"
+    },
+    "r0-tikv-direct-1": {
+      "path": "/home/baotonglu/SPTAG/Release/postingbackendperf",
+      "sha256": "8ce538392f71d05ef8557e994f3dad8926ab80fd706e9acf656ebde919cb34e1"
+    },
+    "r0-tikv-direct-32": {
+      "path": "/home/baotonglu/SPTAG/Release/postingbackendperf",
+      "sha256": "8ce538392f71d05ef8557e994f3dad8926ab80fd706e9acf656ebde919cb34e1"
+    },
+    "r0-tikv-managed-1": {
+      "path": "/home/baotonglu/SPTAG/evaluation/2026-11-12-sift10m-all-backends/postingbackendperf-error-evidence",
+      "sha256": "0e2971cd3f54057267fcd86fdb5ab80c32354f8415c603baffc48a35de6084ef"
+    },
+    "r0-tikv-managed-32": {
+      "path": "/home/baotonglu/SPTAG/evaluation/2026-11-12-sift10m-all-backends/postingbackendperf-error-evidence",
+      "sha256": "0e2971cd3f54057267fcd86fdb5ab80c32354f8415c603baffc48a35de6084ef"
+    },
+    "r1-fileio-direct-1": {
+      "path": "/home/baotonglu/SPTAG/Release/postingbackendperf",
+      "sha256": "8ce538392f71d05ef8557e994f3dad8926ab80fd706e9acf656ebde919cb34e1"
+    },
+    "r1-fileio-direct-32": {
+      "path": "/home/baotonglu/SPTAG/Release/postingbackendperf",
+      "sha256": "8ce538392f71d05ef8557e994f3dad8926ab80fd706e9acf656ebde919cb34e1"
+    },
+    "r1-fileio-managed-1": {
+      "path": "/home/baotonglu/SPTAG/Release/postingbackendperf",
+      "sha256": "8ce538392f71d05ef8557e994f3dad8926ab80fd706e9acf656ebde919cb34e1"
+    },
+    "r1-fileio-managed-32": {
+      "path": "/home/baotonglu/SPTAG/Release/postingbackendperf",
+      "sha256": "8ce538392f71d05ef8557e994f3dad8926ab80fd706e9acf656ebde919cb34e1"
+    },
+    "r1-native-fileio-1": {
+      "path": "/home/baotonglu/SPTAG/evaluation/2026-11-12-sift10m-all-backends/nativebench",
+      "sha256": "926b0cf2a23563a87248178c10834a687fe8610ce799eb0d6b00caa132cd9ca9"
+    },
+    "r1-native-rocksdb-1": {
+      "path": "/home/baotonglu/SPTAG/evaluation/2026-11-12-sift10m-all-backends/nativebench",
+      "sha256": "926b0cf2a23563a87248178c10834a687fe8610ce799eb0d6b00caa132cd9ca9"
+    },
+    "r1-native-tikv-1": {
+      "path": "/home/baotonglu/SPTAG/evaluation/2026-11-12-sift10m-all-backends/nativebench",
+      "sha256": "926b0cf2a23563a87248178c10834a687fe8610ce799eb0d6b00caa132cd9ca9"
+    },
+    "r1-rocksdb-direct-1": {
+      "path": "/home/baotonglu/SPTAG/Release/postingbackendperf",
+      "sha256": "8ce538392f71d05ef8557e994f3dad8926ab80fd706e9acf656ebde919cb34e1"
+    },
+    "r1-rocksdb-direct-32": {
+      "path": "/home/baotonglu/SPTAG/Release/postingbackendperf",
+      "sha256": "8ce538392f71d05ef8557e994f3dad8926ab80fd706e9acf656ebde919cb34e1"
+    },
+    "r1-rocksdb-managed-1": {
+      "path": "/home/baotonglu/SPTAG/Release/postingbackendperf",
+      "sha256": "8ce538392f71d05ef8557e994f3dad8926ab80fd706e9acf656ebde919cb34e1"
+    },
+    "r1-rocksdb-managed-32": {
+      "path": "/home/baotonglu/SPTAG/Release/postingbackendperf",
+      "sha256": "8ce538392f71d05ef8557e994f3dad8926ab80fd706e9acf656ebde919cb34e1"
+    },
+    "r2-fileio-direct-1": {
+      "path": "/home/baotonglu/SPTAG/Release/postingbackendperf",
+      "sha256": "8ce538392f71d05ef8557e994f3dad8926ab80fd706e9acf656ebde919cb34e1"
+    },
+    "r2-fileio-direct-32": {
+      "path": "/home/baotonglu/SPTAG/Release/postingbackendperf",
+      "sha256": "8ce538392f71d05ef8557e994f3dad8926ab80fd706e9acf656ebde919cb34e1"
+    },
+    "r2-fileio-managed-1": {
+      "path": "/home/baotonglu/SPTAG/Release/postingbackendperf",
+      "sha256": "8ce538392f71d05ef8557e994f3dad8926ab80fd706e9acf656ebde919cb34e1"
+    },
+    "r2-fileio-managed-32": {
+      "path": "/home/baotonglu/SPTAG/Release/postingbackendperf",
+      "sha256": "8ce538392f71d05ef8557e994f3dad8926ab80fd706e9acf656ebde919cb34e1"
+    },
+    "r2-native-fileio-1": {
+      "path": "/home/baotonglu/SPTAG/evaluation/2026-11-12-sift10m-all-backends/nativebench",
+      "sha256": "926b0cf2a23563a87248178c10834a687fe8610ce799eb0d6b00caa132cd9ca9"
+    },
+    "r2-native-rocksdb-1": {
+      "path": "/home/baotonglu/SPTAG/evaluation/2026-11-12-sift10m-all-backends/nativebench",
+      "sha256": "926b0cf2a23563a87248178c10834a687fe8610ce799eb0d6b00caa132cd9ca9"
+    },
+    "r2-native-tikv-1": {
+      "path": "/home/baotonglu/SPTAG/evaluation/2026-11-12-sift10m-all-backends/nativebench",
+      "sha256": "926b0cf2a23563a87248178c10834a687fe8610ce799eb0d6b00caa132cd9ca9"
+    },
+    "r2-rocksdb-direct-1": {
+      "path": "/home/baotonglu/SPTAG/Release/postingbackendperf",
+      "sha256": "8ce538392f71d05ef8557e994f3dad8926ab80fd706e9acf656ebde919cb34e1"
+    },
+    "r2-rocksdb-direct-32": {
+      "path": "/home/baotonglu/SPTAG/Release/postingbackendperf",
+      "sha256": "8ce538392f71d05ef8557e994f3dad8926ab80fd706e9acf656ebde919cb34e1"
+    },
+    "r2-rocksdb-managed-1": {
+      "path": "/home/baotonglu/SPTAG/Release/postingbackendperf",
+      "sha256": "8ce538392f71d05ef8557e994f3dad8926ab80fd706e9acf656ebde919cb34e1"
+    },
+    "r2-rocksdb-managed-32": {
+      "path": "/home/baotonglu/SPTAG/Release/postingbackendperf",
+      "sha256": "8ce538392f71d05ef8557e994f3dad8926ab80fd706e9acf656ebde919cb34e1"
+    }
+  },
+  "recall_convention": "multiset exact squared-distance intersection handles ties without double counting; strict VID also reported",
+  "requested_all15_goal_met": false,
+  "requested_all15_goal_unmet_for": [
+    "tikv-direct-1",
+    "tikv-managed-1",
+    "tikv-direct-32",
+    "tikv-managed-32"
+  ],
+  "settings": {
+    "fileio-direct-1": {
+      "attempted_processes": 3,
+      "failed_processes": [],
+      "max_client_rss_kib": 1299796,
+      "max_qps": 1910.095947265625,
+      "median_client_cpu_seconds": 65.676198,
+      "median_client_read_bytes": 9895804928.0,
+      "median_client_write_bytes": 0.0,
+      "median_p99_ms": 15.302499771118164,
+      "median_qps": 1870.9031982421875,
+      "min_qps": 1836.5330810546875,
+      "recall_at5": 0.94958,
+      "rounds": [
+        {
+          "cpu_seconds": 66.22504900000003,
+          "maxrss_kib": 1298268,
+          "mean_ms": 8.705646514892578,
+          "p99_ms": 16.976999282836914,
+          "qps": 1836.5330810546875,
+          "read_bytes": 9895804928,
+          "repetition": 0,
+          "round": 1,
+          "write_bytes": 0
+        },
+        {
+          "cpu_seconds": 66.209447,
+          "maxrss_kib": 1299648,
+          "mean_ms": 8.491632461547852,
+          "p99_ms": 13.628000259399414,
+          "qps": 1882.6339111328125,
+          "read_bytes": 9895804928,
+          "repetition": 0,
+          "round": 2,
+          "write_bytes": 0
+        },
+        {
+          "cpu_seconds": 65.14294899999999,
+          "maxrss_kib": 1298404,
+          "mean_ms": 8.435538291931152,
+          "p99_ms": 13.17199993133545,
+          "qps": 1894.95654296875,
+          "read_bytes": 9895804928,
+          "repetition": 1,
+          "round": 1,
+          "write_bytes": 0
+        },
+        {
+          "cpu_seconds": 67.49049400000003,
+          "maxrss_kib": 1298916,
+          "mean_ms": 8.641901969909668,
+          "p99_ms": 17.0939998626709,
+          "qps": 1849.7099609375,
+          "read_bytes": 9895804928,
+          "repetition": 1,
+          "round": 2,
+          "write_bytes": 0
+        },
+        {
+          "cpu_seconds": 64.122507,
+          "maxrss_kib": 1298392,
+          "mean_ms": 8.59915828704834,
+          "p99_ms": 17.444000244140625,
+          "qps": 1859.1724853515625,
+          "read_bytes": 9895804928,
+          "repetition": 2,
+          "round": 1,
+          "write_bytes": 0
+        },
+        {
+          "cpu_seconds": 64.332347,
+          "maxrss_kib": 1299796,
+          "mean_ms": 8.369467735290527,
+          "p99_ms": 12.857999801635742,
+          "qps": 1910.095947265625,
+          "read_bytes": 9895804928,
+          "repetition": 2,
+          "round": 2,
+          "write_bytes": 0
+        }
+      ],
+      "status": "complete",
+      "strict_id_recall_at5": 0.94958,
+      "verified_rounds": 6
+    },
+    "fileio-direct-32": {
+      "attempted_processes": 3,
+      "failed_processes": [],
+      "max_client_rss_kib": 2195412,
+      "max_qps": 2249.721923828125,
+      "median_client_cpu_seconds": 34.8835445,
+      "median_client_read_bytes": 9445793792.0,
+      "median_client_write_bytes": 0.0,
+      "median_p99_ms": 9.099999904632568,
+      "median_qps": 2236.43603515625,
+      "min_qps": 2164.90380859375,
+      "recall_at5": 0.9879,
+      "rounds": [
+        {
+          "cpu_seconds": 34.861920999999995,
+          "maxrss_kib": 2012140,
+          "mean_ms": 7.384675979614258,
+          "p99_ms": 16.079999923706055,
+          "qps": 2164.90380859375,
+          "read_bytes": 9445793792,
+          "repetition": 0,
+          "round": 1,
+          "write_bytes": 0
+        },
+        {
+          "cpu_seconds": 34.93464399999999,
+          "maxrss_kib": 2194752,
+          "mean_ms": 7.144749164581299,
+          "p99_ms": 9.08899974822998,
+          "qps": 2237.744873046875,
+          "read_bytes": 9445793792,
+          "repetition": 0,
+          "round": 2,
+          "write_bytes": 0
+        },
+        {
+          "cpu_seconds": 34.90516800000001,
+          "maxrss_kib": 2012064,
+          "mean_ms": 7.105511665344238,
+          "p99_ms": 9.060999870300293,
+          "qps": 2249.721923828125,
+          "read_bytes": 9445793792,
+          "repetition": 1,
+          "round": 1,
+          "write_bytes": 0
+        },
+        {
+          "cpu_seconds": 34.939921999999996,
+          "maxrss_kib": 2194988,
+          "mean_ms": 7.114780426025391,
+          "p99_ms": 9.097000122070312,
+          "qps": 2246.930419921875,
+          "read_bytes": 9445793792,
+          "repetition": 1,
+          "round": 2,
+          "write_bytes": 0
+        },
+        {
+          "cpu_seconds": 34.74481000000001,
+          "maxrss_kib": 2012456,
+          "mean_ms": 7.3650336265563965,
+          "p99_ms": 15.684000015258789,
+          "qps": 2170.410400390625,
+          "read_bytes": 9445793792,
+          "repetition": 2,
+          "round": 1,
+          "write_bytes": 0
+        },
+        {
+          "cpu_seconds": 34.799533999999994,
+          "maxrss_kib": 2195412,
+          "mean_ms": 7.151970863342285,
+          "p99_ms": 9.102999687194824,
+          "qps": 2235.127197265625,
+          "read_bytes": 9445793792,
+          "repetition": 2,
+          "round": 2,
+          "write_bytes": 0
+        }
+      ],
+      "status": "complete",
+      "strict_id_recall_at5": 0.9879,
+      "verified_rounds": 6
+    },
+    "fileio-managed-1": {
+      "attempted_processes": 3,
+      "failed_processes": [],
+      "max_client_rss_kib": 1316236,
+      "max_qps": 1935.1392822265625,
+      "median_client_cpu_seconds": 66.40691349999999,
+      "median_client_read_bytes": 9895804928.0,
+      "median_client_write_bytes": 0.0,
+      "median_p99_ms": 13.586999893188477,
+      "median_qps": 1868.0945434570312,
+      "min_qps": 1827.9898681640625,
+      "recall_at5": 0.94958,
+      "rounds": [
+        {
+          "cpu_seconds": 69.22089499999998,
+          "maxrss_kib": 1314520,
+          "mean_ms": 8.74575138092041,
+          "p99_ms": 16.77400016784668,
+          "qps": 1827.9898681640625,
+          "read_bytes": 9895804928,
+          "repetition": 0,
+          "round": 1,
+          "write_bytes": 0
+        },
+        {
+          "cpu_seconds": 69.00729699999997,
+          "maxrss_kib": 1315864,
+          "mean_ms": 8.696795463562012,
+          "p99_ms": 13.505000114440918,
+          "qps": 1838.327880859375,
+          "read_bytes": 9895804928,
+          "repetition": 0,
+          "round": 2,
+          "write_bytes": 0
+        },
+        {
+          "cpu_seconds": 61.67141399999998,
+          "maxrss_kib": 1312572,
+          "mean_ms": 8.261556625366211,
+          "p99_ms": 12.89799976348877,
+          "qps": 1935.1392822265625,
+          "read_bytes": 9895804928,
+          "repetition": 1,
+          "round": 1,
+          "write_bytes": 0
+        },
+        {
+          "cpu_seconds": 63.084018999999984,
+          "maxrss_kib": 1313880,
+          "mean_ms": 8.328466415405273,
+          "p99_ms": 13.00100040435791,
+          "qps": 1919.4912109375,
+          "read_bytes": 9895804928,
+          "repetition": 1,
+          "round": 2,
+          "write_bytes": 0
+        },
+        {
+          "cpu_seconds": 66.715036,
+          "maxrss_kib": 1314528,
+          "mean_ms": 8.578003883361816,
+          "p99_ms": 13.930999755859375,
+          "qps": 1863.8367919921875,
+          "read_bytes": 9895804928,
+          "repetition": 2,
+          "round": 1,
+          "write_bytes": 0
+        },
+        {
+          "cpu_seconds": 66.09879099999998,
+          "maxrss_kib": 1316236,
+          "mean_ms": 8.538836479187012,
+          "p99_ms": 13.668999671936035,
+          "qps": 1872.352294921875,
+          "read_bytes": 9895804928,
+          "repetition": 2,
+          "round": 2,
+          "write_bytes": 0
+        }
+      ],
+      "status": "complete",
+      "strict_id_recall_at5": 0.94958,
+      "verified_rounds": 6
+    },
+    "fileio-managed-32": {
+      "attempted_processes": 3,
+      "failed_processes": [],
+      "max_client_rss_kib": 1934460,
+      "max_qps": 2250.679931640625,
+      "median_client_cpu_seconds": 33.58169349999999,
+      "median_client_read_bytes": 9445793792.0,
+      "median_client_write_bytes": 0.0,
+      "median_p99_ms": 9.109000205993652,
+      "median_qps": 2239.3453369140625,
+      "min_qps": 2177.647705078125,
+      "recall_at5": 0.9879,
+      "rounds": [
+        {
+          "cpu_seconds": 34.16102099999999,
+          "maxrss_kib": 1933112,
+          "mean_ms": 7.341888904571533,
+          "p99_ms": 15.74899959564209,
+          "qps": 2177.647705078125,
+          "read_bytes": 9445793792,
+          "repetition": 0,
+          "round": 1,
+          "write_bytes": 0
+        },
+        {
+          "cpu_seconds": 34.398930999999976,
+          "maxrss_kib": 1933864,
+          "mean_ms": 7.127858638763428,
+          "p99_ms": 9.048999786376953,
+          "qps": 2242.8046875,
+          "read_bytes": 9445793792,
+          "repetition": 0,
+          "round": 2,
+          "write_bytes": 0
+        },
+        {
+          "cpu_seconds": 33.36765699999998,
+          "maxrss_kib": 1933712,
+          "mean_ms": 7.146193981170654,
+          "p99_ms": 9.123000144958496,
+          "qps": 2237.058349609375,
+          "read_bytes": 9445793792,
+          "repetition": 1,
+          "round": 1,
+          "write_bytes": 0
+        },
+        {
+          "cpu_seconds": 33.521966000000006,
+          "maxrss_kib": 1934460,
+          "mean_ms": 7.131798267364502,
+          "p99_ms": 9.095000267028809,
+          "qps": 2241.63232421875,
+          "read_bytes": 9445793792,
+          "repetition": 1,
+          "round": 2,
+          "write_bytes": 0
+        },
+        {
+          "cpu_seconds": 33.64142099999998,
+          "maxrss_kib": 1934012,
+          "mean_ms": 7.199807167053223,
+          "p99_ms": 12.37399959564209,
+          "qps": 2220.616455078125,
+          "read_bytes": 9445793792,
+          "repetition": 2,
+          "round": 1,
+          "write_bytes": 0
+        },
+        {
+          "cpu_seconds": 33.354086000000024,
+          "maxrss_kib": 1934388,
+          "mean_ms": 7.103107929229736,
+          "p99_ms": 8.982999801635742,
+          "qps": 2250.679931640625,
+          "read_bytes": 9445793792,
+          "repetition": 2,
+          "round": 2,
+          "write_bytes": 0
+        }
+      ],
+      "status": "complete",
+      "strict_id_recall_at5": 0.9879,
+      "verified_rounds": 6
+    },
+    "native-fileio-1": {
+      "attempted_processes": 3,
+      "failed_processes": [],
+      "max_client_rss_kib": 1079940,
+      "max_qps": 1775.6917724609375,
+      "median_client_cpu_seconds": 61.48467299999999,
+      "median_client_read_bytes": 9895804928.0,
+      "median_client_write_bytes": 4096.0,
+      "median_p99_ms": 14.798500061035156,
+      "median_qps": 1769.949462890625,
+      "min_qps": 1717.5186767578125,
+      "recall_at5": 0.94958,
+      "rounds": [
+        {
+          "cpu_seconds": 61.069957,
+          "maxrss_kib": 1079756,
+          "mean_ms": 9.00500774383545,
+          "p99_ms": 14.689000129699707,
+          "qps": 1775.0,
+          "read_bytes": 9895804928,
+          "repetition": 0,
+          "round": 1,
+          "write_bytes": 4096
+        },
+        {
+          "cpu_seconds": 60.92907499999998,
+          "maxrss_kib": 1079756,
+          "mean_ms": 9.001840591430664,
+          "p99_ms": 14.82800006866455,
+          "qps": 1775.6917724609375,
+          "read_bytes": 9895804928,
+          "repetition": 0,
+          "round": 2,
+          "write_bytes": 4096
+        },
+        {
+          "cpu_seconds": 61.47165899999999,
+          "maxrss_kib": 1079452,
+          "mean_ms": 9.051054954528809,
+          "p99_ms": 14.932000160217285,
+          "qps": 1766.21826171875,
+          "read_bytes": 9895804928,
+          "repetition": 1,
+          "round": 1,
+          "write_bytes": 4096
+        },
+        {
+          "cpu_seconds": 61.754748999999975,
+          "maxrss_kib": 1079940,
+          "mean_ms": 9.042163848876953,
+          "p99_ms": 14.67300033569336,
+          "qps": 1767.9210205078125,
+          "read_bytes": 9895804928,
+          "repetition": 1,
+          "round": 2,
+          "write_bytes": 4096
+        },
+        {
+          "cpu_seconds": 65.037274,
+          "maxrss_kib": 1079640,
+          "mean_ms": 9.307401657104492,
+          "p99_ms": 17.645999908447266,
+          "qps": 1717.5186767578125,
+          "read_bytes": 9895804928,
+          "repetition": 2,
+          "round": 1,
+          "write_bytes": 4096
+        },
+        {
+          "cpu_seconds": 61.497686999999985,
+          "maxrss_kib": 1079640,
+          "mean_ms": 9.020707130432129,
+          "p99_ms": 14.769000053405762,
+          "qps": 1771.9779052734375,
+          "read_bytes": 9895804928,
+          "repetition": 2,
+          "round": 2,
+          "write_bytes": 4096
+        }
+      ],
+      "status": "complete",
+      "strict_id_recall_at5": 0.94958,
+      "verified_rounds": 6
+    },
+    "native-rocksdb-1": {
+      "attempted_processes": 3,
+      "failed_processes": [],
+      "max_client_rss_kib": 1064140,
+      "max_qps": 2090.887451171875,
+      "median_client_cpu_seconds": 82.41828699999999,
+      "median_client_read_bytes": 0.0,
+      "median_client_write_bytes": 4096.0,
+      "median_p99_ms": 14.190500259399414,
+      "median_qps": 1939.0888671875,
+      "min_qps": 1931.14697265625,
+      "recall_at5": 0.94958,
+      "rounds": [
+        {
+          "cpu_seconds": 82.35727699999998,
+          "maxrss_kib": 1064140,
+          "mean_ms": 8.23779010772705,
+          "p99_ms": 14.937999725341797,
+          "qps": 1940.415283203125,
+          "read_bytes": 0,
+          "repetition": 0,
+          "round": 1,
+          "write_bytes": 4096
+        },
+        {
+          "cpu_seconds": 82.68494199999998,
+          "maxrss_kib": 1064140,
+          "mean_ms": 8.269072532653809,
+          "p99_ms": 15.01200008392334,
+          "qps": 1933.157958984375,
+          "read_bytes": 0,
+          "repetition": 0,
+          "round": 2,
+          "write_bytes": 4096
+        },
+        {
+          "cpu_seconds": 82.47929699999999,
+          "maxrss_kib": 1064140,
+          "mean_ms": 8.277554512023926,
+          "p99_ms": 14.201000213623047,
+          "qps": 1931.14697265625,
+          "read_bytes": 0,
+          "repetition": 1,
+          "round": 1,
+          "write_bytes": 4096
+        },
+        {
+          "cpu_seconds": 82.49075800000003,
+          "maxrss_kib": 1064140,
+          "mean_ms": 8.24907112121582,
+          "p99_ms": 13.918999671936035,
+          "qps": 1937.762451171875,
+          "read_bytes": 0,
+          "repetition": 1,
+          "round": 2,
+          "write_bytes": 4096
+        },
+        {
+          "cpu_seconds": 77.70077699999999,
+          "maxrss_kib": 1064140,
+          "mean_ms": 7.77085018157959,
+          "p99_ms": 14.180000305175781,
+          "qps": 2057.001220703125,
+          "read_bytes": 0,
+          "repetition": 2,
+          "round": 1,
+          "write_bytes": 4096
+        },
+        {
+          "cpu_seconds": 76.418608,
+          "maxrss_kib": 1064140,
+          "mean_ms": 7.64451265335083,
+          "p99_ms": 13.619000434875488,
+          "qps": 2090.887451171875,
+          "read_bytes": 0,
+          "repetition": 2,
+          "round": 2,
+          "write_bytes": 4096
+        }
+      ],
+      "status": "complete",
+      "strict_id_recall_at5": 0.94958,
+      "verified_rounds": 6
+    },
+    "native-tikv-1": {
+      "attempted_processes": 3,
+      "failed_processes": [],
+      "max_client_rss_kib": 1064352,
+      "max_qps": 448.4240417480469,
+      "median_client_cpu_seconds": 152.6257175,
+      "median_client_read_bytes": 0.0,
+      "median_client_write_bytes": 4096.0,
+      "median_p99_ms": 45.27750015258789,
+      "median_qps": 440.7751159667969,
+      "min_qps": 387.0295104980469,
+      "recall_at5": 0.94958,
+      "rounds": [
+        {
+          "cpu_seconds": 153.73271599999995,
+          "maxrss_kib": 1064352,
+          "mean_ms": 41.32602310180664,
+          "p99_ms": 56.801998138427734,
+          "qps": 387.0295104980469,
+          "read_bytes": 0,
+          "repetition": 0,
+          "round": 1,
+          "write_bytes": 4096
+        },
+        {
+          "cpu_seconds": 149.02668900000003,
+          "maxrss_kib": 1064352,
+          "mean_ms": 36.296077728271484,
+          "p99_ms": 45.444000244140625,
+          "qps": 440.6490478515625,
+          "read_bytes": 0,
+          "repetition": 0,
+          "round": 2,
+          "write_bytes": 4096
+        },
+        {
+          "cpu_seconds": 152.83887900000005,
+          "maxrss_kib": 1064352,
+          "mean_ms": 35.66517639160156,
+          "p99_ms": 44.57600021362305,
+          "qps": 448.4240417480469,
+          "read_bytes": 0,
+          "repetition": 1,
+          "round": 1,
+          "write_bytes": 4096
+        },
+        {
+          "cpu_seconds": 153.10368600000004,
+          "maxrss_kib": 1064352,
+          "mean_ms": 36.03940200805664,
+          "p99_ms": 44.375,
+          "qps": 443.7956848144531,
+          "read_bytes": 0,
+          "repetition": 1,
+          "round": 2,
+          "write_bytes": 4096
+        },
+        {
+          "cpu_seconds": 152.412556,
+          "maxrss_kib": 1064352,
+          "mean_ms": 37.85132598876953,
+          "p99_ms": 54.597999572753906,
+          "qps": 422.5238342285156,
+          "read_bytes": 0,
+          "repetition": 2,
+          "round": 1,
+          "write_bytes": 4096
+        },
+        {
+          "cpu_seconds": 151.559346,
+          "maxrss_kib": 1064352,
+          "mean_ms": 36.276878356933594,
+          "p99_ms": 45.111000061035156,
+          "qps": 440.90118408203125,
+          "read_bytes": 0,
+          "repetition": 2,
+          "round": 2,
+          "write_bytes": 4096
+        }
+      ],
+      "status": "complete",
+      "strict_id_recall_at5": 0.94958,
+      "verified_rounds": 6
+    },
+    "rocksdb-direct-1": {
+      "attempted_processes": 3,
+      "failed_processes": [],
+      "max_client_rss_kib": 4371276,
+      "max_qps": 1812.677978515625,
+      "median_client_cpu_seconds": 88.39190200000002,
+      "median_client_read_bytes": 0.0,
+      "median_client_write_bytes": 0.0,
+      "median_p99_ms": 14.913000106811523,
+      "median_qps": 1775.1126708984375,
+      "min_qps": 1718.0982666015625,
+      "recall_at5": 0.94958,
+      "rounds": [
+        {
+          "cpu_seconds": 90.55019299999998,
+          "maxrss_kib": 4369148,
+          "mean_ms": 9.274685859680176,
+          "p99_ms": 15.54699993133545,
+          "qps": 1723.8778076171875,
+          "read_bytes": 0,
+          "repetition": 0,
+          "round": 1,
+          "write_bytes": 0
+        },
+        {
+          "cpu_seconds": 91.07929399999996,
+          "maxrss_kib": 4369148,
+          "mean_ms": 9.303934097290039,
+          "p99_ms": 15.388999938964844,
+          "qps": 1718.0982666015625,
+          "read_bytes": 0,
+          "repetition": 0,
+          "round": 2,
+          "write_bytes": 0
+        },
+        {
+          "cpu_seconds": 87.97816499999999,
+          "maxrss_kib": 4371276,
+          "mean_ms": 8.963471412658691,
+          "p99_ms": 14.529000282287598,
+          "qps": 1783.548583984375,
+          "read_bytes": 0,
+          "repetition": 1,
+          "round": 1,
+          "write_bytes": 0
+        },
+        {
+          "cpu_seconds": 88.80563900000004,
+          "maxrss_kib": 4371276,
+          "mean_ms": 9.049638748168945,
+          "p99_ms": 15.126999855041504,
+          "qps": 1766.6767578125,
+          "read_bytes": 0,
+          "repetition": 1,
+          "round": 2,
+          "write_bytes": 0
+        },
+        {
+          "cpu_seconds": 86.577107,
+          "maxrss_kib": 4361092,
+          "mean_ms": 8.820084571838379,
+          "p99_ms": 14.67199993133545,
+          "qps": 1812.677978515625,
+          "read_bytes": 0,
+          "repetition": 2,
+          "round": 1,
+          "write_bytes": 0
+        },
+        {
+          "cpu_seconds": 86.90818000000002,
+          "maxrss_kib": 4361092,
+          "mean_ms": 8.85216999053955,
+          "p99_ms": 14.699000358581543,
+          "qps": 1806.105224609375,
+          "read_bytes": 0,
+          "repetition": 2,
+          "round": 2,
+          "write_bytes": 0
+        }
+      ],
+      "status": "complete",
+      "strict_id_recall_at5": 0.94958,
+      "verified_rounds": 6
+    },
+    "rocksdb-direct-32": {
+      "attempted_processes": 3,
+      "failed_processes": [],
+      "max_client_rss_kib": 11623036,
+      "max_qps": 2895.519287109375,
+      "median_client_cpu_seconds": 48.874859,
+      "median_client_read_bytes": 0.0,
+      "median_client_write_bytes": 0.0,
+      "median_p99_ms": 11.912000179290771,
+      "median_qps": 2858.0572509765625,
+      "min_qps": 2819.150390625,
+      "recall_at5": 0.9879,
+      "rounds": [
+        {
+          "cpu_seconds": 47.988557,
+          "maxrss_kib": 7124092,
+          "mean_ms": 5.558415412902832,
+          "p99_ms": 12.73900032043457,
+          "qps": 2875.828369140625,
+          "read_bytes": 0,
+          "repetition": 0,
+          "round": 1,
+          "write_bytes": 0
+        },
+        {
+          "cpu_seconds": 49.05766200000001,
+          "maxrss_kib": 11609632,
+          "mean_ms": 5.628129005432129,
+          "p99_ms": 11.798999786376953,
+          "qps": 2840.2861328125,
+          "read_bytes": 0,
+          "repetition": 0,
+          "round": 2,
+          "write_bytes": 0
+        },
+        {
+          "cpu_seconds": 47.90884,
+          "maxrss_kib": 7110940,
+          "mean_ms": 5.52094841003418,
+          "p99_ms": 11.920000076293945,
+          "qps": 2895.519287109375,
+          "read_bytes": 0,
+          "repetition": 1,
+          "round": 1,
+          "write_bytes": 0
+        },
+        {
+          "cpu_seconds": 48.999787999999995,
+          "maxrss_kib": 11623036,
+          "mean_ms": 5.628374099731445,
+          "p99_ms": 11.904000282287598,
+          "qps": 2839.844970703125,
+          "read_bytes": 0,
+          "repetition": 1,
+          "round": 2,
+          "write_bytes": 0
+        },
+        {
+          "cpu_seconds": 48.749930000000006,
+          "maxrss_kib": 7116228,
+          "mean_ms": 5.549846649169922,
+          "p99_ms": 11.538999557495117,
+          "qps": 2880.097900390625,
+          "read_bytes": 0,
+          "repetition": 2,
+          "round": 1,
+          "write_bytes": 0
+        },
+        {
+          "cpu_seconds": 49.28093500000001,
+          "maxrss_kib": 11621624,
+          "mean_ms": 5.670158386230469,
+          "p99_ms": 12.210000038146973,
+          "qps": 2819.150390625,
+          "read_bytes": 0,
+          "repetition": 2,
+          "round": 2,
+          "write_bytes": 0
+        }
+      ],
+      "status": "complete",
+      "strict_id_recall_at5": 0.9879,
+      "verified_rounds": 6
+    },
+    "rocksdb-managed-1": {
+      "attempted_processes": 3,
+      "failed_processes": [],
+      "max_client_rss_kib": 4396192,
+      "max_qps": 1795.0521240234375,
+      "median_client_cpu_seconds": 90.30308199999999,
+      "median_client_read_bytes": 0.0,
+      "median_client_write_bytes": 0.0,
+      "median_p99_ms": 15.417500019073486,
+      "median_qps": 1739.25,
+      "min_qps": 1727.7650146484375,
+      "recall_at5": 0.94958,
+      "rounds": [
+        {
+          "cpu_seconds": 87.484159,
+          "maxrss_kib": 4368596,
+          "mean_ms": 8.915563583374023,
+          "p99_ms": 14.576000213623047,
+          "qps": 1793.0035400390625,
+          "read_bytes": 0,
+          "repetition": 0,
+          "round": 1,
+          "write_bytes": 0
+        },
+        {
+          "cpu_seconds": 87.35250499999998,
+          "maxrss_kib": 4368596,
+          "mean_ms": 8.906845092773438,
+          "p99_ms": 14.618000030517578,
+          "qps": 1795.0521240234375,
+          "read_bytes": 0,
+          "repetition": 0,
+          "round": 2,
+          "write_bytes": 0
+        },
+        {
+          "cpu_seconds": 90.093514,
+          "maxrss_kib": 4396192,
+          "mean_ms": 9.164603233337402,
+          "p99_ms": 15.404999732971191,
+          "qps": 1744.4658203125,
+          "read_bytes": 0,
+          "repetition": 1,
+          "round": 1,
+          "write_bytes": 0
+        },
+        {
+          "cpu_seconds": 90.83841100000001,
+          "maxrss_kib": 4396192,
+          "mean_ms": 9.253687858581543,
+          "p99_ms": 15.430000305175781,
+          "qps": 1727.7650146484375,
+          "read_bytes": 0,
+          "repetition": 1,
+          "round": 2,
+          "write_bytes": 0
+        },
+        {
+          "cpu_seconds": 90.79306600000001,
+          "maxrss_kib": 4356344,
+          "mean_ms": 9.23707389831543,
+          "p99_ms": 15.973999977111816,
+          "qps": 1730.8248291015625,
+          "read_bytes": 0,
+          "repetition": 2,
+          "round": 1,
+          "write_bytes": 0
+        },
+        {
+          "cpu_seconds": 90.51264999999998,
+          "maxrss_kib": 4356344,
+          "mean_ms": 9.220078468322754,
+          "p99_ms": 15.800000190734863,
+          "qps": 1734.0341796875,
+          "read_bytes": 0,
+          "repetition": 2,
+          "round": 2,
+          "write_bytes": 0
+        }
+      ],
+      "status": "complete",
+      "strict_id_recall_at5": 0.94958,
+      "verified_rounds": 6
+    },
+    "rocksdb-managed-32": {
+      "attempted_processes": 3,
+      "failed_processes": [],
+      "max_client_rss_kib": 5008436,
+      "max_qps": 3116.8203125,
+      "median_client_cpu_seconds": 49.18596049999998,
+      "median_client_read_bytes": 0.0,
+      "median_client_write_bytes": 0.0,
+      "median_p99_ms": 6.646499872207642,
+      "median_qps": 3089.586181640625,
+      "min_qps": 3043.918701171875,
+      "recall_at5": 0.9879,
+      "rounds": [
+        {
+          "cpu_seconds": 49.159046,
+          "maxrss_kib": 4984748,
+          "mean_ms": 5.165444374084473,
+          "p99_ms": 6.5960001945495605,
+          "qps": 3093.82763671875,
+          "read_bytes": 0,
+          "repetition": 0,
+          "round": 1,
+          "write_bytes": 0
+        },
+        {
+          "cpu_seconds": 49.21287499999997,
+          "maxrss_kib": 5002596,
+          "mean_ms": 5.179667949676514,
+          "p99_ms": 6.78000020980835,
+          "qps": 3085.3447265625,
+          "read_bytes": 0,
+          "repetition": 0,
+          "round": 2,
+          "write_bytes": 0
+        },
+        {
+          "cpu_seconds": 49.69562700000001,
+          "maxrss_kib": 4975032,
+          "mean_ms": 5.217344760894775,
+          "p99_ms": 6.568999767303467,
+          "qps": 3063.2412109375,
+          "read_bytes": 0,
+          "repetition": 1,
+          "round": 1,
+          "write_bytes": 0
+        },
+        {
+          "cpu_seconds": 49.88545400000001,
+          "maxrss_kib": 5008436,
+          "mean_ms": 5.250540256500244,
+          "p99_ms": 6.664999961853027,
+          "qps": 3043.918701171875,
+          "read_bytes": 0,
+          "repetition": 1,
+          "round": 2,
+          "write_bytes": 0
+        },
+        {
+          "cpu_seconds": 48.40582500000001,
+          "maxrss_kib": 4974960,
+          "mean_ms": 5.162575721740723,
+          "p99_ms": 8.232000350952148,
+          "qps": 3096.08837890625,
+          "read_bytes": 0,
+          "repetition": 2,
+          "round": 1,
+          "write_bytes": 0
+        },
+        {
+          "cpu_seconds": 48.89694500000002,
+          "maxrss_kib": 4993564,
+          "mean_ms": 5.127866744995117,
+          "p99_ms": 6.627999782562256,
+          "qps": 3116.8203125,
+          "read_bytes": 0,
+          "repetition": 2,
+          "round": 2,
+          "write_bytes": 0
+        }
+      ],
+      "status": "complete",
+      "strict_id_recall_at5": 0.9879,
+      "verified_rounds": 6
+    },
+    "tikv-direct-1": {
+      "attempted_processes": 1,
+      "failed_processes": [
+        "r0-tikv-direct-1"
+      ],
+      "rounds": [],
+      "status": "failed",
+      "verified_rounds": 0
+    },
+    "tikv-direct-32": {
+      "attempted_processes": 1,
+      "failed_processes": [
+        "r0-tikv-direct-32"
+      ],
+      "rounds": [],
+      "status": "failed",
+      "verified_rounds": 0
+    },
+    "tikv-managed-1": {
+      "attempted_processes": 1,
+      "failed_processes": [
+        "r0-tikv-managed-1"
+      ],
+      "rounds": [],
+      "status": "failed",
+      "verified_rounds": 0
+    },
+    "tikv-managed-32": {
+      "attempted_processes": 1,
+      "failed_processes": [
+        "r0-tikv-managed-32"
+      ],
+      "rounds": [],
+      "status": "failed",
+      "verified_rounds": 0
+    }
+  },
+  "unattempted_planned_labels": [
+    "r1-tikv-direct-1",
+    "r1-tikv-direct-32",
+    "r1-tikv-managed-1",
+    "r1-tikv-managed-32",
+    "r2-tikv-direct-1",
+    "r2-tikv-direct-32",
+    "r2-tikv-managed-1",
+    "r2-tikv-managed-32"
+  ],
+  "verification_scope": "Successful completed processes only; failed attempts have no certified performance or recall",
+  "verified_answer_rows": 6600000,
+  "verified_processes": 33,
+  "verified_query_rows": 1320000
+}

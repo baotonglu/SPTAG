@@ -1,0 +1,24 @@
+{
+  "source_commit": "db43fa34f72b21f9fc03a3294b2ea1559067e7fd",
+  "original_core_archive_sha256": "1cbb2f19313c2c9d01e5dba0a4bf484b42cc9dc75a14129647ed6a271152b88d",
+  "prior_instrumented_core_archive_sha256": "b3998d21c980ccc85f27f8771bfd673d2f97a3954889b33f34a2e4efc9cfe738",
+  "rotation_archive_sha256": "a50549c98565322f4a5e57213db45fb66e3787d9e1f4097656b086a544b38e2a",
+  "binaries": {
+    "pin-driver": "387dd39ef9496afc9579e64694019456139e7a548fd9997c342d3e6341fd3841",
+    "arena-driver": "b2e3cc3e9f2c5674db9e697d4dc536a49677f70571e310feabb7757f8df99b58",
+    "rotation-driver": "367ab9d57fed2d9d829652eb70f74957d9f1af4f0bd5d1ccd8b1c2fec682ac6f"
+  },
+  "production_changes": false,
+  "cpu2_guest_l3_bytes": "32768K",
+  "cpu2_guest_l3_shared_cpus": "0-7",
+  "perf_event_paranoid": "4",
+  "limitations": [
+    "Shared virtual machine, three serving repeats on one fixed graph, not independent index builds.",
+    "Guest CPU affinity does not imply exclusive host physical cores.",
+    "Allocator and unique-core pinning controls reuse the identical prior instrumented core. Rotation controls use an isolated core copy with storage identity instrumentation and C1-only factory overrides.",
+    "Hash-storage sharing and rotation controls run on one search thread pinned to CPU2. They are diagnostic interventions, not a concurrency-safe production optimization.",
+    "Hash results cover five result IDs and distance bit patterns, not a new independent ground-truth recall evaluation.",
+    "Cache working-set interventions and observed array capacities are not hardware cache-miss counter measurements.",
+    "A local Valgrind package was downloaded without changing system packages but was not used for the reported measurements."
+  ]
+}

@@ -1,0 +1,477 @@
+[
+  {
+    "Id": "7b27aa93da4c77bb5a9d53fa1bee003a061faac3a194007f03b61a2fc1d032fd",
+    "Created": "2026-11-12T11:49:44.447901299Z",
+    "Path": "/pd-server",
+    "Args": [
+      "--name=sptag-bdc176fc-10m-shared1-r0-direct-pd",
+      "--client-urls=http://127.0.0.1:35391",
+      "--advertise-client-urls=http://127.0.0.1:35391",
+      "--peer-urls=http://127.0.0.1:35401",
+      "--advertise-peer-urls=http://127.0.0.1:35401",
+      "--data-dir=/data/pd",
+      "--log-file=/data/pd.log"
+    ],
+    "State": {
+      "Status": "exited",
+      "Running": false,
+      "Paused": false,
+      "Restarting": false,
+      "OOMKilled": false,
+      "Dead": false,
+      "Pid": 0,
+      "ExitCode": 0,
+      "Error": "",
+      "StartedAt": "2026-11-12T17:12:34.286682139Z",
+      "FinishedAt": "2026-11-12T17:39:52.667487316Z"
+    },
+    "Image": "sha256:4996a18bf689914db5820748342710b9a37ed0aaa7816aec4a1e09e5a6b9c401",
+    "ResolvConfPath": "/datadisk/docker/containers/7b27aa93da4c77bb5a9d53fa1bee003a061faac3a194007f03b61a2fc1d032fd/resolv.conf",
+    "HostnamePath": "/datadisk/docker/containers/7b27aa93da4c77bb5a9d53fa1bee003a061faac3a194007f03b61a2fc1d032fd/hostname",
+    "HostsPath": "/datadisk/docker/containers/7b27aa93da4c77bb5a9d53fa1bee003a061faac3a194007f03b61a2fc1d032fd/hosts",
+    "LogPath": "/datadisk/docker/containers/7b27aa93da4c77bb5a9d53fa1bee003a061faac3a194007f03b61a2fc1d032fd/7b27aa93da4c77bb5a9d53fa1bee003a061faac3a194007f03b61a2fc1d032fd-json.log",
+    "Name": "/sptag-bdc176fc-10m-shared1-r0-direct-pd",
+    "RestartCount": 0,
+    "Driver": "overlay2",
+    "Platform": "linux",
+    "MountLabel": "",
+    "ProcessLabel": "",
+    "AppArmorProfile": "docker-default",
+    "ExecIDs": null,
+    "HostConfig": {
+      "Binds": [
+        "/datadisk/sptag-backends-bdc176fc/sift10m-all-20261112/clusters/shared1-r0-direct/cluster/pd:/data"
+      ],
+      "ContainerIDFile": "",
+      "LogConfig": {
+        "Type": "json-file",
+        "Config": {}
+      },
+      "NetworkMode": "host",
+      "PortBindings": {},
+      "RestartPolicy": {
+        "Name": "no",
+        "MaximumRetryCount": 0
+      },
+      "AutoRemove": false,
+      "VolumeDriver": "",
+      "VolumesFrom": null,
+      "ConsoleSize": [
+        0,
+        0
+      ],
+      "CapAdd": null,
+      "CapDrop": null,
+      "CgroupnsMode": "private",
+      "Dns": null,
+      "DnsOptions": [],
+      "DnsSearch": [],
+      "ExtraHosts": null,
+      "GroupAdd": null,
+      "IpcMode": "private",
+      "Cgroup": "",
+      "Links": null,
+      "OomScoreAdj": 0,
+      "PidMode": "",
+      "Privileged": false,
+      "PublishAllPorts": false,
+      "ReadonlyRootfs": false,
+      "SecurityOpt": null,
+      "UTSMode": "",
+      "UsernsMode": "",
+      "ShmSize": 67108864,
+      "Runtime": "runc",
+      "Isolation": "",
+      "CpuShares": 0,
+      "Memory": 2147483648,
+      "NanoCpus": 2000000000,
+      "CgroupParent": "",
+      "BlkioWeight": 0,
+      "BlkioWeightDevice": [],
+      "BlkioDeviceReadBps": [],
+      "BlkioDeviceWriteBps": [],
+      "BlkioDeviceReadIOps": [],
+      "BlkioDeviceWriteIOps": [],
+      "CpuPeriod": 0,
+      "CpuQuota": 0,
+      "CpuRealtimePeriod": 0,
+      "CpuRealtimeRuntime": 0,
+      "CpusetCpus": "",
+      "CpusetMems": "",
+      "Devices": [],
+      "DeviceCgroupRules": null,
+      "DeviceRequests": null,
+      "MemoryReservation": 0,
+      "MemorySwap": 4294967296,
+      "MemorySwappiness": null,
+      "OomKillDisable": null,
+      "PidsLimit": null,
+      "Ulimits": [],
+      "CpuCount": 0,
+      "CpuPercent": 0,
+      "IOMaximumIOps": 0,
+      "IOMaximumBandwidth": 0,
+      "MaskedPaths": [
+        "/proc/acpi",
+        "/proc/asound",
+        "/proc/interrupts",
+        "/proc/kcore",
+        "/proc/keys",
+        "/proc/latency_stats",
+        "/proc/sched_debug",
+        "/proc/scsi",
+        "/proc/timer_list",
+        "/proc/timer_stats",
+        "/sys/devices/virtual/powercap",
+        "/sys/firmware"
+      ],
+      "ReadonlyPaths": [
+        "/proc/bus",
+        "/proc/fs",
+        "/proc/irq",
+        "/proc/sys",
+        "/proc/sysrq-trigger"
+      ]
+    },
+    "GraphDriver": {
+      "Data": {
+        "ID": "7b27aa93da4c77bb5a9d53fa1bee003a061faac3a194007f03b61a2fc1d032fd",
+        "LowerDir": "/datadisk/docker/overlay2/0703e60689997f657a01ce353a727f831bfc092c5d75d6777f1f155d163a23ce-init/diff:/datadisk/docker/overlay2/c19db20c66e5decaef051c6d08a7aaaba3080f6c116890605997e2d9df063768/diff:/datadisk/docker/overlay2/c7213b8ba9df1f973d708bc6f04fb786f2e32cc95e08b9b08982bcdbcbbd4d05/diff:/datadisk/docker/overlay2/dfff7bfe2ee36405d953bf9aa599193bad39f5928f5a185b56971516a16237c4/diff:/datadisk/docker/overlay2/9e673b2b5ca2d4feb3524ef775da80d4a234ff8b5ae5d4e4ab2fd422523c0a14/diff:/datadisk/docker/overlay2/8be706aeedef532c794a88cdd25dded7d817134c8f84bccc0a4e5031d77403b3/diff:/datadisk/docker/overlay2/d42de9748b008f532f06364c52bde3aec3fc4f912c83d4aadf0b4db6291fb3f1/diff",
+        "MergedDir": "/datadisk/docker/overlay2/0703e60689997f657a01ce353a727f831bfc092c5d75d6777f1f155d163a23ce/merged",
+        "UpperDir": "/datadisk/docker/overlay2/0703e60689997f657a01ce353a727f831bfc092c5d75d6777f1f155d163a23ce/diff",
+        "WorkDir": "/datadisk/docker/overlay2/0703e60689997f657a01ce353a727f831bfc092c5d75d6777f1f155d163a23ce/work"
+      },
+      "Name": "overlay2"
+    },
+    "Mounts": [
+      {
+        "Type": "bind",
+        "Source": "/datadisk/sptag-backends-bdc176fc/sift10m-all-20261112/clusters/shared1-r0-direct/cluster/pd",
+        "Destination": "/data",
+        "Mode": "",
+        "RW": true,
+        "Propagation": "rprivate"
+      }
+    ],
+    "Config": {
+      "Hostname": "GCRAZGDL1547",
+      "Domainname": "",
+      "User": "",
+      "AttachStdin": false,
+      "AttachStdout": true,
+      "AttachStderr": true,
+      "ExposedPorts": {
+        "2379/tcp": {},
+        "2380/tcp": {}
+      },
+      "Tty": false,
+      "OpenStdin": false,
+      "StdinOnce": false,
+      "Env": [
+        "container=oci",
+        "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+      ],
+      "Cmd": [
+        "--name=sptag-bdc176fc-10m-shared1-r0-direct-pd",
+        "--client-urls=http://127.0.0.1:35391",
+        "--advertise-client-urls=http://127.0.0.1:35391",
+        "--peer-urls=http://127.0.0.1:35401",
+        "--advertise-peer-urls=http://127.0.0.1:35401",
+        "--data-dir=/data/pd",
+        "--log-file=/data/pd.log"
+      ],
+      "Image": "pingcap/pd@sha256:2a79836fcfe4948103b9eed9f69cc664208c3e6d5bae5e12d0c01e29c3d1598e",
+      "Volumes": null,
+      "WorkingDir": "/",
+      "Entrypoint": [
+        "/pd-server"
+      ],
+      "Labels": {
+        "io.buildah.version": "1.41.4",
+        "license": "BSD-3-Clause",
+        "name": "rockylinux",
+        "net.pingcap.tibuild.git-sha": "f941a7ec5bf87222f937c88de1368dd122acaf47",
+        "net.pingcap.tibuild.new": "yes",
+        "org.opencontainers.image.authors": "Lukas Magauer, Neil Hanlon, Louis Abel",
+        "org.opencontainers.image.licenses": "Apache-2.0",
+        "org.opencontainers.image.ref.name": "master",
+        "org.opencontainers.image.revision": "f941a7ec5bf87222f937c88de1368dd122acaf47",
+        "org.opencontainers.image.source": "https://github.com/tikv/pd.git",
+        "org.opencontainers.image.title": "pd",
+        "org.opencontainers.image.vendor": "Rocky Enterprise Software Foundation",
+        "org.opencontainers.image.version": "9",
+        "sptag.run": "bdc176fc-10m-shared1-r0-direct",
+        "summary": "Rocky Linux Base image",
+        "vendor": "Rocky Enterprise Software Foundation",
+        "version": "9"
+      }
+    },
+    "NetworkSettings": {
+      "SandboxID": "",
+      "SandboxKey": "",
+      "Ports": {},
+      "Networks": {
+        "host": {
+          "IPAMConfig": null,
+          "Links": null,
+          "Aliases": null,
+          "DriverOpts": null,
+          "GwPriority": 0,
+          "NetworkID": "978d259b01e428a032b9e976d115bd6f443be6e800c447e332b778d585f35282",
+          "EndpointID": "",
+          "Gateway": "",
+          "IPAddress": "",
+          "MacAddress": "",
+          "IPPrefixLen": 0,
+          "IPv6Gateway": "",
+          "GlobalIPv6Address": "",
+          "GlobalIPv6PrefixLen": 0,
+          "DNSNames": null
+        }
+      }
+    }
+  },
+  {
+    "Id": "b355d4a574fac65b4fb8af779f4cbdc1158c34d338e35f48ac5d0da665165dc8",
+    "Created": "2026-11-12T11:49:44.472372387Z",
+    "Path": "/tikv-server",
+    "Args": [
+      "--pd-endpoints=127.0.0.1:35391",
+      "--addr=127.0.0.1:31761",
+      "--advertise-addr=127.0.0.1:31761",
+      "--status-addr=127.0.0.1:31781",
+      "--data-dir=/data/tikv",
+      "--log-file=/data/tikv.log",
+      "--config=/config.toml"
+    ],
+    "State": {
+      "Status": "exited",
+      "Running": false,
+      "Paused": false,
+      "Restarting": false,
+      "OOMKilled": false,
+      "Dead": false,
+      "Pid": 0,
+      "ExitCode": 0,
+      "Error": "",
+      "StartedAt": "2026-11-12T17:12:39.467859304Z",
+      "FinishedAt": "2026-11-12T17:40:13.56822868Z"
+    },
+    "Image": "sha256:a55a2a42f390f2e3a1b1c4c7cee637eff8bef8f86d8231d2fcf49d30cedc52f2",
+    "ResolvConfPath": "/datadisk/docker/containers/b355d4a574fac65b4fb8af779f4cbdc1158c34d338e35f48ac5d0da665165dc8/resolv.conf",
+    "HostnamePath": "/datadisk/docker/containers/b355d4a574fac65b4fb8af779f4cbdc1158c34d338e35f48ac5d0da665165dc8/hostname",
+    "HostsPath": "/datadisk/docker/containers/b355d4a574fac65b4fb8af779f4cbdc1158c34d338e35f48ac5d0da665165dc8/hosts",
+    "LogPath": "/datadisk/docker/containers/b355d4a574fac65b4fb8af779f4cbdc1158c34d338e35f48ac5d0da665165dc8/b355d4a574fac65b4fb8af779f4cbdc1158c34d338e35f48ac5d0da665165dc8-json.log",
+    "Name": "/sptag-bdc176fc-10m-shared1-r0-direct-tikv",
+    "RestartCount": 0,
+    "Driver": "overlay2",
+    "Platform": "linux",
+    "MountLabel": "",
+    "ProcessLabel": "",
+    "AppArmorProfile": "docker-default",
+    "ExecIDs": null,
+    "HostConfig": {
+      "Binds": [
+        "/datadisk/sptag-backends-bdc176fc/sift10m-all-20261112/clusters/shared1-r0-direct/cluster/tikv:/data",
+        "/home/baotonglu/SPTAG/evaluation/2026-11-12-sift10m-all-backends/clusters/shared1-r0-direct/configs/tikv.toml:/config.toml:ro"
+      ],
+      "ContainerIDFile": "",
+      "LogConfig": {
+        "Type": "json-file",
+        "Config": {}
+      },
+      "NetworkMode": "host",
+      "PortBindings": {},
+      "RestartPolicy": {
+        "Name": "no",
+        "MaximumRetryCount": 0
+      },
+      "AutoRemove": false,
+      "VolumeDriver": "",
+      "VolumesFrom": null,
+      "ConsoleSize": [
+        0,
+        0
+      ],
+      "CapAdd": null,
+      "CapDrop": null,
+      "CgroupnsMode": "private",
+      "Dns": null,
+      "DnsOptions": [],
+      "DnsSearch": [],
+      "ExtraHosts": null,
+      "GroupAdd": null,
+      "IpcMode": "private",
+      "Cgroup": "",
+      "Links": null,
+      "OomScoreAdj": 0,
+      "PidMode": "",
+      "Privileged": false,
+      "PublishAllPorts": false,
+      "ReadonlyRootfs": false,
+      "SecurityOpt": null,
+      "UTSMode": "",
+      "UsernsMode": "",
+      "ShmSize": 67108864,
+      "Runtime": "runc",
+      "Isolation": "",
+      "CpuShares": 0,
+      "Memory": 12884901888,
+      "NanoCpus": 8000000000,
+      "CgroupParent": "",
+      "BlkioWeight": 0,
+      "BlkioWeightDevice": [],
+      "BlkioDeviceReadBps": [],
+      "BlkioDeviceWriteBps": [],
+      "BlkioDeviceReadIOps": [],
+      "BlkioDeviceWriteIOps": [],
+      "CpuPeriod": 0,
+      "CpuQuota": 0,
+      "CpuRealtimePeriod": 0,
+      "CpuRealtimeRuntime": 0,
+      "CpusetCpus": "",
+      "CpusetMems": "",
+      "Devices": [],
+      "DeviceCgroupRules": null,
+      "DeviceRequests": null,
+      "MemoryReservation": 0,
+      "MemorySwap": 25769803776,
+      "MemorySwappiness": null,
+      "OomKillDisable": null,
+      "PidsLimit": null,
+      "Ulimits": [],
+      "CpuCount": 0,
+      "CpuPercent": 0,
+      "IOMaximumIOps": 0,
+      "IOMaximumBandwidth": 0,
+      "MaskedPaths": [
+        "/proc/acpi",
+        "/proc/asound",
+        "/proc/interrupts",
+        "/proc/kcore",
+        "/proc/keys",
+        "/proc/latency_stats",
+        "/proc/sched_debug",
+        "/proc/scsi",
+        "/proc/timer_list",
+        "/proc/timer_stats",
+        "/sys/devices/virtual/powercap",
+        "/sys/firmware"
+      ],
+      "ReadonlyPaths": [
+        "/proc/bus",
+        "/proc/fs",
+        "/proc/irq",
+        "/proc/sys",
+        "/proc/sysrq-trigger"
+      ]
+    },
+    "GraphDriver": {
+      "Data": {
+        "ID": "b355d4a574fac65b4fb8af779f4cbdc1158c34d338e35f48ac5d0da665165dc8",
+        "LowerDir": "/datadisk/docker/overlay2/4f1931a36f286909099cf341dbe58288931a82ceb4e5f3c939000275fdaeaf94-init/diff:/datadisk/docker/overlay2/485f68f303573109be465dce90b68a187d8630641c8eb6b2f35abf1f240a6e08/diff:/datadisk/docker/overlay2/3bd423b003dcbb687d6951d4ad5f05c8928c7c1c23a288aeb1c740e468c2b1c6/diff:/datadisk/docker/overlay2/dfff7bfe2ee36405d953bf9aa599193bad39f5928f5a185b56971516a16237c4/diff:/datadisk/docker/overlay2/9e673b2b5ca2d4feb3524ef775da80d4a234ff8b5ae5d4e4ab2fd422523c0a14/diff:/datadisk/docker/overlay2/8be706aeedef532c794a88cdd25dded7d817134c8f84bccc0a4e5031d77403b3/diff:/datadisk/docker/overlay2/d42de9748b008f532f06364c52bde3aec3fc4f912c83d4aadf0b4db6291fb3f1/diff",
+        "MergedDir": "/datadisk/docker/overlay2/4f1931a36f286909099cf341dbe58288931a82ceb4e5f3c939000275fdaeaf94/merged",
+        "UpperDir": "/datadisk/docker/overlay2/4f1931a36f286909099cf341dbe58288931a82ceb4e5f3c939000275fdaeaf94/diff",
+        "WorkDir": "/datadisk/docker/overlay2/4f1931a36f286909099cf341dbe58288931a82ceb4e5f3c939000275fdaeaf94/work"
+      },
+      "Name": "overlay2"
+    },
+    "Mounts": [
+      {
+        "Type": "bind",
+        "Source": "/datadisk/sptag-backends-bdc176fc/sift10m-all-20261112/clusters/shared1-r0-direct/cluster/tikv",
+        "Destination": "/data",
+        "Mode": "",
+        "RW": true,
+        "Propagation": "rprivate"
+      },
+      {
+        "Type": "bind",
+        "Source": "/home/baotonglu/SPTAG/evaluation/2026-11-12-sift10m-all-backends/clusters/shared1-r0-direct/configs/tikv.toml",
+        "Destination": "/config.toml",
+        "Mode": "ro",
+        "RW": false,
+        "Propagation": "rprivate"
+      }
+    ],
+    "Config": {
+      "Hostname": "GCRAZGDL1547",
+      "Domainname": "",
+      "User": "",
+      "AttachStdin": false,
+      "AttachStdout": true,
+      "AttachStderr": true,
+      "ExposedPorts": {
+        "20160/tcp": {}
+      },
+      "Tty": false,
+      "OpenStdin": false,
+      "StdinOnce": false,
+      "Env": [
+        "container=oci",
+        "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+        "TZ=/etc/localtime",
+        "TZDIR=/usr/share/zoneinfo",
+        "MALLOC_CONF=prof:true,prof_active:false"
+      ],
+      "Cmd": [
+        "--pd-endpoints=127.0.0.1:35391",
+        "--addr=127.0.0.1:31761",
+        "--advertise-addr=127.0.0.1:31761",
+        "--status-addr=127.0.0.1:31781",
+        "--data-dir=/data/tikv",
+        "--log-file=/data/tikv.log",
+        "--config=/config.toml"
+      ],
+      "Image": "pingcap/tikv@sha256:b6893e84e1914cff9fd262daac479ab24ef07ad99b15fd2b33457d02cb9ee38a",
+      "Volumes": null,
+      "WorkingDir": "/",
+      "Entrypoint": [
+        "/tikv-server"
+      ],
+      "Labels": {
+        "io.buildah.version": "1.41.4",
+        "license": "BSD-3-Clause",
+        "name": "rockylinux",
+        "net.pingcap.tibuild.git-sha": "f5b820a91a6403ba11bba1bbcb3e3cca3e0d88db",
+        "net.pingcap.tibuild.new": "yes",
+        "org.opencontainers.image.authors": "Lukas Magauer, Neil Hanlon, Louis Abel",
+        "org.opencontainers.image.licenses": "Apache-2.0",
+        "org.opencontainers.image.ref.name": "master",
+        "org.opencontainers.image.revision": "f5b820a91a6403ba11bba1bbcb3e3cca3e0d88db",
+        "org.opencontainers.image.source": "https://github.com/tikv/tikv.git",
+        "org.opencontainers.image.title": "tikv",
+        "org.opencontainers.image.vendor": "Rocky Enterprise Software Foundation",
+        "org.opencontainers.image.version": "9",
+        "sptag.run": "bdc176fc-10m-shared1-r0-direct",
+        "summary": "Rocky Linux Base image",
+        "vendor": "Rocky Enterprise Software Foundation",
+        "version": "9"
+      }
+    },
+    "NetworkSettings": {
+      "SandboxID": "",
+      "SandboxKey": "",
+      "Ports": {},
+      "Networks": {
+        "host": {
+          "IPAMConfig": null,
+          "Links": null,
+          "Aliases": null,
+          "DriverOpts": null,
+          "GwPriority": 0,
+          "NetworkID": "978d259b01e428a032b9e976d115bd6f443be6e800c447e332b778d585f35282",
+          "EndpointID": "",
+          "Gateway": "",
+          "IPAddress": "",
+          "MacAddress": "",
+          "IPPrefixLen": 0,
+          "IPv6Gateway": "",
+          "GlobalIPv6Address": "",
+          "GlobalIPv6PrefixLen": 0,
+          "DNSNames": null
+        }
+      }
+    }
+  }
+]

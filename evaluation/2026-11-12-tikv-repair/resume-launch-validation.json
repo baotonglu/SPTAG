@@ -1,0 +1,14 @@
+{
+  "time": 1794508310.9018989,
+  "controller_pid": 991737,
+  "owned_running_containers": [
+    "3dc89878533172809ffa47bccd6c3d655f56fbac31041cf317f6306788ccf6c1",
+    "e4cd6864f4349f249fa5dc2328fe9edd9ce137d030c6667d8ba12b4943dc7b62"
+  ],
+  "responsive_tikv": true,
+  "completed_processes_skipped": [
+    "r0-tikv-direct-1"
+  ],
+  "active_process": "r0-tikv-managed-1",
+  "remaining_processes": 11
+}

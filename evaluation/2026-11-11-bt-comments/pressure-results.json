@@ -1,0 +1,222 @@
+{
+  "1m-32-equal-uniform": {
+    "runs": [
+      {
+        "name": "pressure-1m-32-equal-uniform-r1-tenant",
+        "hits": 14.0,
+        "misses": 251.0,
+        "loads": 171.0,
+        "evictions": 171.0,
+        "last_load_ms": 16.973369,
+        "hot_count": 265,
+        "other_count": 8910,
+        "hot_mean_ms": 69.52394101132076,
+        "other_mean_ms": 51.85336284410774,
+        "hot_over100ms": 7
+      },
+      {
+        "name": "pressure-1m-32-equal-uniform-r2-tenant",
+        "hits": 17.0,
+        "misses": 343.0,
+        "loads": 228.0,
+        "evictions": 228.0,
+        "last_load_ms": 19.287113,
+        "hot_count": 360,
+        "other_count": 11990,
+        "hot_mean_ms": 40.80602041111111,
+        "other_mean_ms": 38.83307945437865,
+        "hot_over100ms": 10
+      },
+      {
+        "name": "pressure-1m-32-equal-uniform-r3-tenant",
+        "hits": 32.0,
+        "misses": 390.0,
+        "loads": 262.0,
+        "evictions": 261.0,
+        "last_load_ms": 4120.209903,
+        "hot_count": 422,
+        "other_count": 14020,
+        "hot_mean_ms": 42.03387622037915,
+        "other_mean_ms": 34.93681531747504,
+        "hot_over100ms": 4
+      }
+    ],
+    "median": {
+      "hits": 17.0,
+      "misses": 343.0,
+      "loads": 228.0,
+      "evictions": 228.0,
+      "last_load_ms": 19.287113,
+      "hot_count": 360,
+      "other_count": 11990,
+      "hot_mean_ms": 42.03387622037915,
+      "other_mean_ms": 38.83307945437865,
+      "hot_over100ms": 7
+    }
+  },
+  "1m-32-equal-hot": {
+    "runs": [
+      {
+        "name": "pressure-1m-32-equal-hot-r1-tenant",
+        "hits": 17700.0,
+        "misses": 3901.0,
+        "loads": 430.0,
+        "evictions": 430.0,
+        "last_load_ms": 16.003729,
+        "hot_count": 21601,
+        "other_count": 9216,
+        "hot_mean_ms": 6.7507354277579745,
+        "other_mean_ms": 36.26761512217882,
+        "hot_over100ms": 0
+      },
+      {
+        "name": "pressure-1m-32-equal-hot-r2-tenant",
+        "hits": 17758.0,
+        "misses": 3922.0,
+        "loads": 425.0,
+        "evictions": 425.0,
+        "last_load_ms": 22.152113,
+        "hot_count": 21680,
+        "other_count": 9247,
+        "hot_mean_ms": 6.793562014068265,
+        "other_mean_ms": 36.011985012544606,
+        "hot_over100ms": 0
+      },
+      {
+        "name": "pressure-1m-32-equal-hot-r3-tenant",
+        "hits": 22618.0,
+        "misses": 4164.0,
+        "loads": 450.0,
+        "evictions": 450.0,
+        "last_load_ms": 15.246865,
+        "hot_count": 26782,
+        "other_count": 11458,
+        "hot_mean_ms": 5.787500805429019,
+        "other_mean_ms": 28.381199290102984,
+        "hot_over100ms": 0
+      }
+    ],
+    "median": {
+      "hits": 17758.0,
+      "misses": 3922.0,
+      "loads": 430.0,
+      "evictions": 430.0,
+      "last_load_ms": 16.003729,
+      "hot_count": 21680,
+      "other_count": 9247,
+      "hot_mean_ms": 6.7507354277579745,
+      "other_mean_ms": 36.011985012544606,
+      "hot_over100ms": 0
+    }
+  },
+  "4m-32-zipf-uniform": {
+    "runs": [
+      {
+        "name": "pressure-4m-32-zipf-uniform-r1-tenant",
+        "hits": 9.0,
+        "misses": 283.0,
+        "loads": 83.0,
+        "evictions": 83.0,
+        "last_load_ms": 220.452151,
+        "hot_count": 292,
+        "other_count": 9636,
+        "hot_mean_ms": 168.10051203767122,
+        "other_mean_ms": 44.80998655821918,
+        "hot_over100ms": 213
+      },
+      {
+        "name": "pressure-4m-32-zipf-uniform-r2-tenant",
+        "hits": 13.0,
+        "misses": 276.0,
+        "loads": 84.0,
+        "evictions": 84.0,
+        "last_load_ms": 234.335229,
+        "hot_count": 289,
+        "other_count": 9602,
+        "hot_mean_ms": 167.25760212110725,
+        "other_mean_ms": 44.99045582857738,
+        "hot_over100ms": 199
+      },
+      {
+        "name": "pressure-4m-32-zipf-uniform-r3-tenant",
+        "hits": 9.0,
+        "misses": 258.0,
+        "loads": 72.0,
+        "evictions": 72.0,
+        "last_load_ms": 5442.066634,
+        "hot_count": 267,
+        "other_count": 8973,
+        "hot_mean_ms": 225.4332849775281,
+        "other_mean_ms": 47.889850776106094,
+        "hot_over100ms": 194
+      }
+    ],
+    "median": {
+      "hits": 9.0,
+      "misses": 276.0,
+      "loads": 83.0,
+      "evictions": 83.0,
+      "last_load_ms": 234.335229,
+      "hot_count": 289,
+      "other_count": 9602,
+      "hot_mean_ms": 168.10051203767122,
+      "other_mean_ms": 44.99045582857738,
+      "hot_over100ms": 199
+    }
+  },
+  "4m-32-zipf-hot": {
+    "runs": [
+      {
+        "name": "pressure-4m-32-zipf-hot-r1-tenant",
+        "hits": 5208.0,
+        "misses": 1188.0,
+        "loads": 75.0,
+        "evictions": 75.0,
+        "last_load_ms": 207.217235,
+        "hot_count": 6396,
+        "other_count": 2738,
+        "hot_mean_ms": 51.105819434803,
+        "other_mean_ms": 86.1744205376187,
+        "hot_over100ms": 1176
+      },
+      {
+        "name": "pressure-4m-32-zipf-hot-r2-tenant",
+        "hits": 6292.0,
+        "misses": 1408.0,
+        "loads": 88.0,
+        "evictions": 87.0,
+        "last_load_ms": 218.530867,
+        "hot_count": 7700,
+        "other_count": 3266,
+        "hot_mean_ms": 43.465221824415586,
+        "other_mean_ms": 45.10265185088794,
+        "hot_over100ms": 1390
+      },
+      {
+        "name": "pressure-4m-32-zipf-hot-r3-tenant",
+        "hits": 6528.0,
+        "misses": 960.0,
+        "loads": 60.0,
+        "evictions": 60.0,
+        "last_load_ms": 11173.68949,
+        "hot_count": 7488,
+        "other_count": 3181,
+        "hot_mean_ms": 55.32878094911859,
+        "other_mean_ms": 41.72634643036781,
+        "hot_over100ms": 949
+      }
+    ],
+    "median": {
+      "hits": 6292.0,
+      "misses": 1188.0,
+      "loads": 75.0,
+      "evictions": 75.0,
+      "last_load_ms": 218.530867,
+      "hot_count": 7488,
+      "other_count": 3181,
+      "hot_mean_ms": 51.105819434803,
+      "other_mean_ms": 45.10265185088794,
+      "hot_over100ms": 1176
+    }
+  }
+}

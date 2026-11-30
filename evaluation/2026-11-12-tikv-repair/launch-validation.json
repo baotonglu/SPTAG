@@ -1,0 +1,16 @@
+{
+  "time": 1794506762.7141829,
+  "controller_pid": 973933,
+  "owned_running_containers": [
+    "f3fde8275c599895aef818981b4a5ade5ce8e0069bcc10726c2d1492d7e4d69f",
+    "c194aa35ee130e3f03cdfba9d949d51fe837a9356f32fcdaa912e7e2e66cde8a"
+  ],
+  "responsive_tikv": true,
+  "raw_put_counters": [
+    "tikv_grpc_msg_duration_seconds_count{priority=\"high\",type=\"raw_put\"} 0",
+    "tikv_grpc_msg_duration_seconds_count{priority=\"low\",type=\"raw_put\"} 0",
+    "tikv_grpc_msg_duration_seconds_count{priority=\"medium\",type=\"raw_put\"} 0",
+    "tikv_grpc_msg_duration_seconds_count{priority=\"unknown\",type=\"raw_put\"} 680379"
+  ],
+  "complete": false
+}

@@ -1,0 +1,16 @@
+[
+  "cmake",
+  "-S",
+  "/home/baotonglu/SPTAG/evaluation/2026-11-12-native-spann-10k/source",
+  "-B",
+  "/home/baotonglu/SPTAG/evaluation/2026-11-12-native-spann-10k/build",
+  "-G",
+  "Ninja",
+  "-DCMAKE_BUILD_TYPE=Release",
+  "-DROCKSDB=ON",
+  "-DTIKV=ON",
+  "-DTBB=ON",
+  "-DFOLLY=OFF",
+  "-DLIBRARYONLY=ON",
+  "-DCMAKE_PROJECT_INCLUDE=/home/baotonglu/SPTAG/evaluation/2026-11-12-native-spann-10k/system-rocksdb.cmake"
+]

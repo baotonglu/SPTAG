@@ -1,0 +1,116 @@
+{
+  "native_commit": "539f6a60711c490d72902176cb0aad608bcb60e4",
+  "native_compatibility_patch": "recorded-recipe/baseline-compatibility.patch",
+  "shared_commit": "db43fa34f72b21f9fc03a3294b2ea1559067e7fd",
+  "shared_version": "Preserved original section22 servingperf, before worker scratch/page-buffer optimization; not current Release binary",
+  "fixture": "Exact section22 1M/1 equal fixture, not a new random ANN build. Private RocksDB cloned from the namespace using the preserved ClonePrivate MergeWithCAS implementation. FILEIO bulk-packs the same encoded keys and exact values into the native mapping/blockpool format; all 240479 postings (1204667982 bytes) read back byte-for-byte through unmodified native FILEIO MultiGet.",
+  "graph_validation": {
+    "identical_graph_and_id_files": {
+      "HeadIndex/tree.bin": "85c5ba7e0849ed284410dd580fafb1a2379378a488e870e287e4c84b16b3f328",
+      "HeadIndex/graph.bin": "38ebdc07ccdf35524bdb6c538c7cfa2cdb0216cb2d00ba8dcc57d79b92fe83ab",
+      "HeadIndex/vectors.bin": "6aed8e2e1eac010c841bfdc91bfc79875122eda69afd13093438b47d66d54623",
+      "HeadIndex/deletes.bin": "5c4dc57c9cffe8e5b943b273023fd9947d123edd87617cd2d6a16d662fac3d0e",
+      "SPTAGHeadVectorIDs.bin": "872089d3cc205782651d08bb85c66bdb231b347f24a1e378558cb02b1b1df8b1"
+    },
+    "unique_postings": 240479,
+    "posting_bytes": 1204667982,
+    "historical_200_query_results_identical": true
+  },
+  "measurement": {
+    "in_process": true,
+    "workers": 16,
+    "top_k": 5,
+    "warmup_s": 5,
+    "measured_s": 30,
+    "repeats": 3,
+    "prefill": "One query before worker warmup",
+    "orders": [
+      [
+        "rocksdb",
+        "direct",
+        "fileio",
+        "manager"
+      ],
+      [
+        "manager",
+        "fileio",
+        "direct",
+        "rocksdb"
+      ],
+      [
+        "fileio",
+        "rocksdb",
+        "manager",
+        "direct"
+      ]
+    ],
+    "cpu_affinity": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "per_worker_pin": false,
+    "nice": 10,
+    "omp_threads": 8,
+    "openblas_threads": 1,
+    "trace": "Same original 16x10000 trace; offsets reset for warmup and measurement",
+    "storage": "All four conditions on system filesystem /dev/sdb1, ext4, NOT /datadisk NVMe. Shared nonexclusive VM; no global cache dropping or system tuning. See ../2026-11-11-private-storage/results.json for same-binary placement controls: FILEIO 249.40 QPS on system disk versus 1724.20 QPS on NVMe."
+  },
+  "storage_policies": {
+    "private_rocksdb": "Native RocksDBIO, one index-owned RocksDB shared across its two layers (ShareDB=true), not shared across tenants; buffered reads, native 3GiB block cache, blob cache disabled",
+    "fileio": "Native dynamic FILEIO, ShareDB=true across its two layers, O_DIRECT and CacheSizeGB=0; original IO batching/timeouts unchanged",
+    "shared": "One managed tenant; direct and Manager use the same graph/values and 3GiB shared RocksDB block-cache budget",
+    "physical_layout": "Same logical postings, not identical SST/blob layout. RocksDB clone uses MergeWithCAS; FILEIO values repacked into native page blocks. Import/build cost excluded."
+  },
+  "validation": "Full 10000-query bank and separate C16 first500 queries/worker (8000 queries/path); exact IDs/order/distances across all four paths. C16 checker additionally compares float distance bits; same first200 answers as historical Recall@5=97.70%. Raw request trace, completion count, QPS and p50/p95/p99 independently recomputed.",
+  "runtime": {
+    "/home/baotonglu/.copilot/session-state/bdc176fc-dad0-4047-b20e-44617f35d16f/files/private-backends-20261111/native-v4": {
+      "sha256": "352c86203084ae10b2f112e56f208e8d415307f757f12f622942e7fcedc88f3f",
+      "ldd": "\tlinux-vdso.so.1 (0x000075b731b32000)\n\tlibrocksdb.so.8.9 => /lib/x86_64-linux-gnu/librocksdb.so.8.9 (0x000075b730c00000)\n\tlibtbb.so.12 => /lib/x86_64-linux-gnu/libtbb.so.12 (0x000075b731acb000)\n\tlibnuma.so.1 => /lib/x86_64-linux-gnu/libnuma.so.1 (0x000075b731abd000)\n\tlibstdc++.so.6 => /lib/x86_64-linux-gnu/libstdc++.so.6 (0x000075b730800000)\n\tlibm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x000075b730b17000)\n\tlibgcc_s.so.1 => /lib/x86_64-linux-gnu/libgcc_s.so.1 (0x000075b731a8d000)\n\tlibc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x000075b730400000)\n\t/lib64/ld-linux-x86-64.so.2 (0x000075b731b34000)\n\tlibgflags.so.2.2 => /lib/x86_64-linux-gnu/libgflags.so.2.2 (0x000075b7315df000)\n\tlibsnappy.so.1 => /lib/x86_64-linux-gnu/libsnappy.so.1 (0x000075b731a82000)\n\tlibz.so.1 => /lib/x86_64-linux-gnu/libz.so.1 (0x000075b7315c3000)\n\tlibbz2.so.1.0 => /lib/x86_64-linux-gnu/libbz2.so.1.0 (0x000075b7315af000)\n\tliblz4.so.1 => /lib/x86_64-linux-gnu/liblz4.so.1 (0x000075b73158d000)\n\tlibzstd.so.1 => /lib/x86_64-linux-gnu/libzstd.so.1 (0x000075b730746000)\n"
+    },
+    "/home/baotonglu/.copilot/session-state/bdc176fc-dad0-4047-b20e-44617f35d16f/files/private-backends-20261111/check-native": {
+      "sha256": "5e91d8aaea51a50ee65c2aace7e61742e10b9633a1f29c2cc50d733efc3917e0",
+      "ldd": "\tlinux-vdso.so.1 (0x000079968810e000)\n\tlibrocksdb.so.8.9 => /lib/x86_64-linux-gnu/librocksdb.so.8.9 (0x0000799687200000)\n\tlibtbb.so.12 => /lib/x86_64-linux-gnu/libtbb.so.12 (0x00007996880a7000)\n\tlibnuma.so.1 => /lib/x86_64-linux-gnu/libnuma.so.1 (0x0000799688099000)\n\tlibstdc++.so.6 => /lib/x86_64-linux-gnu/libstdc++.so.6 (0x0000799686e00000)\n\tlibm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x0000799687117000)\n\tlibgcc_s.so.1 => /lib/x86_64-linux-gnu/libgcc_s.so.1 (0x0000799687bd2000)\n\tlibc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x0000799686a00000)\n\t/lib64/ld-linux-x86-64.so.2 (0x0000799688110000)\n\tlibgflags.so.2.2 => /lib/x86_64-linux-gnu/libgflags.so.2.2 (0x0000799688076000)\n\tlibsnappy.so.1 => /lib/x86_64-linux-gnu/libsnappy.so.1 (0x0000799687bc7000)\n\tlibz.so.1 => /lib/x86_64-linux-gnu/libz.so.1 (0x0000799687bab000)\n\tlibbz2.so.1.0 => /lib/x86_64-linux-gnu/libbz2.so.1.0 (0x0000799687b97000)\n\tliblz4.so.1 => /lib/x86_64-linux-gnu/liblz4.so.1 (0x0000799687b75000)\n\tlibzstd.so.1 => /lib/x86_64-linux-gnu/libzstd.so.1 (0x0000799686d46000)\n"
+    },
+    "/home/baotonglu/.copilot/session-state/bdc176fc-dad0-4047-b20e-44617f35d16f/files/private-backends-20261111/check-shared": {
+      "sha256": "5b1231cee677dd397d6b3d35d8a27362472157b65f71fd051088605a93575c66",
+      "ldd": "\tlinux-vdso.so.1 (0x0000788a8be4d000)\n\tlibrocksdb.so.8.9 => /lib/x86_64-linux-gnu/librocksdb.so.8.9 (0x0000788a8ae00000)\n\tlibtbb.so.12 => /lib/x86_64-linux-gnu/libtbb.so.12 (0x0000788a8bde6000)\n\tlibnuma.so.1 => /lib/x86_64-linux-gnu/libnuma.so.1 (0x0000788a8bdd8000)\n\tlibstdc++.so.6 => /lib/x86_64-linux-gnu/libstdc++.so.6 (0x0000788a8aa00000)\n\tlibm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x0000788a8bcef000)\n\tlibgcc_s.so.1 => /lib/x86_64-linux-gnu/libgcc_s.so.1 (0x0000788a8bcbf000)\n\tlibc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x0000788a8a600000)\n\t/lib64/ld-linux-x86-64.so.2 (0x0000788a8be4f000)\n\tlibgflags.so.2.2 => /lib/x86_64-linux-gnu/libgflags.so.2.2 (0x0000788a8b7df000)\n\tlibsnappy.so.1 => /lib/x86_64-linux-gnu/libsnappy.so.1 (0x0000788a8bcb4000)\n\tlibz.so.1 => /lib/x86_64-linux-gnu/libz.so.1 (0x0000788a8b7c3000)\n\tlibbz2.so.1.0 => /lib/x86_64-linux-gnu/libbz2.so.1.0 (0x0000788a8b7af000)\n\tliblz4.so.1 => /lib/x86_64-linux-gnu/liblz4.so.1 (0x0000788a8b78b000)\n\tlibzstd.so.1 => /lib/x86_64-linux-gnu/libzstd.so.1 (0x0000788a8ad46000)\n"
+    },
+    "/home/baotonglu/.copilot/session-state/bdc176fc-dad0-4047-b20e-44617f35d16f/files/serving-multitenant-20261110/bin/servingperf": {
+      "sha256": "81152bfa718ff8b8f60c384bd29ce9d67d2ac8b66f56e5d3d39b3dc430e62a80",
+      "ldd": "\tlinux-vdso.so.1 (0x0000722caec07000)\n\tlibrocksdb.so.8.9 => /lib/x86_64-linux-gnu/librocksdb.so.8.9 (0x0000722cadc00000)\n\tlibtbb.so.12 => /lib/x86_64-linux-gnu/libtbb.so.12 (0x0000722cae5ac000)\n\tlibnuma.so.1 => /lib/x86_64-linux-gnu/libnuma.so.1 (0x0000722caebe6000)\n\tlibstdc++.so.6 => /lib/x86_64-linux-gnu/libstdc++.so.6 (0x0000722cad800000)\n\tlibm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x0000722cadb17000)\n\tlibgcc_s.so.1 => /lib/x86_64-linux-gnu/libgcc_s.so.1 (0x0000722cae57e000)\n\tlibc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x0000722cad400000)\n\t/lib64/ld-linux-x86-64.so.2 (0x0000722caec09000)\n\tlibgflags.so.2.2 => /lib/x86_64-linux-gnu/libgflags.so.2.2 (0x0000722caebc3000)\n\tlibsnappy.so.1 => /lib/x86_64-linux-gnu/libsnappy.so.1 (0x0000722cae573000)\n\tlibz.so.1 => /lib/x86_64-linux-gnu/libz.so.1 (0x0000722cadafb000)\n\tlibbz2.so.1.0 => /lib/x86_64-linux-gnu/libbz2.so.1.0 (0x0000722cadae7000)\n\tliblz4.so.1 => /lib/x86_64-linux-gnu/liblz4.so.1 (0x0000722cadac5000)\n\tlibzstd.so.1 => /lib/x86_64-linux-gnu/libzstd.so.1 (0x0000722cad746000)\n"
+    }
+  },
+  "identities": {
+    "native": "352c86203084ae10b2f112e56f208e8d415307f757f12f622942e7fcedc88f3f",
+    "native_archive": "0d1a1616943055a48ed4faaf8ad1be3596b548d29f1d4fd13f1852639488bba1",
+    "shared_binary": "81152bfa718ff8b8f60c384bd29ce9d67d2ac8b66f56e5d3d39b3dc430e62a80",
+    "queries": "eca755831fc9a8004e14886df48b81109a8ed3bfc6b632509c93c0460a30d552",
+    "trace": "e07100e0e3ba16a9d08b8b169d13ddbced8d076817f2b5d53088c4bfc0819675",
+    "profile": "13c1cb8dca924dfa5cf9e8d0a6da5728f5ea9161ffc234c62bf3844b46f7fd7a"
+  },
+  "limitations": [
+    "FILEIO 247.53 QPS is specifically a system-disk/no-application-cache result, not a general FILEIO baseline or a reproduction of docs/Benchmarking.md. The subsequent controlled NVMe campaign recovers 1724.20 QPS; raw results here are preserved unchanged.",
+    "Three windows on one fixed graph and shared VM, not independent builds or production capacity guarantees.",
+    "Overall native/shared path comparison includes historical workspace/runtime differences; do not attribute every difference to DB namespaces or Manager overhead.",
+    "FILEIO native no-cache O_DIRECT policy differs materially from buffered RocksDB; not a fixed-cache-budget pure backend ablation.",
+    "FILEIO emits native nonfatal batch-read timeout/continue warnings; API windows and separate C16 exact-result checks must pass. Warning counts retained per measured process.",
+    "Original section22 numbers are preserved, not mixed arithmetically with this newly measured campaign.",
+    "Two slow per-posting import pilots were stopped; a bulk-import pilot verified data but aborted during destruction because upstream RocksDBIO scan iterators were unreleased. Final converter instead owns read-only iterators, completed successfully, and changes no production code. No pilot performance window used.",
+    "Recipes retain actual absolute paths; reruns need the external original fixture, retained archives or a matching rebuilt source/dependency environment."
+  ],
+  "verify": "python3 evaluation/2026-11-11-private-backends/recorded-recipe/analyze.py evaluation/2026-11-11-private-backends"
+}

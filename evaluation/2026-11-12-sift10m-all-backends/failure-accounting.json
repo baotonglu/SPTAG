@@ -1,0 +1,307 @@
+{
+  "build_warning_interpretation": "Existing graph-build workspace hash tables can grow automatically; messages retained, no search/head/posting budgets changed. Query-process warnings remain fatal.",
+  "build_warning_logs": {
+    "raw/build-managed-1-attempt0.log": {
+      "hash_table_growth_messages": 8,
+      "warning_error_lines": 8
+    },
+    "raw/build-managed-32-attempt0.log": {
+      "hash_table_growth_messages": 0,
+      "warning_error_lines": 0
+    }
+  },
+  "cluster_lifecycle_failures": [
+    {
+      "error": "Original inspect(names=NAMES) default bound previous campaign container names; ownership assertion correctly rejected wrong objects. Both new containers were created stopped. Wrapper now resolves names at calltime; exact new owned identities/mounts/quotas verified and registered. No prior containers modified.",
+      "query_processes_started": 0
+    }
+  ],
+  "complete_processes": 33,
+  "excluded_orchestration_recoveries": {
+    "native-physical-allocation-delta.json": {
+      "all_content_sha256_and_logical_sizes_identical": true,
+      "changes": [
+        {
+          "after": 191299584,
+          "backend": "fileio",
+          "before": 191295488,
+          "logical_bytes": 191293608,
+          "path": "ssdmapping_0",
+          "sha256": "60c6460c06f1a07b8c9812673eb3435cef4b1abec494cffaed43f955764520b7"
+        }
+      ],
+      "interpretation": "Native FILEIO destructor rewrites identical sparse mapping bytes; one additional physical 4KiB block, outside measured query timers. Allocated blocks are footprint evidence, not content identity."
+    },
+    "native-verifier-preparation-recovery.json": {
+      "additional_build_wrapper_guard": "existing log was protected by exclusive-create; no build executed; retained returncode=-1 FileExistsError",
+      "merged_independently_retained_helper_command_records": 4,
+      "native_query_binary_unchanged": true,
+      "native_store_rebuilt": false,
+      "native_verification_attempt0": "independent read-only ImportSource plus mutable original RocksDBIO shared one directory; mutable opener removed blobs still referenced by read-only view",
+      "recovery": "unchanged native sole-reader FILEIO conversion succeeded; sole-instance original-RocksDB Get verifier uses its complete manifest"
+    }
+  },
+  "expected_processes": 45,
+  "failed_processes": [
+    {
+      "argv": [
+        "nice",
+        "-n",
+        "0",
+        "taskset",
+        "-c",
+        "0-15",
+        "/home/baotonglu/SPTAG/Release/postingbackendperf",
+        "run10k",
+        "direct",
+        "/datadisk/sptag-backends-bdc176fc/sift10m-all-20261112/frozen-tikv-1",
+        "/datadisk/sptag-backends-bdc176fc/sift10m-all-20261112/queries-10000.u8bin",
+        "/datadisk/sptag-backends-bdc176fc/sift10m-all-20261112/output-r0-tikv-direct-1",
+        "tikv",
+        "127.0.0.1:35391",
+        "sptag/sift10m-all-20261112/"
+      ],
+      "end": 1794485598.187097,
+      "error": "RuntimeError('Client exited 1')",
+      "label": "r0-tikv-direct-1",
+      "returncode": 1,
+      "start": 1794484199.0136316
+    },
+    {
+      "argv": [
+        "nice",
+        "-n",
+        "0",
+        "taskset",
+        "-c",
+        "0-15",
+        "/home/baotonglu/SPTAG/Release/postingbackendperf",
+        "run10k",
+        "direct",
+        "/datadisk/sptag-backends-bdc176fc/sift10m-all-20261112/frozen-tikv-32",
+        "/datadisk/sptag-backends-bdc176fc/sift10m-all-20261112/queries-10000.u8bin",
+        "/datadisk/sptag-backends-bdc176fc/sift10m-all-20261112/output-r0-tikv-direct-32",
+        "tikv",
+        "127.0.0.1:35391",
+        "sptag/sift10m-all-20261112/"
+      ],
+      "end": 1794489906.172923,
+      "error": "RuntimeError('Client exited 1')",
+      "label": "r0-tikv-direct-32",
+      "returncode": 1,
+      "start": 1794488512.244619
+    },
+    {
+      "argv": [
+        "nice",
+        "-n",
+        "0",
+        "taskset",
+        "-c",
+        "0-15",
+        "/home/baotonglu/SPTAG/evaluation/2026-11-12-sift10m-all-backends/postingbackendperf-error-evidence",
+        "run10k",
+        "managed",
+        "/datadisk/sptag-backends-bdc176fc/sift10m-all-20261112/node-r0-tikv-managed-1",
+        "/datadisk/sptag-backends-bdc176fc/sift10m-all-20261112/queries-10000.u8bin",
+        "/datadisk/sptag-backends-bdc176fc/sift10m-all-20261112/output-r0-tikv-managed-1",
+        "tikv",
+        "127.0.0.1:35391",
+        "sptag/sift10m-all-20261112/"
+      ],
+      "end": 1794494590.5947742,
+      "error": "RuntimeError('Client exited 1')",
+      "label": "r0-tikv-managed-1",
+      "returncode": 1,
+      "start": 1794493171.5031497
+    },
+    {
+      "argv": [
+        "nice",
+        "-n",
+        "0",
+        "taskset",
+        "-c",
+        "0-15",
+        "/home/baotonglu/SPTAG/evaluation/2026-11-12-sift10m-all-backends/postingbackendperf-error-evidence",
+        "run10k",
+        "managed",
+        "/datadisk/sptag-backends-bdc176fc/sift10m-all-20261112/node-r0-tikv-managed-32",
+        "/datadisk/sptag-backends-bdc176fc/sift10m-all-20261112/queries-10000.u8bin",
+        "/datadisk/sptag-backends-bdc176fc/sift10m-all-20261112/output-r0-tikv-managed-32",
+        "tikv",
+        "127.0.0.1:35391",
+        "sptag/sift10m-all-20261112/"
+      ],
+      "end": 1794496934.9706898,
+      "error": "RuntimeError('Client exited 1')",
+      "label": "r0-tikv-managed-32",
+      "returncode": 1,
+      "start": 1794495535.8716338
+    }
+  ],
+  "independent_setting_decisions": [
+    {
+      "action": "blocked-profile-after-fatal-attempt",
+      "prior_failed": [
+        "r0-tikv-direct-1"
+      ],
+      "reason": "Do not repeat an unchanged failing profile merely to fill the three-process target",
+      "setting": "tikv-direct-1",
+      "skipped_planned_labels": [
+        "r1-tikv-direct-1",
+        "r2-tikv-direct-1"
+      ],
+      "time": 1794493078.275468
+    },
+    {
+      "action": "attempt-remaining-planned-process",
+      "error": "RuntimeError('Client exited 1')",
+      "label": "r0-tikv-managed-1",
+      "remaining_repetitions": "blocked after fatal attempt; no unchanged-profile retries",
+      "repetition": 0,
+      "result": "failed",
+      "setting": "tikv-managed-1",
+      "time": 1794493078.2758262
+    },
+    {
+      "action": "blocked-profile-after-fatal-attempt",
+      "prior_failed": [
+        "r0-tikv-direct-32"
+      ],
+      "reason": "Do not repeat an unchanged failing profile merely to fill the three-process target",
+      "setting": "tikv-direct-32",
+      "skipped_planned_labels": [
+        "r1-tikv-direct-32",
+        "r2-tikv-direct-32"
+      ],
+      "time": 1794495454.7554362
+    },
+    {
+      "action": "attempt-remaining-planned-process",
+      "error": "RuntimeError('Client exited 1')",
+      "label": "r0-tikv-managed-32",
+      "remaining_repetitions": "blocked after fatal attempt; no unchanged-profile retries",
+      "repetition": 0,
+      "result": "failed",
+      "setting": "tikv-managed-32",
+      "time": 1794495454.7557619
+    }
+  ],
+  "preparation_failures": [
+    {
+      "argv": [
+        "nice",
+        "-n",
+        "10",
+        "taskset",
+        "-c",
+        "0-15",
+        "curl",
+        "--fail",
+        "--location",
+        "--retry",
+        "2",
+        "--range",
+        "8-1280000007",
+        "--max-filesize",
+        "1280000000",
+        "--limit-rate",
+        "20M",
+        "--max-time",
+        "1800",
+        "--dump-header",
+        "/home/baotonglu/SPTAG/evaluation/2026-11-12-sift10m-all-backends/inputs/download-headers.txt",
+        "--output",
+        "/datadisk/sptag-backends-bdc176fc/sift10m-all-20261112/base-10m-payload.download",
+        "https://dl.fbaipublicfiles.com/billion-scale-ann-benchmarks/bigann/base.1B.u8bin"
+      ],
+      "end": 1794467476.2674782,
+      "environment": {
+        "OMP_NUM_THREADS": "8",
+        "OPENBLAS_NUM_THREADS": "1",
+        "TENANT_PERF_CACHE_MIB": "3072",
+        "TENANT_PERF_CONFIG": "/home/baotonglu/SPTAG/evaluation/2026-11-12-sift10m-all-backends/configs/profile.ini",
+        "TENANT_PERF_RESIDENT_BYTES": "0"
+      },
+      "label": "download-first10m",
+      "log": "raw/download-first10m-attempt0.log",
+      "returncode": 60,
+      "start": 1794467476.1531742
+    },
+    {
+      "argv": [
+        "nice",
+        "-n",
+        "0",
+        "taskset",
+        "-c",
+        "0-15",
+        "/home/baotonglu/SPTAG/evaluation/2026-11-12-sift10m-all-backends/nativebench",
+        "verify-rocksdb",
+        "/datadisk/sptag-backends-bdc176fc/sift10m-all-20261112/native-rocksdb/rocksdb_0",
+        "-",
+        "/datadisk/sptag-backends-bdc176fc/sift10m-all-20261112/postings-native-rocksdb.csv"
+      ],
+      "end": 1794479293.557238,
+      "environment": {
+        "OMP_NUM_THREADS": "8",
+        "OPENBLAS_NUM_THREADS": "1",
+        "TENANT_PERF_CACHE_MIB": "3072",
+        "TENANT_PERF_CONFIG": "/home/baotonglu/SPTAG/evaluation/2026-11-12-sift10m-all-backends/configs/profile.ini",
+        "TENANT_PERF_MAX_VECTORS": "10000000",
+        "TENANT_PERF_RESIDENT_BYTES": "0"
+      },
+      "label": "verify-native-rocksdb",
+      "log": "raw/verify-native-rocksdb-attempt0.log",
+      "returncode": 1,
+      "start": 1794479285.1199074
+    },
+    {
+      "argv": [
+        "nice",
+        "-n",
+        "10",
+        "taskset",
+        "-c",
+        "0-15",
+        "cmake",
+        "--build",
+        "/home/baotonglu/.copilot/session-state/bdc176fc-dad0-4047-b20e-44617f35d16f/files/backend-integration-build",
+        "--target",
+        "tenantperf",
+        "postingbackendperf",
+        "-j3"
+      ],
+      "end": 1794479857.4774275,
+      "environment": {
+        "OMP_NUM_THREADS": "8",
+        "OPENBLAS_NUM_THREADS": "1",
+        "TENANT_PERF_CACHE_MIB": "3072",
+        "TENANT_PERF_CONFIG": "/home/baotonglu/SPTAG/evaluation/2026-11-12-sift10m-all-backends/configs/profile.ini",
+        "TENANT_PERF_MAX_VECTORS": "10000000",
+        "TENANT_PERF_RESIDENT_BYTES": "0"
+      },
+      "error": "FileExistsError(17, 'File exists')",
+      "label": "build-shared-harnesses-9dc507986256-0e47d8ce21b2",
+      "log": "raw/build-shared-harnesses-9dc507986256-0e47d8ce21b2-attempt0.log",
+      "returncode": -1,
+      "start": 1794479857.4773355
+    }
+  ],
+  "query_process_completion_fraction": 0.8918918918918919,
+  "stage_failures": [
+    {
+      "error": "RuntimeError('Client exited 1')",
+      "stage": "shared1",
+      "time": 1794485619.4420085
+    },
+    {
+      "error": "RuntimeError('Client exited 1')",
+      "stage": "shared32",
+      "time": 1794489927.463393
+    }
+  ],
+  "status_policy": "Every search status fatal, every worker exception rethrown, native warnings fatal; no automatic query reruns",
+  "updated": 1794497848.9681492
+}

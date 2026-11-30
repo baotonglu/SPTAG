@@ -1,0 +1,69 @@
+{
+  "cases": [
+    [
+      "inproc-tls",
+      0,
+      "0-15",
+      ""
+    ],
+    [
+      "rpc1-tls",
+      1,
+      "0-15",
+      ""
+    ],
+    [
+      "rpc16-tls",
+      16,
+      "0-15",
+      ""
+    ],
+    [
+      "rpc1-tls-cpu2",
+      1,
+      "0-1,3-15",
+      ""
+    ],
+    [
+      "rpc16-tls-cpu2",
+      16,
+      "0-1,3-15",
+      ""
+    ],
+    [
+      "rpc16-pool-spann",
+      16,
+      "0-15",
+      "spann"
+    ],
+    [
+      "rpc16-pool-head",
+      16,
+      "0-15",
+      "head"
+    ],
+    [
+      "rpc16-pool-both",
+      16,
+      "0-15",
+      "both"
+    ],
+    [
+      "rpc16-pool-both-cpu2",
+      16,
+      "0-1,3-15",
+      "both"
+    ]
+  ],
+  "repetitions": 3,
+  "warmup_s": 5,
+  "measurement_s": 8,
+  "binaries": {
+    "server": "d206939f1f674e336ec68c472c505c6f69b615e5f6f7c5443006fac983f480e7",
+    "driver": "d910968946c6d3f3b88f6ad86eb92fc284d5adcfc0092f288ac82e85b2d39623"
+  },
+  "core_archive_sha256": "b3998d21c980ccc85f27f8771bfd673d2f97a3954889b33f34a2e4efc9cfe738",
+  "instrumentation": "I: SPANN alloc/head/disk/finalization; W: workspace get/init/setup/reuse; L: layer MultiGet/compute",
+  "workspace_ablation": "Existing SharedPoolWorkSpaceFactory, applied after posting-store injection; actual factory RTTI and pointer identities verified",
+  "affinity": "cpu2 cases pin search workers only to CPU2; socket/client/startup threads exclude CPU2"
+}

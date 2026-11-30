@@ -1,0 +1,19 @@
+{
+  "command": [
+    "nice",
+    "-n",
+    "10",
+    "taskset",
+    "-c",
+    "0-1,3-15",
+    "/home/baotonglu/.copilot/session-state/bdc176fc-dad0-4047-b20e-44617f35d16f/files/worker-cause-20261111/bin/stage-server",
+    "-m",
+    "socket",
+    "-c",
+    "/home/baotonglu/.copilot/session-state/bdc176fc-dad0-4047-b20e-44617f35d16f/files/worker-cause-20261111/servers/stage2-rpc16-pool-both-cpu2-r3/server.ini"
+  ],
+  "pid": 2329434,
+  "returncode": 0,
+  "workers": 16,
+  "cpus": "0-1,3-15"
+}

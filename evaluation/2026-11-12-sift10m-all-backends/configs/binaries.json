@@ -1,0 +1,9 @@
+{
+  "/home/baotonglu/SPTAG/Release/postingbackendperf": "8ce538392f71d05ef8557e994f3dad8926ab80fd706e9acf656ebde919cb34e1",
+  "/home/baotonglu/SPTAG/Release/tenantperf": "6e643ac9e860ee64791aba133c3c07355e6f333719a953b2d630b0c035839143",
+  "/home/baotonglu/SPTAG/evaluation/2026-11-12-sift10m-all-backends/native-rocksdb-verify": "6fc9c9bd489b8da89cd15224c22ef2f1c6b43d85987384081d390311ab6b8b66",
+  "/home/baotonglu/SPTAG/evaluation/2026-11-12-sift10m-all-backends/nativebench": "926b0cf2a23563a87248178c10834a687fe8610ce799eb0d6b00caa132cd9ca9",
+  "/home/baotonglu/SPTAG/evaluation/2026-11-12-sift10m-all-backends/nativebench-error-evidence": "40238fdae42e02cd12a9bd74ad35db846fc9e3bc74df0a157ba985cacaf1b0e8",
+  "/home/baotonglu/SPTAG/evaluation/2026-11-12-sift10m-all-backends/postingbackendperf-error-evidence": "0e2971cd3f54057267fcd86fdb5ab80c32354f8415c603baffc48a35de6084ef",
+  "/home/baotonglu/SPTAG/evaluation/2026-11-12-sift10m-all-backends/retire": "bde7d745405c0e9c62e8127a05367c1c21011552a35e3d042ffbc35a5b968653"
+}

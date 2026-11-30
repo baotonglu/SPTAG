@@ -1,0 +1,7 @@
+{
+  "file_rows": 64,
+  "rocks_rows": 192,
+  "query_io_rows": 16,
+  "instrumentation_result_comparisons": 16,
+  "expected_rejections": 5
+}

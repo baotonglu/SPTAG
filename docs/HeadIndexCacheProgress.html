@@ -1,0 +1,451 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>SPTAG · Head Index Cache 进度看板</title>
+  <style>
+    :root {
+      --ink: #172e35; --muted: #62757a; --paper: #f3f6f5; --line: #dce5e2;
+      --teal: #11776c; --mint: #e6f4ee; --amber: #a45b0b; --sand: #fff3df;
+      --red: #b44238; --rose: #fff0ed; --baseline: #8497a4; --white: #fff;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 24px; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font: 14px/1.65 system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif; }
+    a { color: var(--teal); text-underline-offset: 3px; }
+    button, select { font: inherit; }
+    button, a, select, summary { -webkit-tap-highlight-color: transparent; }
+    :focus-visible { outline: 3px solid #3b92ce; outline-offset: 4px; }
+    button { cursor: pointer; }
+    .rail { position: fixed; inset: 0 auto 0 0; width: 218px; padding: 32px 22px; background: #153a3c; color: #edf5f2; display: flex; flex-direction: column; }
+    .brand { display: flex; align-items: center; gap: 12px; font-size: 19px; font-weight: 750; letter-spacing: 1px; }
+    .mark { width: 32px; height: 32px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 4px; transform: rotate(-8deg); }
+    .mark i { background: #81cbb1; border-radius: 4px; }
+    .mark i:last-child { background: #e5bf76; }
+    .rail p { color: #abc5c0; font-size: 12px; margin: 14px 0 34px; }
+    nav { display: grid; gap: 8px; }
+    nav a { color: #c5d9d3; padding: 10px 12px; text-decoration: none; border-radius: 8px; }
+    nav a:hover, nav a:first-child { color: white; background: #285052; }
+    nav span { display: inline-block; width: 25px; color: #9dc5b9; font-size: 11px; }
+    .rail-bottom { margin-top: auto; font-size: 12px; color: #abc5c0; border-top: 1px solid #3b5c5b; padding-top: 18px; }
+    .rail-bottom strong { display: block; color: #d8e9e2; font-weight: 500; }
+    main { max-width: 1580px; margin: auto; padding: 32px 40px 32px 258px; }
+    .topline, .title-row, .section-head, .legend, .actions, .tag-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .topline { justify-content: space-between; color: var(--muted); font-size: 12px; margin-bottom: 30px; }
+    .pill { display: inline-flex; align-items: center; gap: 7px; padding: 4px 10px; border-radius: 20px; font-size: 12px; font-weight: 600; white-space: nowrap; }
+    .pill::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+    .warn { color: var(--amber); background: var(--sand); }
+    .good { color: var(--teal); background: var(--mint); }
+    .bad { color: var(--red); background: var(--rose); }
+    .neutral { color: var(--muted); background: #e8eeed; }
+    h1 { font-size: clamp(26px, 3vw, 36px); letter-spacing: -1px; line-height: 1.3; margin: 7px 0 12px; }
+    h2 { font-size: 20px; margin: 0; letter-spacing: -.3px; }
+    h3 { font-size: 15px; margin: 0 0 8px; }
+    p { margin: 0; }
+    .eyebrow { color: var(--teal); font-weight: 700; font-size: 11px; letter-spacing: 2px; }
+    .lead { max-width: 850px; color: var(--muted); margin-bottom: 22px; font-size: 15px; }
+    .notice { border: 1px solid #e8d1ad; border-left: 4px solid #c4862d; border-radius: 10px; background: #fffaef; padding: 15px 19px; margin-bottom: 24px; }
+    .notice strong { color: #855013; }
+    .notice p { color: #786348; margin-top: 4px; font-size: 13px; }
+    .stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+    .card { background: var(--white); border: 1px solid var(--line); border-radius: 13px; padding: 21px; box-shadow: 0 3px 8px #18382e03; min-width: 0; }
+    .stat-label { color: var(--muted); font-size: 12px; }
+    .stat-number { font-size: 35px; font-weight: 730; letter-spacing: -1.5px; line-height: 1.5; font-variant-numeric: tabular-nums; }
+    .stat-number small { color: #94a29f; font-size: 20px; font-weight: 450; letter-spacing: -1px; }
+    .stat-note { font-size: 12px; color: var(--muted); margin-top: 9px; }
+    progress { width: 100%; height: 6px; border: 0; border-radius: 20px; overflow: hidden; background: #ecf1ee; appearance: none; }
+    progress::-webkit-progress-bar { background: #ecf1ee; }
+    progress::-webkit-progress-value { background: var(--teal); border-radius: 20px; }
+    progress::-moz-progress-bar { background: var(--teal); border-radius: 20px; }
+    .amber-progress::-webkit-progress-value { background: #c38836; }
+    .amber-progress::-moz-progress-bar { background: #c38836; }
+    .fine { margin-top: 10px; font-size: 12px; color: var(--muted); }
+    section { margin-top: 32px; }
+    .section-head { justify-content: space-between; margin-bottom: 15px; }
+    .section-head p { color: var(--muted); font-size: 12px; margin-top: 4px; }
+    .stages { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; margin-bottom: 20px; }
+    .stage { border-top: 3px solid #cbd9d1; padding-top: 12px; }
+    .stage.done { border-color: #3c9b7c; }
+    .stage.blocked { border-color: #c38836; }
+    .stage span { display: block; font-size: 11px; color: var(--muted); margin-bottom: 5px; }
+    .stage strong { font-size: 13px; }
+    .stage p { font-size: 12px; color: var(--muted); margin-top: 4px; }
+    .table-wrap { overflow-x: auto; }
+    table { border-collapse: collapse; width: 100%; font-size: 12px; text-align: left; }
+    th { color: var(--muted); font-weight: 550; background: #f7faf8; }
+    th, td { padding: 12px 13px; border-bottom: 1px solid #e8eeeb; white-space: nowrap; }
+    tbody tr:last-child td { border-bottom: none; }
+    .matrix { min-width: 850px; text-align: center; }
+    .matrix th:first-child, .matrix td:first-child { text-align: left; }
+    .cell { display: inline-block; padding: 5px 10px; border-radius: 6px; background: var(--mint); color: var(--teal); font-weight: 650; }
+    .cell.blocked { color: var(--amber); background: var(--sand); }
+    .matrix-link { display: block; text-decoration: none; }
+    .matrix-link:hover .cell { outline: 2px solid currentColor; }
+    .matrix small { display: block; font-size: 10px; font-weight: 450; margin-top: 2px; }
+    .filters { display: flex; flex-wrap: wrap; gap: 16px; align-items: end; padding: 15px 18px; background: #eaf0ed; border-radius: 11px; margin-bottom: 16px; }
+    .field { display: grid; gap: 5px; }
+    .field > span, .field > label { font-size: 11px; color: #4a6364; font-weight: 600; }
+    .segmented { display: flex; background: white; padding: 3px; border: 1px solid #d5e0da; border-radius: 8px; }
+    .segmented button { background: none; border: 0; color: var(--muted); padding: 6px 13px; border-radius: 5px; font-size: 12px; }
+    .segmented button[aria-pressed="true"] { background: #1d6259; color: white; }
+    select { background: white; border: 1px solid #d5e0da; padding: 8px 30px 8px 10px; border-radius: 8px; color: var(--ink); font-size: 12px; }
+    .legend { color: var(--muted); font-size: 11px; gap: 16px; }
+    .legend b { display: inline-block; width: 9px; height: 9px; border-radius: 2px; margin-right: 5px; }
+    .base-dot { background: var(--baseline); }
+    .new-dot { background: var(--teal); }
+    .chart-title { font-size: 14px; font-weight: 650; }
+    .chart-meta { font-size: 12px; color: var(--muted); margin: 5px 0 12px; min-height: 20px; }
+    .chart-box svg { width: 100%; height: auto; display: block; }
+    .chart-box svg text { font-family: system-ui, "Microsoft YaHei", sans-serif; }
+    .insights { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 15px 0; }
+    .insight { padding: 15px; background: #f7f9f8; border: 1px solid var(--line); border-radius: 10px; }
+    .insight strong { font-size: 20px; display: block; font-variant-numeric: tabular-nums; }
+    .insight span { color: var(--muted); font-size: 12px; }
+    .risk-grid { display: grid; grid-template-columns: 1.2fr 1fr 1fr; gap: 16px; }
+    .risk-grid .card:first-child { border-top: 3px solid #bd5b49; }
+    .risk-grid .card:not(:first-child) { border-top: 3px solid #c4994e; }
+    .risk-grid p { color: var(--muted); font-size: 13px; }
+    .big-alert { color: var(--red); font-size: 32px; font-weight: 700; letter-spacing: -1px; }
+    .risk-grid .pill { margin-bottom: 12px; }
+    details { margin-top: 15px; border: 1px solid var(--line); border-radius: 10px; background: white; }
+    summary { cursor: pointer; padding: 15px 18px; font-weight: 600; font-size: 13px; }
+    details > .details-body { padding: 0 18px 18px; color: var(--muted); font-size: 13px; }
+    .checks { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px 24px; margin-top: 16px; }
+    .check { display: flex; justify-content: space-between; gap: 12px; padding-bottom: 9px; border-bottom: 1px solid #e5ece8; font-size: 12px; }
+    .check strong { color: var(--teal); white-space: nowrap; }
+    .check .unresolved { color: var(--amber); }
+    .method { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; font-size: 12px; color: var(--muted); }
+    .method h3 { color: var(--ink); font-size: 13px; }
+    .button { display: inline-block; border: 1px solid #c8d6ce; border-radius: 7px; background: white; padding: 7px 12px; font-size: 12px; color: var(--ink); text-decoration: none; }
+    .button:hover { background: #eef4f0; }
+    .delta-positive { color: var(--teal); font-weight: 650; }
+    .delta-negative { color: var(--red); font-weight: 650; }
+    .muted { color: var(--muted); }
+    .footer { margin-top: 28px; padding-top: 18px; border-top: 1px solid var(--line); color: var(--muted); font-size: 11px; display: flex; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
+    code { overflow-wrap: anywhere; font-size: .92em; }
+    .skip { position: absolute; top: -60px; left: 20px; padding: 8px; background: white; z-index: 3; }
+    .skip:focus { top: 10px; }
+    @media (min-width: 1650px) { main { padding-left: 250px; } }
+    @media (max-width: 1150px) {
+      .rail { width: 176px; padding: 26px 15px; }
+      main { padding: 28px 24px 28px 200px; }
+      .stats { gap: 10px; }
+      .card { padding: 17px; }
+      .stat-number { font-size: 30px; }
+      .risk-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 760px) {
+      .rail { position: static; width: auto; padding: 16px 20px; }
+      .rail p, .rail-bottom, nav span { display: none; }
+      .brand { font-size: 16px; }
+      .mark { width: 24px; height: 24px; gap: 3px; }
+      nav { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 12px; }
+      nav a { padding: 5px 8px; font-size: 12px; }
+      main { padding: 22px 16px; }
+      .topline { margin-bottom: 20px; }
+      .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+      .stat-number { font-size: 31px; }
+      .stages { grid-template-columns: repeat(2, 1fr); }
+      .stages .stage:last-child { grid-column: 1 / -1; }
+      .insights { grid-template-columns: 1fr; gap: 8px; }
+      .insight { padding: 10px 13px; }
+      .insight strong { display: inline-block; margin-right: 8px; font-size: 18px; }
+      .method, .checks { grid-template-columns: 1fr; }
+      .filters { gap: 12px; padding: 12px; }
+      .section-head { gap: 9px; }
+      .chart-box { overflow-x: auto; }
+      .chart-box svg { min-width: 600px; }
+      .chart-meta { font-size: 11px; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+    @media print {
+      .rail, .filters, .actions, .skip { display: none; }
+      main { padding: 0; max-width: none; }
+      body { background: white; }
+      .card { box-shadow: none; break-inside: avoid; }
+      .chart-box { overflow: visible; }
+      details { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#overview">跳至看板正文</a>
+  <aside class="rail" aria-label="页面导航">
+    <div class="brand"><div class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></div>SPTAG</div>
+    <p>ENGINEERING PROGRESS<br>Head Index Cache</p>
+    <nav>
+      <a href="#overview"><span>01</span>总体进度</a>
+      <a href="#coverage"><span>02</span>测试覆盖</a>
+      <a href="#performance"><span>03</span>性能对比</a>
+      <a href="#memory"><span>04</span>容量与内存</a>
+      <a href="#risks"><span>05</span>阻塞与风险</a>
+    </nav>
+    <div class="rail-bottom">新版验证状态<strong>代码已有本地 commit</strong><br>未 push / 更新远程 PR<br>原矩阵冻结；新验证另列</div>
+  </aside>
+  <main>
+    <section id="release-update" aria-labelledby="release-update-title" class="card">
+      <h2 id="release-update-title">新版交付进度 · 2026-11-18</h2>
+      <p>指定 base 上的新版测试交付已完成，但产品验收仍有阻塞；下方 143 / 144 图表仍是冻结的历史矩阵，不是新版完成率。</p>
+      <svg viewBox="0 0 960 94" width="100%" role="img" aria-label="Slides、编译、专项测试通过，117个正式矩阵席位完成；兼容性仍有失败，PR仅本地草稿">
+        <path d="M75 41H885" stroke="#dce5e2" stroke-width="4"/>
+        <g font-family="system-ui,sans-serif" text-anchor="middle" font-size="13">
+          <g fill="#e6f4ee" stroke="#11776c"><rect x="4" y="12" width="146" height="58" rx="8"/><rect x="164" y="12" width="146" height="58" rx="8"/><rect x="324" y="12" width="146" height="58" rx="8"/></g>
+          <rect x="484" y="12" width="146" height="58" rx="8" fill="#fff0ed" stroke="#b44238"/>
+          <rect x="644" y="12" width="146" height="58" rx="8" fill="#e6f4ee" stroke="#11776c"/>
+          <rect x="804" y="12" width="146" height="58" rx="8" fill="#e8eeed" stroke="#62757a"/>
+          <g fill="#172e35"><text x="77" y="36">Slides · 4 pages</text><text x="77" y="56">PPTX + PDF</text><text x="237" y="36">Build ON / OFF</text><text x="237" y="56">PASS</text><text x="397" y="36">Core + client tests</text><text x="397" y="56">96 + 19 PASS</text><text x="557" y="36">Native suites</text><text x="557" y="56">7 / 22 failed</text><text x="717" y="36">Matrix protocol</text><text x="717" y="56">117 / 117 complete</text><text x="877" y="36">Replacement PR</text><text x="877" y="56">Local draft only</text></g>
+        </g>
+      </svg>
+      <p>真实 TiKV 专项：96 cases / 9,331 assertions；CLI / Python / socket 冒烟通过。原生 base 也有失败，不能把专项通过解释为产品全绿。新版压力 smoke 保留了 TiKV 恢复遇到未知写入结果而 fail-closed 的失败记录。</p>
+      <p>本地代码：<code>bcb77b4d</code>；目标 base：<code>users/qiazh/pre-merge-tikv-bugfix</code>。不做 Bucket / DataBlockSize 调优，不自动重放未知结果的写入。</p>
+      <p>39 组三次重复完成；验证 1,323,585 条结果距离、7,242 个重开后 VID。正式席位中无非预期 API 错误，但有 3,666 次明确的容量拒绝。8/32 压力写入无进展，不能当成成功写吞吐。端口启动失败与 TiKV 恢复 smoke 失败均另行保留。</p>
+      <div class="actions"><a href="presentations/SPTAG-MultiTenant-Design.pptx">下载英文可编辑 PPTX</a><a href="presentations/SPTAG-MultiTenant-Design.pdf">打开四页 PDF</a><a href="MultiTenantReleaseValidation.md">新版完整测试报告</a><a href="presentations/SPTAG-MultiTenant-Benchmark.svg">新版性能可视化</a><a href="MultiTenantReplacementPR.md">本地 PR 说明</a></div>
+    </section>
+    <div class="topline"><span>存储引擎 / 多租户 SPANN / 容量缓存</span><span class="pill neutral">静态快照 · 2026-11-17 UTC</span></div>
+    <header id="overview">
+      <div class="eyebrow">HEAD INDEX CACHE · IMPLEMENTATION &amp; VALIDATION</div>
+      <div class="title-row"><h1>缓存已实现，对照测试尚未全绿。</h1><span class="pill warn">验收仍有阻塞</span></div>
+      <p class="lead">从“能放多少个 tenant”改为“能放多少字节”。保留整 tenant 的近似 LRU、默认 allocator，并对扩容重叠和写入前预留做容量控制。</p>
+      <div class="notice" role="note">
+        <strong>原矩阵剩下的不是一个“还在跑”的测试，而是一个已失败的 TiKV 基线 run。</strong>
+        <p>候选版本 72 个计划席位均有通过的 run；完整对照仍为 143 / 144。另有 5 次生命周期失败尝试被保留，不包含在这个计划席位通过比例中，不能据此声称整体可靠率为 99.3%。</p>
+      </div>
+      <div class="stats">
+        <div class="card"><div class="stat-label">正式 run 通过席位</div><div class="stat-number">143 <small>/ 144</small></div><progress class="amber-progress" value="143" max="144" aria-label="143个计划run通过，1个失败"></progress><p class="stat-note">1 个 TiKV 基线 API 失败 · 未重跑掩盖</p></div>
+        <div class="card"><div class="stat-label">候选版本通过席位</div><div class="stat-number">72 <small>/ 72</small></div><progress value="72" max="72" aria-label="72个候选计划席位均有通过run"></progress><p class="stat-note">容量、数据与重启检查通过；另保留 1 次退出异常</p></div>
+        <div class="card"><div class="stat-label">完整配对场景</div><div class="stat-number">23 <small>/ 24</small></div><progress class="amber-progress" value="23" max="24" aria-label="23个完整配对场景，共24个"></progress><p class="stat-note">三后端 × 两种 tenant 数 × 两种容量 × 两种负载</p></div>
+        <div class="card"><div class="stat-label">候选账本容量越界</div><div class="stat-number">0 <small>次</small></div><progress value="36" max="36" aria-label="36个候选压力run均覆盖淘汰且未越界"></progress><p class="stat-note">36 个压力 run 均触发淘汰；这不是 RSS 上限</p></div>
+      </div>
+    </header>
+
+    <section id="coverage" aria-labelledby="coverage-title">
+      <div class="section-head"><div><h2 id="coverage-title">从实现到验收</h2><p>绿色代表已验证的部分，黄色表示不能跳过的验收条件。</p></div><span class="pill neutral">原矩阵已冻结；新版验证见顶部</span></div>
+      <div class="card">
+        <div class="stages">
+          <div class="stage done"><span>STEP 01</span><strong>容量缓存实现</strong><p>字节账本、分配所有权、LRU 与安全回收</p></div>
+          <div class="stage done"><span>STEP 02</span><strong>功能正确性</strong><p>本地 / live TiKV 各 93 cases 通过</p></div>
+          <div class="stage blocked"><span>STEP 03</span><strong>E2E 对照测试</strong><p>143 / 144；最后一个基线 run 失败</p></div>
+          <div class="stage blocked"><span>STEP 04</span><strong>审计与风险归因</strong><p>通过 run 审计完成；完整矩阵审计不通过</p></div>
+          <div class="stage"><span>STEP 05</span><strong>提交与 PR</strong><p>按要求未提交、未推送、未更新 PR</p></div>
+        </div>
+        <div class="table-wrap">
+          <table class="matrix">
+            <caption class="muted" style="text-align:left;padding-bottom:10px">每个格子包含 baseline / candidate 各 3 次；点击可跳转并筛选性能图。</caption>
+            <thead><tr><th rowspan="2" scope="col">后端</th><th colspan="4" scope="colgroup">32 tenants</th><th colspan="4" scope="colgroup">128 tenants</th></tr><tr><th scope="col">全驻留·只读</th><th scope="col">全驻留·混合</th><th scope="col">压力·只读</th><th scope="col">压力·混合</th><th scope="col">全驻留·只读</th><th scope="col">全驻留·混合</th><th scope="col">压力·只读</th><th scope="col">压力·混合</th></tr></thead>
+            <tbody id="matrix-body"></tbody>
+          </table>
+        </div>
+        <div class="checks">
+          <div class="check"><span>本地功能测试</span><strong>93 cases · 6,370 assertions</strong></div>
+          <div class="check"><span>Live TiKV 功能测试</span><strong>93 cases · 9,313 assertions</strong></div>
+          <div class="check"><span>Python SDK / 生产 socket smoke</span><strong>8 tests / 通过</strong></div>
+          <div class="check"><span>Native OFF build 与 SDK 保存 / 加载</span><strong>通过</strong></div>
+          <div class="check"><span>已跨重启核验的 ACK inserts</span><strong>135,446</strong></div>
+          <div class="check"><span>准确性查询 / 返回距离检查</span><strong>192,000 / 960,000</strong></div>
+          <div class="check"><span>计时样本距离检查 / 二进制哈希</span><strong>224,920 / 已验证</strong></div>
+          <div class="check"><span>选定 native regression suites</span><strong class="unresolved">5 cases 在新旧版均失败</strong></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="performance" aria-labelledby="performance-title">
+      <div class="section-head"><div><h2 id="performance-title">性能，不只看完成率</h2><p>完整组为各 3 次通过 run 的中位数；失败的 TiKV 基线组不会被绘成完整对比。</p></div><div class="legend"><span><b class="base-dot"></b>Baseline · 改造前</span><span><b class="new-dot"></b>Candidate · 容量缓存</span></div></div>
+      <div class="filters" aria-label="图表筛选">
+        <div class="field"><span id="regime-label">容量场景</span><div class="segmented" role="group" aria-labelledby="regime-label"><button type="button" data-regime="resident" aria-pressed="true">全驻留 · 32 GiB</button><button type="button" data-regime="pressure" aria-pressed="false">容量压力</button></div></div>
+        <div class="field"><label for="workload">负载</label><select id="workload"><option value="mixed">混合 · 90% 读 / 10% 写</option><option value="search">只读 Search</option></select></div>
+        <div class="field"><label for="backend">后端</label><select id="backend"><option value="all">全部后端</option><option value="ROCKSDBIO">RocksDB</option><option value="FILEIO">FILEIO</option><option value="TIKVIO">TiKV</option></select></div>
+        <div class="field"><label for="metric">性能指标</label><select id="metric"><option value="throughput">成功吞吐量 ↑</option><option value="p99">P99 延迟 ↓</option></select></div>
+      </div>
+      <div class="card">
+        <div class="chart-title" id="perf-chart-title">成功吞吐量</div>
+        <p class="chart-meta" id="comparison-note" aria-live="polite"></p>
+        <div class="chart-box" id="performance-chart"></div>
+        <div class="insights">
+          <div class="insight"><strong style="color:var(--red)">−6.7%</strong><span>FILEIO · 32 tenants · 全驻留混合吞吐</span></div>
+          <div class="insight"><strong style="color:var(--red)">−11.8%</strong><span>TiKV · 128 tenants · 全驻留混合吞吐</span></div>
+          <div class="insight"><strong style="color:var(--teal)">+15.2%</strong><span>TiKV · 32 tenants · 全驻留混合吞吐</span></div>
+        </div>
+        <p class="fine">没有隐藏回退，也没有证明其原因。共享 VM、5 秒预热 + 8 秒计时，不能把短测中位数变化直接当成统计显著的收益或归因结论。</p>
+      </div>
+      <details>
+        <summary>查看当前筛选的数值、P99、预算与拒绝率</summary>
+        <div class="details-body table-wrap"><table><thead><tr><th scope="col">配置</th><th scope="col">基线成功 ops/s</th><th scope="col">候选成功 ops/s</th><th scope="col">候选 P99 ms</th><th scope="col">Head 预算 MiB</th><th scope="col">候选写入拒绝/s</th><th scope="col">基线 / 候选 repeats</th></tr></thead><tbody id="metrics-body"></tbody></table></div>
+      </details>
+    </section>
+
+    <section id="memory" aria-labelledby="memory-title">
+      <div class="section-head"><div><h2 id="memory-title">容量账本 ≠ 进程物理内存</h2><p>内存图跟随上方容量、负载和后端筛选；RSS 高水位包含 preload / warmup，不含后续重启验证。</p></div><span class="pill warn">不能宣称 RSS 被严格限额</span></div>
+      <div class="card">
+        <div class="chart-title" id="rss-chart-title">Server high-water RSS · MiB</div>
+        <p class="chart-meta" id="memory-note"></p>
+        <div class="chart-box" id="memory-chart"></div>
+        <div class="insights">
+          <div class="insight"><strong>32 GiB</strong><span>默认 head 容量；可配置，默认无 tenant 数量限制</span></div>
+          <div class="insight"><strong>201–598 MiB</strong><span>本次压力预算；已分配 + 已预留均未越界</span></div>
+          <div class="insight"><strong style="color:var(--amber)">5 / 6 组</strong><span>只读压力样本中，候选 RSS 比基线更高</span></div>
+        </div>
+        <p class="fine">账本包括已纳入追踪的 index / auxiliary allocations 及新旧 buffer 重叠。不含 query scratch、backend cache / memtable、远端 TiKV 内存等。allocator retention 与碎片没有单独测量，不能用 RSS − head 字节数倒推出 scratch。</p>
+        <details><summary>旧 buffer 释放后，容量何时可被其他 tenant 使用？</summary><div class="details-body">实际 backing 释放后，同步更新 tenant / 全局 allocated 元数据，并通知等待者。若仍有进行中的写前 preparation，它可以将这部分转回显式 reserved headroom，待最后一个 owner 结束再全局归还；没有活跃 preparation 时立即归还。并非实现一个新的 arena / slab / page pool。</div></details>
+      </div>
+    </section>
+
+    <section id="risks" aria-labelledby="risks-title">
+      <div class="section-head"><div><h2 id="risks-title">未解决的问题，单独摆出来</h2><p>实现完成，不代表可以忽略失败、回退或不完整对照。</p></div><span class="pill bad">不满足“全部通过”</span></div>
+      <div class="risk-grid">
+        <article class="card"><span class="pill bad">原正式矩阵仍阻塞</span><h3>TiKV128 压力混合 · 基线 r2</h3><div class="big-alert">94,642 <span style="font-size:13px;font-weight:450">API failures</span></div><p>已定位失败链：24 个 region 同时 split，CAS 出现 EpochNotMatch / stale command；批量读仅约 10–11 ms 就耗尽 4 次重试，写入失败随后触发整节点 fencing。多数 API failures 是后续快速拒绝，不是独立的 TiKV RPC 故障。</p><p style="margin-top:10px"><strong>隔离候选已修复恢复逻辑</strong>：有界退避、split / leader hints、旧响应保护及写入前就绪检查。19 个客户端回归 case 通过；真实并发测试 region 从 5 增至 55，31,857 次批量读 + 36,460 次 CAS 零错误；93 个 tenant / backend case 通过。写入 stale command 仍按结果不确定处理，绝不盲目重放。</p><p style="margin-top:10px"><strong>原 run 的 1,198 个 ACK 未完成重启核验</strong>，不计入已验证总数。原矩阵未重跑，仍为 143/144；新增验证不是修复后性能数据。</p></article>
+        <article class="card"><span class="pill warn">生命周期仍有不确定性</span><h3>5 次额外失败尝试</h3><div class="stat-number">4 <small>baseline</small> + 1 <small>candidate</small></div><p>包括 socket / SDK teardown 异常、基线 SIGSEGV，以及候选最终退出异常。候选重放和基线诊断都曾退出 0，但没有捕获出根因，不能称为“已经修复”。</p></article>
+        <article class="card"><span class="pill warn">兼容性与测量边界</span><h3>Native 仍有 5 个失败 case</h3><p>在单独构建的 pre-cache control 与 candidate 上，选定 native suite 都是 6 cases 通过、5 cases 失败；不能报告为 native 全绿。</p><p style="margin-top:12px">本轮是等大小的 32 / 128 tenants 短测，不证明上千 tenant、长期混合大小 churn 或 allocator 碎片表现。</p></article>
+      </div>
+      <details><summary>展开 5 次保留的生命周期失败尝试</summary><div class="details-body table-wrap"><table><thead><tr><th scope="col">Run</th><th scope="col">阶段 / 证据</th></tr></thead><tbody>
+        <tr><td>RocksDB128 pressure mixed r2 · baseline</td><td>计时后 shutdown 出现 Boost socket exception</td></tr>
+        <tr><td>FILEIO128 pressure mixed r2 · baseline</td><td>重启 / 删除断言通过后，native SDK destructor abort</td></tr>
+        <tr><td>TiKV32 resident mixed r2 · candidate</td><td>1,353 ACK + 32 VID probes 通过后，最终 server 非零退出；原始退出码未记录</td></tr>
+        <tr><td>TiKV128 pressure mixed r0 · baseline</td><td>client 成功、1,949 ACK 后，首次 shutdown SIGSEGV (-11)，未进入重启核验</td></tr>
+        <tr><td>TiKV128 pressure mixed r1 · baseline</td><td>client 成功、2,076 ACK 后，首次 shutdown SIGSEGV (-11)，未进入重启核验</td></tr>
+      </tbody></table><p class="fine">这些尝试未计入通过 run 的中位数。后续 client harness 在所有响应、断言和结果写完后使用 OS-level exit，绕过 native destructor；生产 SDK / runtime 未改动。测量不代表 teardown 可靠性已获认证。</p></div></details>
+    </section>
+
+    <section aria-labelledby="method-title">
+      <div class="section-head"><div><h2 id="method-title">读图说明与证据</h2><p>页面内嵌审计后的静态数据，无 CDN、无外部请求，可直接离线打开。</p></div><div class="actions"><a class="button" href="HeadIndexCacheDesign.md">完整设计与测试报告 ↗</a><button type="button" class="button" id="download-data">下载看板原始数据 JSON</button></div></div>
+      <div class="card method">
+        <div><h3>相同数字，不同容量语义</h3><p>旧版按 snapshot bytes，新版按分配容量 / 预留。压力组取候选全驻留 footprint 的一半，因此压力吞吐不能被当成“相同真实 RAM 下的纯回退”。32-tenant 压力组没有成功的计时写入。</p></div>
+        <div><h3>固定的配对测试方法</h3><p>SIFT1M · UInt8 128D · 两层 · 20% heads。16 clients / 16 service workers / 2 socket workers；三次重复 AB / BA / AB。混合负载的写入只落在偶数 tenant slot，非全 tenant 均匀写入。</p></div>
+        <div><h3>来源与审计状态</h3><p><code>head-cache-performance/partial-results.csv</code> 与 <code>partial-audit.json</code>。143 个接受 run 的审计通过；<code>results.json: complete=false</code>，严格完整矩阵审计仍拒绝通过。</p></div>
+      </div>
+    </section>
+    <noscript><div class="notice" style="margin-top:20px">图表与筛选需要浏览器启用 JavaScript；上方静态状态、风险与设计文档仍可阅读。页面不需要网络连接。</div></noscript>
+    <footer class="footer"><span>静态测量快照 · 不自动更新 · 不等同于当前实时任务状态</span><span>主工作区源码未被覆盖；仅新增本网页并已同步设计报告。</span></footer>
+  </main>
+  <script type="application/json" id="dashboard-data">
+{
+  "snapshot": "2026-11-17",
+  "source": ["head-cache-performance/partial-results.csv", "head-cache-performance/partial-audit.json"],
+  "audit": {"complete_matrix":false,"expected_runs":144,"accepted_runs":143,"candidate_runs":72,"baseline_runs":71,"completed_matched_cases":23,"attempted_cases":24,"mixed_runs":71,"acknowledged_inserts":135446,"sampled_distance_checks":224920,"accuracy_searches":192000,"accuracy_distance_checks":960000,"pressure_rejections":2003,"fatal_api_errors":94642,"unverified_acknowledged_inserts":1198,"retained_lifecycle_failures":5},
+  "caseColumns": ["backend","tenants","regime","workload","capacityBytes","baselineRepeats","candidateRepeats","matchedComplete","baseline","candidate"],
+  "metricColumns": ["successful_ops_per_s","p99_ms","peak_rss_kib","pressure_rejections_per_s","insert_vectors_per_s"],
+  "cases": [
+    ["ROCKSDBIO",32,"resident","search",34359738368,3,3,true,[4764.875,5.588213913142681,2085252.0,0.0,0.0],[5109.5,5.227418150752783,2225208.0,0.0,0.0]],
+    ["ROCKSDBIO",32,"resident","mixed",34359738368,3,3,true,[4612.5,5.865046754479408,2152792.0,0.0,461.375],[4831.875,5.576461087912321,2292808.0,0.0,483.25]],
+    ["ROCKSDBIO",32,"pressure","search",210752699,3,3,true,[4768.875,5.616449750959873,2085284.0,0.0,0.0],[225.375,188.20521468296647,1952840.0,0.0,0.0]],
+    ["ROCKSDBIO",32,"pressure","mixed",210752699,3,3,true,[4559.875,5.889904219657183,2153964.0,0.0,456.0],[225.5,137.35180022194982,1964556.0,24.875,0.0]],
+    ["ROCKSDBIO",128,"resident","search",34359738368,3,3,true,[6095.75,4.469991195946932,3864532.0,0.0,0.0],[6203.375,4.3594855815172195,4179504.0,0.0,0.0]],
+    ["ROCKSDBIO",128,"resident","mixed",34359738368,3,3,true,[5717.875,4.817433655261993,3968364.0,0.0,571.5],[5756.625,4.7400109469890594,4281764.0,0.0,575.5]],
+    ["ROCKSDBIO",128,"pressure","search",627045099,3,3,true,[6105.375,4.472237080335617,3864920.0,0.0,0.0],[360.25,57.046165224164724,4623040.0,0.0,0.0]],
+    ["ROCKSDBIO",128,"pressure","mixed",627045099,3,3,true,[5677.0,4.851343110203743,3968940.0,0.0,567.625],[519.75,74.90588165819645,3803172.0,0.0,51.75]],
+    ["FILEIO",32,"resident","search",34359738368,3,3,true,[2215.125,13.474403880536556,895856.0,0.0,0.0],[2231.0,13.142512645572424,1030644.0,0.0,0.0]],
+    ["FILEIO",32,"resident","mixed",34359738368,3,3,true,[1902.125,53.17066330462694,973536.0,0.0,189.875],[1775.5,57.818647008389235,1107892.0,0.0,177.25]],
+    ["FILEIO",32,"pressure","search",210784484,3,3,true,[2205.375,14.209765940904617,895888.0,0.0,0.0],[239.0,133.06935038417578,1220224.0,0.0,0.0]],
+    ["FILEIO",32,"pressure","mixed",210784484,3,3,true,[1875.5,55.005535017699,972920.0,0.0,187.125],[273.125,116.87289783731103,1284972.0,30.25,0.0]],
+    ["FILEIO",128,"resident","search",34359738368,3,3,true,[2342.25,8.287921082228422,2713328.0,0.0,0.0],[2348.375,8.21960298344493,3010772.0,0.0,0.0]],
+    ["FILEIO",128,"resident","mixed",34359738368,3,3,true,[2042.625,49.045486841350794,2726056.0,0.0,204.0],[2049.125,49.25187584012747,3026864.0,0.0,204.625]],
+    ["FILEIO",128,"pressure","search",627060680,3,3,true,[2346.375,8.24932474642992,2713044.0,0.0,0.0],[357.875,55.354079231619835,3626488.0,0.0,0.0]],
+    ["FILEIO",128,"pressure","mixed",627060680,3,3,true,[2038.625,48.57139103114605,2726056.0,0.0,202.875],[512.875,69.64126182720065,3278192.0,0.0,51.125]],
+    ["TIKVIO",32,"resident","search",34359738368,3,3,true,[2616.5,8.933387231081724,936496.0,0.0,0.0],[2728.25,8.418133947998285,1077096.0,0.0,0.0]],
+    ["TIKVIO",32,"resident","mixed",34359738368,3,3,true,[1859.125,30.760284047573805,1007772.0,0.0,185.625],[2142.5,24.10043915733695,1147528.0,0.0,214.0]],
+    ["TIKVIO",32,"pressure","search",210747194,3,3,true,[2649.375,8.82692076265812,937336.0,0.0,0.0],[218.5,146.05593495070934,1380640.0,0.0,0.0]],
+    ["TIKVIO",32,"pressure","mixed",210747194,3,3,true,[2220.125,20.989804062992334,1007540.0,0.0,221.75],[199.875,149.5859087444842,1412432.0,22.375,0.0]],
+    ["TIKVIO",128,"resident","search",34359738368,3,3,true,[3031.375,7.545815780758858,2764820.0,0.0,0.0],[3030.0,7.600576151162386,3080908.0,0.0,0.0]],
+    ["TIKVIO",128,"resident","mixed",34359738368,3,3,true,[2366.375,19.330934155732393,2790816.0,0.0,236.25],[2086.25,25.701601058244705,3101484.0,0.0,208.125]],
+    ["TIKVIO",128,"pressure","search",627152951,3,3,true,[2945.0,7.797104772180319,2764228.0,0.0,0.0],[318.375,145.1015151105821,3480232.0,0.0,0.0]],
+    ["TIKVIO",128,"pressure","mixed",627152951,2,3,false,[2394.6875,24.89691018126905,2782812.0,0.0,239.3125],[442.125,97.4072520621121,2957940.0,0.0,43.875]]
+  ]
+}
+  </script>
+  <script>
+    "use strict";
+    const snapshot = JSON.parse(document.getElementById("dashboard-data").textContent);
+    const names = { ROCKSDBIO: "RocksDB", FILEIO: "FILEIO", TIKVIO: "TiKV" };
+    const cases = snapshot.cases.map(row => Object.fromEntries(snapshot.caseColumns.map((key, index) => [key, row[index]])));
+    const state = { regime: "resident", workload: "mixed", backend: "all", metric: "throughput" };
+    const format = (value, digits = 1) => value.toLocaleString("en-US", { minimumFractionDigits: digits, maximumFractionDigits: digits });
+    const escape = value => String(value).replace(/[&<>"']/g, char => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[char]));
+    const element = id => document.getElementById(id);
+    const selected = () => cases.filter(row => row.regime === state.regime && row.workload === state.workload && (state.backend === "all" || row.backend === state.backend));
+    const label = row => `${names[row.backend]} · ${row.tenants}`;
+
+    function comparisonChart(rows, metric, title) {
+      const rss = metric === "rss";
+      const index = rss ? 2 : metric === "p99" ? 1 : 0;
+      const value = (row, version) => row[version][index] / (rss ? 1024 : 1);
+      const max = Math.max(...rows.flatMap(row => row.matchedComplete ? [value(row, "baseline"), value(row, "candidate")] : [value(row, "candidate")])) * 1.08;
+      const width = 950, left = 145, plot = 595, top = 40, step = 83;
+      const height = top + rows.length * step + 18;
+      const parts = [`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${height}" role="img" aria-label="${escape(title)}"><title>${escape(title)}。所有柱形从零开始；不完整的基线不绘制数值柱。</title>`];
+      for (let tick = 0; tick <= 4; tick++) {
+        const x = left + plot * tick / 4;
+        parts.push(`<line x1="${x}" y1="29" x2="${x}" y2="${height - 20}" stroke="#e4ece7"/><text x="${x}" y="17" text-anchor="middle" fill="#72847e" font-size="11">${format(max * tick / 4, max < 200 ? 1 : 0)}</text>`);
+      }
+      rows.forEach((row, i) => {
+        const y = top + i * step;
+        parts.push(`<text x="0" y="${y + 22}" fill="#243f40" font-weight="650" font-size="13">${escape(label(row))}</text><text x="0" y="${y + 41}" fill="#7b8d85" font-size="10">${row.matchedComplete ? "各 3 次中位数" : "基线 2 / 3 · 配对不完整"}</text>`);
+        ["baseline", "candidate"].forEach((version, versionIndex) => {
+          const barY = y + versionIndex * 24;
+          if (version === "baseline" && !row.matchedComplete) {
+            parts.push(`<text class="incomplete-baseline" x="${left + 5}" y="${barY + 13}" fill="#a45b0b" font-size="11">基线失败 · 仅 2 / 3 次有效，不作完整比较</text>`);
+            return;
+          }
+          const number = value(row, version);
+          const barWidth = number / max * plot;
+          parts.push(`<rect class="${version}-bar" x="${left}" y="${barY}" width="${barWidth}" height="16" rx="3" fill="${version === "baseline" ? "#8497a4" : "#11776c"}"><title>${escape(label(row))} ${version}: ${number}</title></rect><text x="${left + barWidth + 7}" y="${barY + 12}" fill="#334d48" font-size="11">${format(number, index === 1 ? 2 : 1)}</text>`);
+        });
+        if (row.matchedComplete && (rss || state.regime === "resident")) {
+          const delta = (value(row, "candidate") / value(row, "baseline") - 1) * 100;
+          const improvement = (rss || index === 1) ? delta < 0 : delta > 0;
+          const signed = `${delta >= 0 ? "+" : ""}${format(delta, Math.abs(delta) < .1 ? 2 : 1)}%`;
+          parts.push(`<text x="949" y="${y + 24}" text-anchor="end" fill="${improvement ? "#11776c" : "#b44238"}" font-size="13" font-weight="700">${signed}</text>`);
+        } else {
+          parts.push(`<text x="949" y="${y + 24}" text-anchor="end" fill="#8f6f3a" font-size="11">${row.matchedComplete ? "容量语义不同" : "未完整配对"}</text>`);
+        }
+      });
+      parts.push("</svg>");
+      return parts.join("");
+    }
+
+    function render() {
+      const rows = selected();
+      const pressure = state.regime === "pressure";
+      const throughput = state.metric === "throughput";
+      const title = throughput ? (state.workload === "search" ? "Search QPS · 越高越好" : "成功 ops/s · 越高越好") : "P99 延迟 · ms · 越低越好";
+      element("perf-chart-title").textContent = title;
+      element("comparison-note").textContent = pressure
+        ? "压力模式：旧版按 snapshot bytes，新版按 allocation + reservation。相同预算不等于相同真实 RAM；不显示纯开销变化百分比。"
+        : "全驻留模式：两版均设 32 GiB；柱形为通过 run 的中位数。右侧百分比 = candidate 相对 baseline 的变化。";
+      element("performance-chart").innerHTML = comparisonChart(rows, state.metric, title);
+      element("memory-chart").innerHTML = comparisonChart(rows, "rss", "Server high-water RSS · MiB · 非 head 容量");
+      element("memory-note").textContent = `${pressure ? "容量压力" : "全驻留"} / ${state.workload === "search" ? "只读" : "混合"}。这是 server 进程 RSS，不是已计费 head 字节数；百分比仅表示 RSS 观测变化。`;
+      element("metrics-body").innerHTML = rows.map(row => `<tr><td>${escape(label(row))}</td><td>${row.matchedComplete ? format(row.baseline[0]) : '<span class="muted">未完成（2/3）</span>'}</td><td>${format(row.candidate[0])}</td><td>${format(row.candidate[1], 2)}</td><td>${format(row.capacityBytes / 1048576)}</td><td>${format(row.candidate[3], 3)}</td><td>${row.baselineRepeats} / ${row.candidateRepeats}${row.matchedComplete ? "" : " · 基线失败"}</td></tr>`).join("");
+      document.querySelectorAll("[data-regime]").forEach(button => button.setAttribute("aria-pressed", String(button.dataset.regime === state.regime)));
+    }
+
+    element("matrix-body").innerHTML = Object.keys(names).map(backend => {
+      const cells = cases.filter(row => row.backend === backend).map(row => {
+        const count = row.baselineRepeats + row.candidateRepeats;
+        const description = `${names[backend]} ${row.tenants} tenants ${row.regime === "resident" ? "全驻留" : "压力"} ${row.workload === "search" ? "只读" : "混合"}：${count}/6 个正式run通过`;
+        return `<td><a class="matrix-link" href="#performance" data-backend="${backend}" data-case-regime="${row.regime}" data-workload="${row.workload}" aria-label="${escape(description)}"><span class="cell${row.matchedComplete ? "" : " blocked"}">${count} / 6<small>${row.matchedComplete ? "通过" : "基线 API 失败"}</small></span></a></td>`;
+      }).join("");
+      return `<tr><th scope="row">${names[backend]}</th>${cells}</tr>`;
+    }).join("");
+    document.querySelectorAll("[data-regime]").forEach(button => button.addEventListener("click", () => { state.regime = button.dataset.regime; render(); }));
+    ["workload", "backend", "metric"].forEach(key => element(key).addEventListener("change", event => { state[key] = event.target.value; render(); }));
+    document.querySelectorAll(".matrix-link").forEach(link => link.addEventListener("click", () => {
+      state.regime = link.dataset.caseRegime;
+      state.workload = link.dataset.workload;
+      state.backend = link.dataset.backend;
+      element("workload").value = state.workload;
+      element("backend").value = state.backend;
+      render();
+    }));
+    element("download-data").addEventListener("click", () => {
+      const url = URL.createObjectURL(new Blob([JSON.stringify(snapshot, null, 2)], { type: "application/json" }));
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = "head-cache-progress-2026-11-17.json";
+      link.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    });
+    render();
+  </script>
+</body>
+</html>

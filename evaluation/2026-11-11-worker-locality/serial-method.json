@@ -1,0 +1,27 @@
+{
+  "cases": [
+    [
+      "serial1-tls",
+      1,
+      "0-15",
+      ""
+    ],
+    [
+      "serial16-tls",
+      16,
+      "0-15",
+      ""
+    ],
+    [
+      "serial16-pool-both-cpu2",
+      16,
+      "0-1,3-15",
+      "both"
+    ]
+  ],
+  "repetitions": 3,
+  "warmup_s": 5,
+  "measurement_s": 8,
+  "binary_sha256": "b2e3cc3e9f2c5674db9e697d4dc536a49677f70571e310feabb7757f8df99b58",
+  "transport": "None. Caller posts one Manager::Search to an in-process boost::asio::thread_pool and synchronously waits on its future. C1 throughout."
+}

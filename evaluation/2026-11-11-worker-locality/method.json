@@ -1,0 +1,52 @@
+{
+  "cases": [
+    [
+      "inproc-wide",
+      0,
+      "0-15"
+    ],
+    [
+      "rpc1-wide",
+      1,
+      "0-15"
+    ],
+    [
+      "rpc16-wide",
+      16,
+      "0-15"
+    ],
+    [
+      "inproc-cpu2",
+      0,
+      "2"
+    ],
+    [
+      "rpc1-cpu2",
+      1,
+      "2"
+    ],
+    [
+      "rpc16-cpu2",
+      16,
+      "2"
+    ],
+    [
+      "rpc1-l3",
+      1,
+      "0-7"
+    ],
+    [
+      "rpc16-l3",
+      16,
+      "0-7"
+    ]
+  ],
+  "repetitions": 3,
+  "warmup_s": 5,
+  "measurement_s": 8,
+  "binaries": {
+    "server": "006d1c395be58b9e6b3df16dfe1d7890bae772d108ed5fad05e9b03375f435f8",
+    "driver": "89020f41324d11b8f3d226de6fcbc77af38a57b3078d5f4cbc933d6b3a36506e"
+  },
+  "source_changes": "Prior diagnostic timestamps plus removal of unsafe endpoint debug logging in copied Connection.cpp"
+}

@@ -1,0 +1,11 @@
+{
+  "all_graph_idmap_versionmap_hashes_identical": true,
+  "all_posting_manifests_identical": true,
+  "local_version_maps": true,
+  "matches_latest_shared_logical_postings": true,
+  "native_shared_db_flag": "ShareDB=true shares the native private keyspace across posting layers; not tenant backend",
+  "no_ann_rebuild": true,
+  "posting_bytes": 1204667982,
+  "posting_count": 240479,
+  "source_unchanged": true
+}

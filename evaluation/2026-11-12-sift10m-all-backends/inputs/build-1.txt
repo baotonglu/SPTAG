@@ -1,0 +1,1 @@
+tenant-000 /datadisk/sptag-backends-bdc176fc/sift10m-all-20261112/sift-first-10m.u8bin 10000000

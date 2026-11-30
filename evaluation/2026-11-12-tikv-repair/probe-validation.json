@@ -1,0 +1,652 @@
+{
+  "strict-pool-probe": {
+    "argv": [
+      "nice",
+      "-n",
+      "10",
+      "taskset",
+      "-c",
+      "0-15",
+      "/home/baotonglu/SPTAG/evaluation/2026-11-12-tikv-repair/probe-routing-pool",
+      "run10k",
+      "direct",
+      "/datadisk/sptag-backends-bdc176fc/sift10m-all-20261112/frozen-tikv-1",
+      "/datadisk/sptag-backends-bdc176fc/sift10m-all-20261112/queries-10000.u8bin",
+      "/datadisk/sptag-backends-bdc176fc/tikv-repair-strict-pool-probe",
+      "tikv",
+      "127.0.0.1:35391",
+      "sptag/sift10m-all-20261112/"
+    ],
+    "binary_sha256": "f4102e5292f5ba09d2647ca88d67001ded566b4dba1c3a7d5a49d02592bcc45d",
+    "started": 1794505429.942083,
+    "source_sha256": "7639dc255132df2fb21ca4b02e83c94d7dc4d622cd6ae9a61b68b1f9aa3bc2a3",
+    "read_only_retained_probe": true,
+    "retained_identity_path": "/datadisk/sptag-backends-bdc176fc/tikv-repair-unchanged-budget-v2/namespace-identity",
+    "returncode": 1,
+    "ended": 1794505592.2067864,
+    "output": "/datadisk/sptag-backends-bdc176fc/tikv-repair-strict-pool-probe",
+    "removed_task_created_local_copies": [
+      "/datadisk/sptag-backends-bdc176fc/tikv-repair-strict-pool-probe/direct-state",
+      "/datadisk/sptag-backends-bdc176fc/tikv-repair-strict-pool-probe/index-3"
+    ],
+    "failed_batches": 58,
+    "failure_details": [
+      {
+        "keys": 64,
+        "pending": 5,
+        "attempts": 1,
+        "transport": 5,
+        "last_grpc": 4,
+        "region": 0,
+        "invalid": 0,
+        "elapsed_us": 51014
+      },
+      {
+        "keys": 64,
+        "pending": 5,
+        "attempts": 1,
+        "transport": 3,
+        "last_grpc": 4,
+        "region": 0,
+        "invalid": 0,
+        "elapsed_us": 53240
+      },
+      {
+        "keys": 64,
+        "pending": 2,
+        "attempts": 1,
+        "transport": 1,
+        "last_grpc": 4,
+        "region": 0,
+        "invalid": 0,
+        "elapsed_us": 52947
+      },
+      {
+        "keys": 64,
+        "pending": 1,
+        "attempts": 1,
+        "transport": 1,
+        "last_grpc": 4,
+        "region": 0,
+        "invalid": 0,
+        "elapsed_us": 52710
+      },
+      {
+        "keys": 64,
+        "pending": 2,
+        "attempts": 1,
+        "transport": 2,
+        "last_grpc": 4,
+        "region": 0,
+        "invalid": 0,
+        "elapsed_us": 50847
+      },
+      {
+        "keys": 64,
+        "pending": 41,
+        "attempts": 1,
+        "transport": 16,
+        "last_grpc": 4,
+        "region": 0,
+        "invalid": 0,
+        "elapsed_us": 50870
+      },
+      {
+        "keys": 64,
+        "pending": 49,
+        "attempts": 1,
+        "transport": 16,
+        "last_grpc": 4,
+        "region": 0,
+        "invalid": 0,
+        "elapsed_us": 51265
+      },
+      {
+        "keys": 64,
+        "pending": 38,
+        "attempts": 1,
+        "transport": 16,
+        "last_grpc": 4,
+        "region": 0,
+        "invalid": 0,
+        "elapsed_us": 51331
+      },
+      {
+        "keys": 64,
+        "pending": 45,
+        "attempts": 1,
+        "transport": 16,
+        "last_grpc": 4,
+        "region": 0,
+        "invalid": 0,
+        "elapsed_us": 51994
+      },
+      {
+        "keys": 64,
+        "pending": 40,
+        "attempts": 1,
+        "transport": 16,
+        "last_grpc": 4,
+        "region": 0,
+        "invalid": 0,
+        "elapsed_us": 50985
+      },
+      {
+        "keys": 64,
+        "pending": 27,
+        "attempts": 1,
+        "transport": 16,
+        "last_grpc": 4,
+        "region": 0,
+        "invalid": 0,
+        "elapsed_us": 51306
+      },
+      {
+        "keys": 64,
+        "pending": 25,
+        "attempts": 1,
+        "transport": 15,
+        "last_grpc": 4,
+        "region": 0,
+        "invalid": 0,
+        "elapsed_us": 51796
+      },
+      {
+        "keys": 64,
+        "pending": 36,
+        "attempts": 1,
+        "transport": 16,
+        "last_grpc": 4,
+        "region": 0,
+        "invalid": 0,
+        "elapsed_us": 51528
+      },
+      {
+        "keys": 64,
+        "pending": 51,
+        "attempts": 1,
+        "transport": 15,
+        "last_grpc": 4,
+        "region": 0,
+        "invalid": 0,
+        "elapsed_us": 51631
+      },
+      {
+        "keys": 64,
+        "pending": 27,
+        "attempts": 1,
+        "transport": 15,
+        "last_grpc": 4,
+        "region": 0,
+        "invalid": 0,
+        "elapsed_us": 51491
+      },
+      {
+        "keys": 64,
+        "pending": 34,
+        "attempts": 1,
+        "transport": 16,
+        "last_grpc": 4,
+        "region": 0,
+        "invalid": 0,
+        "elapsed_us": 51674
+      },
+      {
+        "keys": 64,
+        "pending": 27,
+        "attempts": 1,
+        "transport": 15,
+        "last_grpc": 4,
+        "region": 0,
+        "invalid": 0,
+        "elapsed_us": 51318
+      },
+      {
+        "keys": 64,
+        "pending": 33,
+        "attempts": 1,
+        "transport": 16,
+        "last_grpc": 4,
+        "region": 0,
+        "invalid": 0,
+        "elapsed_us": 50967
+      },
+      {
+        "keys": 64,
+        "pending": 32,
+        "attempts": 1,
+        "transport": 16,
+        "last_grpc": 4,
+        "region": 0,
+        "invalid": 0,
+        "elapsed_us": 50952
+      },
+      {
+        "keys": 64,
+        "pending": 32,
+        "attempts": 1,
+        "transport": 16,
+        "last_grpc": 4,
+        "region": 0,
+        "invalid": 0,
+        "elapsed_us": 51082
+      },
+      {
+        "keys": 64,
+        "pending": 2,
+        "attempts": 1,
+        "transport": 2,
+        "last_grpc": 4,
+        "region": 0,
+        "invalid": 0,
+        "elapsed_us": 50990
+      },
+      {
+        "keys": 64,
+        "pending": 2,
+        "attempts": 1,
+        "transport": 2,
+        "last_grpc": 4,
+        "region": 0,
+        "invalid": 0,
+        "elapsed_us": 51423
+      },
+      {
+        "keys": 64,
+        "pending": 1,
+        "attempts": 1,
+        "transport": 1,
+        "last_grpc": 4,
+        "region": 0,
+        "invalid": 0,
+        "elapsed_us": 51471
+      },
+      {
+        "keys": 64,
+        "pending": 1,
+        "attempts": 1,
+        "transport": 1,
+        "last_grpc": 4,
+        "region": 0,
+        "invalid": 0,
+        "elapsed_us": 51092
+      },
+      {
+        "keys": 64,
+        "pending": 1,
+        "attempts": 1,
+        "transport": 1,
+        "last_grpc": 4,
+        "region": 0,
+        "invalid": 0,
+        "elapsed_us": 50764
+      },
+      {
+        "keys": 64,
+        "pending": 1,
+        "attempts": 1,
+        "transport": 1,
+        "last_grpc": 4,
+        "region": 0,
+        "invalid": 0,
+        "elapsed_us": 51643
+      },
+      {
+        "keys": 64,
+        "pending": 4,
+        "attempts": 1,
+        "transport": 4,
+        "last_grpc": 4,
+        "region": 0,
+        "invalid": 0,
+        "elapsed_us": 51104
+      },
+      {
+        "keys": 64,
+        "pending": 7,
+        "attempts": 1,
+        "transport": 7,
+        "last_grpc": 4,
+        "region": 0,
+        "invalid": 0,
+        "elapsed_us": 51272
+      },
+      {
+        "keys": 64,
+        "pending": 8,
+        "attempts": 1,
+        "transport": 8,
+        "last_grpc": 4,
+        "region": 0,
+        "invalid": 0,
+        "elapsed_us": 51256
+      },
+      {
+        "keys": 64,
+        "pending": 9,
+        "attempts": 1,
+        "transport": 7,
+        "last_grpc": 4,
+        "region": 0,
+        "invalid": 0,
+        "elapsed_us": 51244
+      },
+      {
+        "keys": 64,
+        "pending": 6,
+        "attempts": 1,
+        "transport": 6,
+        "last_grpc": 4,
+        "region": 0,
+        "invalid": 0,
+        "elapsed_us": 51312
+      },
+      {
+        "keys": 64,
+        "pending": 11,
+        "attempts": 1,
+        "transport": 11,
+        "last_grpc": 4,
+        "region": 0,
+        "invalid": 0,
+        "elapsed_us": 50617
+      },
+      {
+        "keys": 64,
+        "pending": 10,
+        "attempts": 1,
+        "transport": 9,
+        "last_grpc": 4,
+        "region": 0,
+        "invalid": 0,
+        "elapsed_us": 50910
+      },
+      {
+        "keys": 64,
+        "pending": 7,
+        "attempts": 1,
+        "transport": 7,
+        "last_grpc": 4,
+        "region": 0,
+        "invalid": 0,
+        "elapsed_us": 51384
+      },
+      {
+        "keys": 64,
+        "pending": 8,
+        "attempts": 1,
+        "transport": 8,
+        "last_grpc": 4,
+        "region": 0,
+        "invalid": 0,
+        "elapsed_us": 51062
+      },
+      {
+        "keys": 64,
+        "pending": 5,
+        "attempts": 1,
+        "transport": 5,
+        "last_grpc": 4,
+        "region": 0,
+        "invalid": 0,
+        "elapsed_us": 51091
+      },
+      {
+        "keys": 64,
+        "pending": 6,
+        "attempts": 1,
+        "transport": 6,
+        "last_grpc": 4,
+        "region": 0,
+        "invalid": 0,
+        "elapsed_us": 50790
+      },
+      {
+        "keys": 64,
+        "pending": 6,
+        "attempts": 1,
+        "transport": 6,
+        "last_grpc": 4,
+        "region": 0,
+        "invalid": 0,
+        "elapsed_us": 51203
+      },
+      {
+        "keys": 64,
+        "pending": 3,
+        "attempts": 1,
+        "transport": 3,
+        "last_grpc": 4,
+        "region": 0,
+        "invalid": 0,
+        "elapsed_us": 51020
+      },
+      {
+        "keys": 64,
+        "pending": 3,
+        "attempts": 1,
+        "transport": 3,
+        "last_grpc": 4,
+        "region": 0,
+        "invalid": 0,
+        "elapsed_us": 51368
+      },
+      {
+        "keys": 64,
+        "pending": 5,
+        "attempts": 1,
+        "transport": 4,
+        "last_grpc": 4,
+        "region": 0,
+        "invalid": 0,
+        "elapsed_us": 51209
+      },
+      {
+        "keys": 64,
+        "pending": 6,
+        "attempts": 1,
+        "transport": 6,
+        "last_grpc": 4,
+        "region": 0,
+        "invalid": 0,
+        "elapsed_us": 50918
+      },
+      {
+        "keys": 64,
+        "pending": 8,
+        "attempts": 1,
+        "transport": 7,
+        "last_grpc": 4,
+        "region": 0,
+        "invalid": 0,
+        "elapsed_us": 51396
+      },
+      {
+        "keys": 64,
+        "pending": 6,
+        "attempts": 1,
+        "transport": 6,
+        "last_grpc": 4,
+        "region": 0,
+        "invalid": 0,
+        "elapsed_us": 51024
+      },
+      {
+        "keys": 64,
+        "pending": 8,
+        "attempts": 1,
+        "transport": 8,
+        "last_grpc": 4,
+        "region": 0,
+        "invalid": 0,
+        "elapsed_us": 50806
+      },
+      {
+        "keys": 64,
+        "pending": 6,
+        "attempts": 1,
+        "transport": 6,
+        "last_grpc": 4,
+        "region": 0,
+        "invalid": 0,
+        "elapsed_us": 51093
+      },
+      {
+        "keys": 64,
+        "pending": 6,
+        "attempts": 1,
+        "transport": 6,
+        "last_grpc": 4,
+        "region": 0,
+        "invalid": 0,
+        "elapsed_us": 51391
+      },
+      {
+        "keys": 64,
+        "pending": 5,
+        "attempts": 1,
+        "transport": 5,
+        "last_grpc": 4,
+        "region": 0,
+        "invalid": 0,
+        "elapsed_us": 51157
+      },
+      {
+        "keys": 64,
+        "pending": 3,
+        "attempts": 1,
+        "transport": 3,
+        "last_grpc": 4,
+        "region": 0,
+        "invalid": 0,
+        "elapsed_us": 50894
+      },
+      {
+        "keys": 64,
+        "pending": 3,
+        "attempts": 1,
+        "transport": 3,
+        "last_grpc": 4,
+        "region": 0,
+        "invalid": 0,
+        "elapsed_us": 51386
+      },
+      {
+        "keys": 64,
+        "pending": 3,
+        "attempts": 1,
+        "transport": 3,
+        "last_grpc": 4,
+        "region": 0,
+        "invalid": 0,
+        "elapsed_us": 50815
+      },
+      {
+        "keys": 64,
+        "pending": 7,
+        "attempts": 1,
+        "transport": 6,
+        "last_grpc": 4,
+        "region": 0,
+        "invalid": 0,
+        "elapsed_us": 51172
+      },
+      {
+        "keys": 64,
+        "pending": 6,
+        "attempts": 1,
+        "transport": 6,
+        "last_grpc": 4,
+        "region": 0,
+        "invalid": 0,
+        "elapsed_us": 51660
+      },
+      {
+        "keys": 64,
+        "pending": 7,
+        "attempts": 1,
+        "transport": 7,
+        "last_grpc": 4,
+        "region": 0,
+        "invalid": 0,
+        "elapsed_us": 51791
+      },
+      {
+        "keys": 64,
+        "pending": 1,
+        "attempts": 1,
+        "transport": 1,
+        "last_grpc": 4,
+        "region": 0,
+        "invalid": 0,
+        "elapsed_us": 51153
+      },
+      {
+        "keys": 64,
+        "pending": 3,
+        "attempts": 1,
+        "transport": 3,
+        "last_grpc": 4,
+        "region": 0,
+        "invalid": 0,
+        "elapsed_us": 50711
+      },
+      {
+        "keys": 64,
+        "pending": 2,
+        "attempts": 1,
+        "transport": 2,
+        "last_grpc": 4,
+        "region": 0,
+        "invalid": 0,
+        "elapsed_us": 50878
+      },
+      {
+        "keys": 64,
+        "pending": 3,
+        "attempts": 1,
+        "transport": 3,
+        "last_grpc": 4,
+        "region": 0,
+        "invalid": 0,
+        "elapsed_us": 51190
+      }
+    ]
+  },
+  "per-rpc-probe": {
+    "argv": [
+      "nice",
+      "-n",
+      "10",
+      "taskset",
+      "-c",
+      "0-15",
+      "/home/baotonglu/SPTAG/evaluation/2026-11-12-tikv-repair/probe-per-rpc",
+      "run10k",
+      "direct",
+      "/datadisk/sptag-backends-bdc176fc/sift10m-all-20261112/frozen-tikv-1",
+      "/datadisk/sptag-backends-bdc176fc/sift10m-all-20261112/queries-10000.u8bin",
+      "/datadisk/sptag-backends-bdc176fc/tikv-repair-per-rpc-probe",
+      "tikv",
+      "127.0.0.1:35391",
+      "sptag/sift10m-all-20261112/"
+    ],
+    "binary_sha256": "47bbe2db8ed8fcca915db0c63ce76b647af8e9bffde9e8c2f17f00015b701ecb",
+    "started": 1794505622.3658738,
+    "source_sha256": "91bfeac732cac5b51b8627c53c62bdf26e6873487128abee7eb5ce12a5203af2",
+    "read_only_retained_probe": true,
+    "retained_identity_path": "/datadisk/sptag-backends-bdc176fc/tikv-repair-unchanged-budget-v2/namespace-identity",
+    "returncode": 0,
+    "ended": 1794505825.7310166,
+    "output": "/datadisk/sptag-backends-bdc176fc/tikv-repair-per-rpc-probe",
+    "removed_task_created_local_copies": [
+      "/datadisk/sptag-backends-bdc176fc/tikv-repair-per-rpc-probe/direct-state",
+      "/datadisk/sptag-backends-bdc176fc/tikv-repair-per-rpc-probe/index-3"
+    ],
+    "failed_batches": 0,
+    "failure_details": [],
+    "verified_queries": 40000,
+    "verified_answers": 200000,
+    "exact_original_ordered_parity": true
+  }
+}

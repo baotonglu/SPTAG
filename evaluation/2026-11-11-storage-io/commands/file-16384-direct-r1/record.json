@@ -1,0 +1,26 @@
+{
+  "command": [
+    "nice",
+    "-n",
+    "10",
+    "taskset",
+    "-c",
+    "0-15",
+    "/home/baotonglu/.copilot/session-state/bdc176fc-dad0-4047-b20e-44617f35d16f/files/storage-io-20261111/attempt2/bin/storageioperf",
+    "file",
+    "/home/baotonglu/.copilot/session-state/bdc176fc-dad0-4047-b20e-44617f35d16f/files/storage-io-20261111/attempt2/file.bin",
+    "/home/baotonglu/.copilot/session-state/bdc176fc-dad0-4047-b20e-44617f35d16f/files/storage-io-20261111/attempt2/raw/file-16384-direct-r1.csv",
+    "16384",
+    "10000",
+    "20261111",
+    "direct"
+  ],
+  "elapsed_s": 1.530209912918508,
+  "returncode": 0,
+  "environment": {
+    "OMP_NUM_THREADS": "8",
+    "OPENBLAS_NUM_THREADS": "1",
+    "TENANT_PERF_CONFIG": "/home/baotonglu/.copilot/session-state/bdc176fc-dad0-4047-b20e-44617f35d16f/files/serving-multitenant-20261110/profile.ini",
+    "TENANT_PERF_CACHE_MIB": "3072"
+  }
+}

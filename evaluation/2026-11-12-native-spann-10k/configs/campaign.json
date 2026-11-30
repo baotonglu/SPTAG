@@ -1,0 +1,63 @@
+{
+  "backend_fixtures": {
+    "fileio": "/datadisk/sptag-backends-bdc176fc/native-1m-20261112/fileio",
+    "rocksdb": "/datadisk/sptag-backends-bdc176fc/native-1m-20261112/rocksdb",
+    "tikv-distributed": "/datadisk/sptag-backends-bdc176fc/native-1m-20261112/tikv-distributed"
+  },
+  "binary": "/home/baotonglu/SPTAG/evaluation/2026-11-12-native-spann-10k/nativebench",
+  "binary_sha256": "926b0cf2a23563a87248178c10834a687fe8610ce799eb0d6b00caa132cd9ca9",
+  "cpus": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+  ],
+  "environment": {
+    "OMP_NUM_THREADS": "8",
+    "OPENBLAS_NUM_THREADS": "1"
+  },
+  "nice": 10,
+  "orders": [
+    [
+      "rocksdb",
+      "fileio",
+      "tikv-distributed"
+    ],
+    [
+      "tikv-distributed",
+      "fileio",
+      "rocksdb"
+    ],
+    [
+      "fileio",
+      "rocksdb",
+      "tikv-distributed"
+    ]
+  ],
+  "passes": [
+    "warmup",
+    "measured",
+    "warmup",
+    "measured"
+  ],
+  "queries": 10000,
+  "query": "/home/baotonglu/SPTAG/evaluation/2026-11-12-native-spann-10k/inputs/queries-10000.u8bin",
+  "query_sha256": "eca755831fc9a8004e14886df48b81109a8ed3bfc6b632509c93c0460a30d552",
+  "reuse": "Same verified read-only logical fixture reused; no per-run imports or accumulated namespaces",
+  "root": "/datadisk/sptag-backends-bdc176fc/native-1m-20261112",
+  "statistics": null,
+  "threads": 16,
+  "top_k": 5
+}

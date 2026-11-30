@@ -1,0 +1,17 @@
+{
+  "command": [
+    "findmnt",
+    "-T",
+    "/home/baotonglu/.copilot/session-state/bdc176fc-dad0-4047-b20e-44617f35d16f/files/serving-multitenant-20261110/client-node",
+    "-o",
+    "TARGET,SOURCE,FSTYPE,OPTIONS"
+  ],
+  "elapsed_s": 0.0022559850476682186,
+  "returncode": 0,
+  "environment": {
+    "OMP_NUM_THREADS": "8",
+    "OPENBLAS_NUM_THREADS": "1",
+    "TENANT_PERF_CONFIG": "/home/baotonglu/.copilot/session-state/bdc176fc-dad0-4047-b20e-44617f35d16f/files/serving-multitenant-20261110/profile.ini",
+    "TENANT_PERF_CACHE_MIB": "3072"
+  }
+}

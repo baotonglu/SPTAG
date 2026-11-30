@@ -1,0 +1,7 @@
+{
+  "first4m_matches_previous_verified_input": true,
+  "https_failure": "origin certificate expired; alternative mirror404 and Azure DNS failure",
+  "pin_source": "evaluation/2026-11-05-sift10m-tikv-pool16-cq8/reproduce.py HASHES",
+  "pinned_sha256": "3f92342f582ebe3aa50751be105791e11894c4caac5b9d3321999457c56b054d",
+  "transport": "HTTP public data only; authenticity enforced by independently preexisting repository SHA256"
+}

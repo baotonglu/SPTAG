@@ -1,0 +1,17 @@
+{
+  "controller_pid": 735272,
+  "coverage": "Late start during managed1 restore; cumulative CPU/HWM/IO as of samples; final exit gap possible; initial direct attempts unavailable",
+  "early_attempt": "Initial observer produced zero samples because runtime metadata is written only after restore; it was stopped, then restarted with exact owned-descendant discovery. No extra data RPC or query was executed.",
+  "first_sample": 1794493436.0432515,
+  "interval_seconds": 5,
+  "invocation": [
+    "python3",
+    "evaluation/2026-11-12-sift10m-all-backends/capture_client.py",
+    "735272"
+  ],
+  "labels": [
+    "r0-tikv-managed-1",
+    "r0-tikv-managed-32"
+  ],
+  "ownership": "Exact controller descendant or recorded runtime PID, resolved executable and full argv checked before reading process counters"
+}

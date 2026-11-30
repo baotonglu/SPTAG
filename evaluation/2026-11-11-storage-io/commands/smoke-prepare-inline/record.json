@@ -1,0 +1,24 @@
+{
+  "command": [
+    "nice",
+    "-n",
+    "10",
+    "taskset",
+    "-c",
+    "0-15",
+    "/home/baotonglu/.copilot/session-state/bdc176fc-dad0-4047-b20e-44617f35d16f/files/storage-io-20261111/attempt2/bin/storageioperf",
+    "prepare-db",
+    "/home/baotonglu/.copilot/session-state/bdc176fc-dad0-4047-b20e-44617f35d16f/files/storage-io-20261111/attempt2/smoke/db-inline",
+    "256",
+    "32",
+    "inline"
+  ],
+  "elapsed_s": 0.10859757289290428,
+  "returncode": 0,
+  "environment": {
+    "OMP_NUM_THREADS": "8",
+    "OPENBLAS_NUM_THREADS": "1",
+    "TENANT_PERF_CONFIG": "/home/baotonglu/.copilot/session-state/bdc176fc-dad0-4047-b20e-44617f35d16f/files/serving-multitenant-20261110/profile.ini",
+    "TENANT_PERF_CACHE_MIB": "3072"
+  }
+}

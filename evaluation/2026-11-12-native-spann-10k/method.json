@@ -1,0 +1,25 @@
+{
+  "accounting": "Raw ordered VID/rank/float-distance bits and per-query latencies for every warmup/measured pass; batch client CPU/RSS and /proc/self/io, server cgroup CPU/memory/I/O/regions/compaction evidence. Client process_write_bytes includes a4KiB pass-start evidence marker written before timer; not posting maintenance. Server I/O sampled outside batch timestamps every5s.",
+  "cache": {
+    "fileio": "Native default Linux O_DIRECT+native AIO, no application data cache; original packed mapping",
+    "rocksdb": "Native default3GiB block cache, OS page cache allowed, no blobcache; buffered reads",
+    "tikv": "Native16 independent connections/8CQ, server3GiB block cache,8CPU/12GiB TiKV quota, same pinned image digests and config as shared campaign, dedicated fresh PD/TiKV cluster"
+  },
+  "comparison": "Reference direct1/managed1 are the new shared posting adapters, not original native. Historical shared cluster carried many old namespaces/regions and memory pressure; native uses fresh cluster under identical quotas. This is not a paired capacity/optimization or pure manager-overhead experiment. Intended distributed TiKV does additional remote version-map work; local diagnostic has differing effective search/recall. No32tenant-native interpretation.",
+  "environment": "CPUs0-15 and absolute nice10 checked live; OMP_NUM_THREADS8/OPENBLAS_NUM_THREADS1 read back from /proc/PID/environ. All mutable fixtures/client output/server data on /datadisk NVMe. No cache drops, host tuning, or other agent builds during timing.",
+  "errors": "All search API statuses fatal, worker exceptions rethrown, output rows validated, all native warning/error log levels fatal to runner (including TiKVVersionMap's swallowed RPC warnings); no harness retries. Native client's preexisting internal transport retries retained. Build/preparation failures disclosed.",
+  "fixture": "Frozen original published 1m-1-equal checkpoint16 and recovery; UInt8 SIFT128D squared L2, two posting layers, TopK5, C16, MaxCheck4096, posting/search page limits4. No ANN rebuild.",
+  "maintenance": "AsyncMergeInSearch=false, multi-chunk postings=false, recovery=false, no updates. FileIO's ordinary destructor rewrites its mapping/blockpool checkpoint; hashes verified unchanged. Native read APIs and status handling are otherwise untouched.",
+  "protocol": "Per process exactly warmup10000/measured10000/warmup10000/measured10000. Three independent processes per setting interleaved by configs/campaign.json: six measured passes per row. Atomic ascending query IDs,16 newly created workers, no barrier/persistent threads; timer includes creation/join, integer microseconds /1e6f, QPS=10000/float seconds; preallocated QueryResults; all native calls use SearchStats=null.",
+  "query": "Full original10000 queries, SHA256 eca755831fc9a8004e14886df48b81109a8ed3bfc6b632509c93c0460a30d552",
+  "reproduce": "build.py; cluster.py create/start; prepare.py; verify.py before; run.py; verify.py after; analyze.py; cluster.py stop; publish.py. Default fixed paths refuse existing campaign; choose fresh task-owned cluster/data/ports and archive-source/build outputs for reruns.",
+  "source_safety": "Original source DBs never opened; only files checksummed then recovery/checkpoint16 copied. Shared extraction helper opens task-owned clone and converts namespaced postings to original native RocksDBIO private keys. Native packer performs original FileIO readback. Native TiKVIO imports/reads all posting bytes exactly. All native fixture hashes unchanged by query campaign.",
+  "stability": "Bounded20min restore gate/30min process deadline. All runs require unchanged full region ID/epoch topology, no pending/running flush/compaction/immutable memtables, server writes<8MiB/s across four5s intervals; TiKV rows require12intervals and at least90s after load.",
+  "verify": "python3 evaluation/2026-11-12-native-spann-10k/analyze.py",
+  "version_policy": {
+    "fileio": "Original local in-memory sparse map",
+    "rocksdb": "Original local in-memory sparse map",
+    "tikv": "Original local map diagnostic; historical sparse-bounds defect reduces recall; not equivalent work",
+    "tikv-distributed": "Original intended distributed TiKVVersionMap, no local version cache. Exact frozen maps imported as two dense1M-key domains; actual live versions preserved (0xff), absent entries0xfe, global count1M/layer. Every2M version/deletion key plus count read back before and after timing. Uses same single posting namespace as diagnostic."
+  }
+}

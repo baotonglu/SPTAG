@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>一条 posting 的两种 FILEIO 布局</title>
+<style>
+body{max-width:900px;margin:2em auto;padding:0 1em;color:#173737;font:16px/1.6 system-ui,sans-serif;background:#f6f8f6}
+section{padding:1em;background:white;border:1px solid #cad7d2;border-radius:8px;margin:.8em 0}
+h2{font-size:1.1em;margin:0}button{font:inherit;margin-right:.5em} .row{display:flex;gap:.4em;flex-wrap:wrap}
+.cell{min-width:5em;border:1px solid #9faeaa;border-radius:4px;text-align:center;padding:.3em}
+.live{background:#d7efe5;border-color:#207663}.old{background:#fff0c8}.blank{color:#65736e}
+@media(prefers-reduced-motion:no-preference){.row{animation:appear .3s ease-out}@keyframes appear{from{opacity:.4;transform:translateY(3px)}}}
+</style>
+<h1>一条 posting 更新时，数据搬到哪里？</h1>
+<p>同一次 Merge：A 已占满两页，再追加一整页。左侧是原生 FILEIO 的磁盘追加路径，不是整条替换的 Put。每格表示 4 KiB，页号仅为示意。绿色是当前映射，黄色是保留的旧内容。</p>
+<button id="back">上一步</button><button id="next">下一步</button><button id="play">自动播放</button>
+<article id="scene" aria-live="polite"></article>
+<p><a href="MultiTenantPerformanceConclusions.md">返回设计讨论</a></p>
+<script>
+const frames=[
+ ['初始写入','A → 页号 [1, 3]','空,A,空,A,空,空','(tenant T, index 7, A) → offset 0，长度 2 页','A,A,空,空,空','原生映射可指向不连续的页；managed 对一次写入使用连续、对齐的区间。'],
+ ['读取 A','查页号，按页提交','空,A,空,A,空,空','查命名空间键，按 offset/length 提交','A,A,空,空,空','两者读到同一份逻辑内容；页请求和 posting 请求不是同一个粒度。'],
+ ['追加一页','[1, 3] → [1, 3, 4]：只写页 4','空,A,空,A,新增,空','读旧值并拼接，写入新区间 [2, 3, 4]，再切换映射','旧,旧,A副本,A副本,新增','左侧原有两整页不动。如果旧尾页没满，原生磁盘路径替换尾页而非复制整个 posting。右侧保留旧区间供在途读取使用。'],
+ ['回收与 checkpoint','映射仍是 [1, 3, 4]；这次追加没有旧整页要回收','空,A,空,A,新增,空','checkpoint 写独立镜像，切到新工作文件','A,A,新增,空,空','右侧前三格现在位于新文件。旧文件在最后一个读者释放后退出；左侧的页 1、3 仍是有效数据，不归还 block pool。']
+];
+let i=0,timer;
+function panel(name,map,cells){
+ const boxes=cells.split(',').map((x,n)=>`<span class="cell ${x==='空'?'blank':x==='旧'?'old':'live'}">${n} · ${x}</span>`).join('');
+ return `<section><h2>${name}</h2><p>${map}</p><div class="row">${boxes}</div></section>`;
+}
+function show(){const [title,m,a,n,b,note]=frames[i];document.querySelector('#scene').innerHTML=`<h2>${i+1}/4　${title}</h2>`+panel('native：页号映射 + block pool',m,a)+panel('current：命名空间键 + 追加区间',n,b)+`<p>${note}</p>`;}
+function stop(){clearInterval(timer);timer=null;document.querySelector('#play').textContent='自动播放';}
+document.querySelector('#next').onclick=()=>{stop();i=(i+1)%4;show()};
+document.querySelector('#back').onclick=()=>{stop();i=(i+3)%4;show()};
+document.querySelector('#play').onclick=()=>{if(timer){stop();return}document.querySelector('#play').textContent='暂停';timer=setInterval(()=>{i=(i+1)%4;show()},3200)};
+show();
+</script></html>

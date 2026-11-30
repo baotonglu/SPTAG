@@ -1,0 +1,32 @@
+{
+  "cases": [
+    [
+      "base1",
+      1,
+      {}
+    ],
+    [
+      "base16",
+      16,
+      {}
+    ],
+    [
+      "arena1-16",
+      16,
+      {
+        "MALLOC_ARENA_MAX": "1"
+      }
+    ],
+    [
+      "tcache0-16",
+      16,
+      {
+        "GLIBC_TUNABLES": "glibc.malloc.tcache_count=0"
+      }
+    ]
+  ],
+  "repetitions": 3,
+  "warmup_s": 5,
+  "measurement_s": 8,
+  "binary": "Byte-identical prior serial-driver; no new search instrumentation. No TCP."
+}

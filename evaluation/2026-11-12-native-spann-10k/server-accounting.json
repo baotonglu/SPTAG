@@ -1,0 +1,92 @@
+{
+  "r0-fileio": {
+    "first_topology_sha256": "f219d134d122939302709861029382f49e2c1dc73b13d8c74e4856fde3833676",
+    "last_topology_sha256": "f219d134d122939302709861029382f49e2c1dc73b13d8c74e4856fde3833676",
+    "max_background_total": 0.0,
+    "max_memory_bytes": 6996553728,
+    "memory_events_after": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0",
+    "memory_events_before": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0",
+    "region_max": 31,
+    "region_min": 31
+  },
+  "r0-rocksdb": {
+    "first_topology_sha256": "f219d134d122939302709861029382f49e2c1dc73b13d8c74e4856fde3833676",
+    "last_topology_sha256": "f219d134d122939302709861029382f49e2c1dc73b13d8c74e4856fde3833676",
+    "max_background_total": 0.0,
+    "max_memory_bytes": 6996217856,
+    "memory_events_after": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0",
+    "memory_events_before": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0",
+    "region_max": 31,
+    "region_min": 31
+  },
+  "r0-tikv-distributed": {
+    "first_topology_sha256": "f219d134d122939302709861029382f49e2c1dc73b13d8c74e4856fde3833676",
+    "last_topology_sha256": "6f94c9d65d6bf51463cca8fbc4555826aaa461a9e8475726a27e9cd5b2b1cbcd",
+    "max_background_total": 0.0,
+    "max_memory_bytes": 7847301120,
+    "memory_events_after": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0",
+    "memory_events_before": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0",
+    "region_max": 71,
+    "region_min": 31
+  },
+  "r1-fileio": {
+    "first_topology_sha256": "a9823838165aa4a4d4a3b5e490feb5df8d72a9fa9ffa3e5f65bb39142202d620",
+    "last_topology_sha256": "a9823838165aa4a4d4a3b5e490feb5df8d72a9fa9ffa3e5f65bb39142202d620",
+    "max_background_total": 0.0,
+    "max_memory_bytes": 7913799680,
+    "memory_events_after": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0",
+    "memory_events_before": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0",
+    "region_max": 99,
+    "region_min": 99
+  },
+  "r1-rocksdb": {
+    "first_topology_sha256": "a9823838165aa4a4d4a3b5e490feb5df8d72a9fa9ffa3e5f65bb39142202d620",
+    "last_topology_sha256": "a9823838165aa4a4d4a3b5e490feb5df8d72a9fa9ffa3e5f65bb39142202d620",
+    "max_background_total": 0.0,
+    "max_memory_bytes": 7845273600,
+    "memory_events_after": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0",
+    "memory_events_before": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0",
+    "region_max": 99,
+    "region_min": 99
+  },
+  "r1-tikv-distributed": {
+    "first_topology_sha256": "1c933bda3f43802e7486ba0f5cc5547bc11661b56479f17e5488ce6a9c85680d",
+    "last_topology_sha256": "a9823838165aa4a4d4a3b5e490feb5df8d72a9fa9ffa3e5f65bb39142202d620",
+    "max_background_total": 0.0,
+    "max_memory_bytes": 7912185856,
+    "memory_events_after": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0",
+    "memory_events_before": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0",
+    "region_max": 99,
+    "region_min": 87
+  },
+  "r2-fileio": {
+    "first_topology_sha256": "a9823838165aa4a4d4a3b5e490feb5df8d72a9fa9ffa3e5f65bb39142202d620",
+    "last_topology_sha256": "a9823838165aa4a4d4a3b5e490feb5df8d72a9fa9ffa3e5f65bb39142202d620",
+    "max_background_total": 0.0,
+    "max_memory_bytes": 7844155392,
+    "memory_events_after": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0",
+    "memory_events_before": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0",
+    "region_max": 99,
+    "region_min": 99
+  },
+  "r2-rocksdb": {
+    "first_topology_sha256": "a9823838165aa4a4d4a3b5e490feb5df8d72a9fa9ffa3e5f65bb39142202d620",
+    "last_topology_sha256": "a9823838165aa4a4d4a3b5e490feb5df8d72a9fa9ffa3e5f65bb39142202d620",
+    "max_background_total": 0.0,
+    "max_memory_bytes": 7843405824,
+    "memory_events_after": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0",
+    "memory_events_before": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0",
+    "region_max": 99,
+    "region_min": 99
+  },
+  "r2-tikv-distributed": {
+    "first_topology_sha256": "a9823838165aa4a4d4a3b5e490feb5df8d72a9fa9ffa3e5f65bb39142202d620",
+    "last_topology_sha256": "a9823838165aa4a4d4a3b5e490feb5df8d72a9fa9ffa3e5f65bb39142202d620",
+    "max_background_total": 0.0,
+    "max_memory_bytes": 7900409856,
+    "memory_events_after": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0",
+    "memory_events_before": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0",
+    "region_max": 99,
+    "region_min": 99
+  }
+}

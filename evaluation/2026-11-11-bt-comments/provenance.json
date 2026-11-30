@@ -1,0 +1,22 @@
+{
+  "source_commit": "db43fa34f72b21f9fc03a3294b2ea1559067e7fd",
+  "core_archive_sha256": "1cbb2f19313c2c9d01e5dba0a4bf484b42cc9dc75a14129647ed6a271152b88d",
+  "same_core_archive_as_section22": true,
+  "ldd": "/home/baotonglu/.copilot/session-state/bdc176fc-dad0-4047-b20e-44617f35d16f/files/bt-comments-20261111/bin/driver:\n\tlinux-vdso.so.1 (0x00007eec31e4d000)\n\tlibrocksdb.so.8.9 => /lib/x86_64-linux-gnu/librocksdb.so.8.9 (0x00007eec30e00000)\n\tlibtbb.so.12 => /lib/x86_64-linux-gnu/libtbb.so.12 (0x00007eec31de6000)\n\tlibnuma.so.1 => /lib/x86_64-linux-gnu/libnuma.so.1 (0x00007eec31dd8000)\n\tlibstdc++.so.6 => /lib/x86_64-linux-gnu/libstdc++.so.6 (0x00007eec30a00000)\n\tlibm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x00007eec30d17000)\n\tlibgcc_s.so.1 => /lib/x86_64-linux-gnu/libgcc_s.so.1 (0x00007eec317d2000)\n\tlibc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x00007eec30600000)\n\t/lib64/ld-linux-x86-64.so.2 (0x00007eec31e4f000)\n\tlibgflags.so.2.2 => /lib/x86_64-linux-gnu/libgflags.so.2.2 (0x00007eec317b1000)\n\tlibsnappy.so.1 => /lib/x86_64-linux-gnu/libsnappy.so.1 (0x00007eec31dcb000)\n\tlibz.so.1 => /lib/x86_64-linux-gnu/libz.so.1 (0x00007eec31795000)\n\tlibbz2.so.1.0 => /lib/x86_64-linux-gnu/libbz2.so.1.0 (0x00007eec31781000)\n\tliblz4.so.1 => /lib/x86_64-linux-gnu/liblz4.so.1 (0x00007eec30cf5000)\n\tlibzstd.so.1 => /lib/x86_64-linux-gnu/libzstd.so.1 (0x00007eec30946000)\n/home/baotonglu/.copilot/session-state/bdc176fc-dad0-4047-b20e-44617f35d16f/files/bt-comments-20261111/bin/server:\n\tlinux-vdso.so.1 (0x00007546f060b000)\n\tlibrocksdb.so.8.9 => /lib/x86_64-linux-gnu/librocksdb.so.8.9 (0x00007546ef600000)\n\tlibtbb.so.12 => /lib/x86_64-linux-gnu/libtbb.so.12 (0x00007546effac000)\n\tlibnuma.so.1 => /lib/x86_64-linux-gnu/libnuma.so.1 (0x00007546f05ea000)\n\tlibstdc++.so.6 => /lib/x86_64-linux-gnu/libstdc++.so.6 (0x00007546ef200000)\n\tlibm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x00007546ef517000)\n\tlibgcc_s.so.1 => /lib/x86_64-linux-gnu/libgcc_s.so.1 (0x00007546f05ba000)\n\tlibc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x00007546eee00000)\n\t/lib64/ld-linux-x86-64.so.2 (0x00007546f060d000)\n\tlibgflags.so.2.2 => /lib/x86_64-linux-gnu/libgflags.so.2.2 (0x00007546eff8b000)\n\tlibsnappy.so.1 => /lib/x86_64-linux-gnu/libsnappy.so.1 (0x00007546f05af000)\n\tlibz.so.1 => /lib/x86_64-linux-gnu/libz.so.1 (0x00007546ef4fb000)\n\tlibbz2.so.1.0 => /lib/x86_64-linux-gnu/libbz2.so.1.0 (0x00007546eff77000)\n\tliblz4.so.1 => /lib/x86_64-linux-gnu/liblz4.so.1 (0x00007546ef4d9000)\n\tlibzstd.so.1 => /lib/x86_64-linux-gnu/libzstd.so.1 (0x00007546ef146000)\n",
+  "production_source_changes": false,
+  "excluded_window": "cpp-c16-w16-r2: legacy remote_endpoint bad-file-descriptor during shutdown; retry1 selected",
+  "workspace_build_command": [
+    "g++",
+    "-std=c++20",
+    "-O3",
+    "-DTBB",
+    "-DROCKSDB",
+    "-I",
+    "AnnService",
+    "/home/baotonglu/.copilot/session-state/bdc176fc-dad0-4047-b20e-44617f35d16f/files/bt-comments-20261111/source/workspace_capacity.cpp",
+    "-o",
+    "/home/baotonglu/.copilot/session-state/bdc176fc-dad0-4047-b20e-44617f35d16f/files/bt-comments-20261111/bin/workspace-capacity",
+    "-pthread",
+    "-ltbb"
+  ]
+}

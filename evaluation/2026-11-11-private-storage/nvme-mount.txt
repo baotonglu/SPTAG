@@ -1,0 +1,2 @@
+TARGET    SOURCE         FSTYPE OPTIONS
+/datadisk /dev/nvme0n1p1 ext4   rw,relatime

@@ -1,0 +1,31 @@
+{
+  "argv": [
+    "nice",
+    "-n",
+    "10",
+    "taskset",
+    "-c",
+    "0-15",
+    "/home/baotonglu/SPTAG/evaluation/2026-11-12-tikv-repair/probe-routing-pool",
+    "run10k",
+    "direct",
+    "/datadisk/sptag-backends-bdc176fc/sift10m-all-20261112/frozen-tikv-1",
+    "/datadisk/sptag-backends-bdc176fc/sift10m-all-20261112/queries-10000.u8bin",
+    "/datadisk/sptag-backends-bdc176fc/tikv-repair-strict-pool-probe",
+    "tikv",
+    "127.0.0.1:35391",
+    "sptag/sift10m-all-20261112/"
+  ],
+  "binary_sha256": "f4102e5292f5ba09d2647ca88d67001ded566b4dba1c3a7d5a49d02592bcc45d",
+  "started": 1794505429.942083,
+  "source_sha256": "7639dc255132df2fb21ca4b02e83c94d7dc4d622cd6ae9a61b68b1f9aa3bc2a3",
+  "read_only_retained_probe": true,
+  "retained_identity_path": "/datadisk/sptag-backends-bdc176fc/tikv-repair-unchanged-budget-v2/namespace-identity",
+  "returncode": 1,
+  "ended": 1794505592.2067864,
+  "output": "/datadisk/sptag-backends-bdc176fc/tikv-repair-strict-pool-probe",
+  "removed_task_created_local_copies": [
+    "/datadisk/sptag-backends-bdc176fc/tikv-repair-strict-pool-probe/direct-state",
+    "/datadisk/sptag-backends-bdc176fc/tikv-repair-strict-pool-probe/index-3"
+  ]
+}

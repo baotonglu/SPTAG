@@ -1,0 +1,37 @@
+{
+  "cases": [
+    [
+      "one-pinned",
+      1,
+      {
+        "DIAG_SEARCH_CPU": "2"
+      }
+    ],
+    [
+      "sixteen-free",
+      16,
+      {}
+    ],
+    [
+      "sixteen-pinned",
+      16,
+      {
+        "DIAG_PIN_EACH": "1"
+      }
+    ],
+    [
+      "sixteen-pinned-pool",
+      16,
+      {
+        "DIAG_PIN_EACH": "1",
+        "DIAG_WORKSPACE_POOL": "both"
+      }
+    ]
+  ],
+  "repetitions": 3,
+  "warmup_s": 5,
+  "measurement_s": 8,
+  "concurrency": 1,
+  "allowed_cpus": "0-15",
+  "transport": "No TCP. Each pinned worker has a unique CPU, verified with sched_getaffinity and per-query start/end CPU."
+}

@@ -1,0 +1,22 @@
+ AnnService/inc/Core/BKT/Index.h                  |   3 +-
+ AnnService/inc/Core/Common/Heap.h                |   9 +-
+ AnnService/inc/Core/Common/LocalVersionMap.h     |   8 +
+ AnnService/inc/Core/Common/WorkSpace.h           | 116 ++-
+ AnnService/inc/Core/KDT/Index.h                  |   3 +-
+ AnnService/inc/Core/SPANN/ExtraDynamicSearcher.h |   4 +-
+ AnnService/inc/Core/SPANN/IExtraSearcher.h       | 163 +++-
+ AnnService/inc/Core/SPANN/Index.h                |  13 +-
+ AnnService/inc/Core/SPANN/TenantIndexManager.h   |   6 +
+ AnnService/inc/Helper/DiskIO.h                   |   9 +-
+ AnnService/inc/Helper/KeyValueIO.h               |   5 +
+ AnnService/src/Core/SPANN/SPANNIndex.cpp         |  12 +-
+ AnnService/src/Core/SPANN/SharedRocksDB.cpp      |   8 +
+ AnnService/src/Core/SPANN/TenantIndexManager.cpp | 130 +++-
+ AnnService/src/Server/ServiceContext.cpp         |  10 +
+ AnnService/src/TenantTool/main.cpp               |  16 +-
+ Test/CMakeLists.txt                              |  12 +-
+ Test/src/MultiTenantTest.cpp                     | 354 +++++++++
+ Test/tenant_perf.cpp                             | 187 ++++-
+ docs/MultiTenantDesign.md                        | 899 ++++++++++++++++++++++-
+ evaluation/README.md                             |  12 +
+ 21 files changed, 1938 insertions(+), 41 deletions(-)

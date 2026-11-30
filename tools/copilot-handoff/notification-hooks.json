@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "hooks": {
+    "agentStop": [
+      {
+        "type": "command",
+        "bash": "\"$COPILOT_HOOK_DIR/ring-bell.sh\"",
+        "timeoutSec": 5
+      }
+    ]
+  }
+}

@@ -1,0 +1,265 @@
+{
+  "all_failed_final_commands": [
+    {
+      "child_cpu_seconds": 154.79145699999987,
+      "cluster_after": {
+        "containers": {
+          "sptag-bdc176fc-pd": {
+            "cpu.max": "200000 100000",
+            "cpu.stat": "usage_usec 230472080\nuser_usec 222000096\nsystem_usec 8471984\nnice_usec 0\ncore_sched.force_idle_usec 0\nnr_periods 28590\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0",
+            "cpuset.cpus.effective": "0-23",
+            "io.stat": "259:1 rbytes=901120 wbytes=24502272 rios=52 wios=3907 dbytes=0 dios=0",
+            "memory.current": "279265280",
+            "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0",
+            "memory.max": "2147483648",
+            "memory.peak": "298733568"
+          },
+          "sptag-bdc176fc-tikv": {
+            "cpu.max": "800000 100000",
+            "cpu.stat": "usage_usec 1381488808\nuser_usec 893735462\nsystem_usec 487753345\nnice_usec 0\ncore_sched.force_idle_usec 0\nnr_periods 28470\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0",
+            "cpuset.cpus.effective": "0-23",
+            "io.stat": "259:1 rbytes=18102218752 wbytes=52120072192 rios=1477622 wios=3047920 dbytes=0 dios=0",
+            "memory.current": "12849188864",
+            "memory.events": "low 0\nhigh 0\nmax 15240\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0",
+            "memory.max": "12884901888",
+            "memory.peak": "12885082112"
+          }
+        },
+        "unix_seconds": 1794455924.3424232
+      },
+      "cluster_before": {
+        "containers": {
+          "sptag-bdc176fc-pd": {
+            "cpu.max": "200000 100000",
+            "cpu.stat": "usage_usec 210198145\nuser_usec 202504332\nsystem_usec 7693812\nnice_usec 0\ncore_sched.force_idle_usec 0\nnr_periods 26094\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0",
+            "cpuset.cpus.effective": "0-23",
+            "io.stat": "259:1 rbytes=712704 wbytes=22130688 rios=44 wios=3555 dbytes=0 dios=0",
+            "memory.current": "276824064",
+            "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0",
+            "memory.max": "2147483648",
+            "memory.peak": "297447424"
+          },
+          "sptag-bdc176fc-tikv": {
+            "cpu.max": "800000 100000",
+            "cpu.stat": "usage_usec 1173510756\nuser_usec 758975049\nsystem_usec 414535707\nnice_usec 0\ncore_sched.force_idle_usec 0\nnr_periods 25974\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0",
+            "cpuset.cpus.effective": "0-23",
+            "io.stat": "259:1 rbytes=16328462336 wbytes=43431669760 rios=1225512 wios=2544987 dbytes=0 dios=0",
+            "memory.current": "12359467008",
+            "memory.events": "low 0\nhigh 0\nmax 12041\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0",
+            "memory.max": "12884901888",
+            "memory.peak": "12885082112"
+          }
+        },
+        "unix_seconds": 1794455674.7377334
+      },
+      "command": [
+        "nice",
+        "-n",
+        "0",
+        "taskset",
+        "-c",
+        "0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15",
+        "/home/baotonglu/SPTAG/Release/postingbackendperf",
+        "run10k",
+        "direct",
+        "/datadisk/sptag-backends-bdc176fc/matched-postings-20261111/frozen-tikv-1",
+        "/home/baotonglu/SPTAG/evaluation/2026-11-12-pluggable-postings-10k/inputs/queries-10000.u8bin",
+        "/datadisk/sptag-backends-bdc176fc/full10k-20261112-settled/output-r0-tikv-direct-1",
+        "tikv",
+        "127.0.0.1:34991",
+        "sptag/pluggable-1cc2c33dc01a474bacfa1b6de8cdfc39/tikv-1/"
+      ],
+      "elapsed_seconds": 249.60472011566162,
+      "environment": {
+        "OMP_NUM_THREADS": "8",
+        "OPENBLAS_NUM_THREADS": "1"
+      },
+      "label": "r0-tikv-direct-1",
+      "log": "raw/r0-tikv-direct-1.attempt-9.log",
+      "returncode": 1,
+      "start_unix": 1794455674.7376988
+    },
+    {
+      "child_cpu_seconds": 153.52741399999945,
+      "cluster_after": {
+        "containers": {
+          "sptag-bdc176fc-pd": {
+            "cpu.max": "200000 100000",
+            "cpu.stat": "usage_usec 800024166\nuser_usec 752831970\nsystem_usec 47192195\nnice_usec 0\ncore_sched.force_idle_usec 0\nnr_periods 66235\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0",
+            "cpuset.cpus.effective": "0-23",
+            "io.stat": "259:1 rbytes=6791168 wbytes=67198976 rios=303 wios=9749 dbytes=0 dios=0",
+            "memory.current": "337080320",
+            "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0",
+            "memory.max": "2147483648",
+            "memory.peak": "356773888"
+          },
+          "sptag-bdc176fc-tikv": {
+            "cpu.max": "800000 100000",
+            "cpu.stat": "usage_usec 3624808210\nuser_usec 2377838389\nsystem_usec 1246969821\nnice_usec 0\ncore_sched.force_idle_usec 0\nnr_periods 66101\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0",
+            "cpuset.cpus.effective": "0-23",
+            "io.stat": "259:1 rbytes=35191529472 wbytes=127402745856 rios=3654839 wios=7584256 dbytes=0 dios=0",
+            "memory.current": "12764581888",
+            "memory.events": "low 0\nhigh 0\nmax 42594\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0",
+            "memory.max": "12884901888",
+            "memory.peak": "12885127168"
+          }
+        },
+        "unix_seconds": 1794459688.9206977
+      },
+      "cluster_before": {
+        "containers": {
+          "sptag-bdc176fc-pd": {
+            "cpu.max": "200000 100000",
+            "cpu.stat": "usage_usec 761338232\nuser_usec 717215427\nsystem_usec 44122804\nnice_usec 0\ncore_sched.force_idle_usec 0\nnr_periods 63788\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0",
+            "cpuset.cpus.effective": "0-23",
+            "io.stat": "259:1 rbytes=6148096 wbytes=64286720 rios=264 wios=9362 dbytes=0 dios=0",
+            "memory.current": "331902976",
+            "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0",
+            "memory.max": "2147483648",
+            "memory.peak": "354607104"
+          },
+          "sptag-bdc176fc-tikv": {
+            "cpu.max": "800000 100000",
+            "cpu.stat": "usage_usec 3420847548\nuser_usec 2247107327\nsystem_usec 1173740221\nnice_usec 0\ncore_sched.force_idle_usec 0\nnr_periods 63654\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0",
+            "cpuset.cpus.effective": "0-23",
+            "io.stat": "259:1 rbytes=34057527296 wbytes=119364222976 rios=3426371 wios=7083309 dbytes=0 dios=0",
+            "memory.current": "12026908672",
+            "memory.events": "low 0\nhigh 0\nmax 39827\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0",
+            "memory.max": "12884901888",
+            "memory.peak": "12885127168"
+          }
+        },
+        "unix_seconds": 1794459444.1832273
+      },
+      "command": [
+        "nice",
+        "-n",
+        "0",
+        "taskset",
+        "-c",
+        "0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15",
+        "/home/baotonglu/SPTAG/Release/postingbackendperf",
+        "run10k",
+        "direct",
+        "/datadisk/sptag-backends-bdc176fc/matched-postings-20261111/frozen-tikv-1",
+        "/home/baotonglu/SPTAG/evaluation/2026-11-12-pluggable-postings-10k/inputs/queries-10000.u8bin",
+        "/datadisk/sptag-backends-bdc176fc/full10k-20261112-settled/output-r2-tikv-direct-1",
+        "tikv",
+        "127.0.0.1:34991",
+        "sptag/pluggable-1cc2c33dc01a474bacfa1b6de8cdfc39/tikv-1/"
+      ],
+      "elapsed_seconds": 244.737473487854,
+      "environment": {
+        "OMP_NUM_THREADS": "8",
+        "OPENBLAS_NUM_THREADS": "1"
+      },
+      "label": "r2-tikv-direct-1",
+      "log": "raw/r2-tikv-direct-1.attempt-50.log",
+      "returncode": 1,
+      "start_unix": 1794459444.1832197
+    },
+    {
+      "child_cpu_seconds": 69.08676600000013,
+      "cluster_after": {
+        "containers": {
+          "sptag-bdc176fc-pd": {
+            "cpu.max": "200000 100000",
+            "cpu.stat": "usage_usec 1118672783\nuser_usec 1046585729\nsystem_usec 72087054\nnice_usec 0\ncore_sched.force_idle_usec 0\nnr_periods 85262\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0",
+            "cpuset.cpus.effective": "0-23",
+            "io.stat": "259:1 rbytes=10792960 wbytes=91029504 rios=500 wios=12751 dbytes=0 dios=0",
+            "memory.current": "363331584",
+            "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0",
+            "memory.max": "2147483648",
+            "memory.peak": "384634880"
+          },
+          "sptag-bdc176fc-tikv": {
+            "cpu.max": "800000 100000",
+            "cpu.stat": "usage_usec 4406090526\nuser_usec 2880458049\nsystem_usec 1525632477\nnice_usec 0\ncore_sched.force_idle_usec 0\nnr_periods 85125\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0",
+            "cpuset.cpus.effective": "0-23",
+            "io.stat": "259:1 rbytes=45270913024 wbytes=152166916096 rios=4446971 wios=9096040 dbytes=0 dios=0",
+            "memory.current": "12870025216",
+            "memory.events": "low 0\nhigh 0\nmax 55902\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0",
+            "memory.max": "12884901888",
+            "memory.peak": "12885127168"
+          }
+        },
+        "unix_seconds": 1794461591.6122644
+      },
+      "cluster_before": {
+        "containers": {
+          "sptag-bdc176fc-pd": {
+            "cpu.max": "200000 100000",
+            "cpu.stat": "usage_usec 978900425\nuser_usec 917754302\nsystem_usec 61146122\nnice_usec 0\ncore_sched.force_idle_usec 0\nnr_periods 76963\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0",
+            "cpuset.cpus.effective": "0-23",
+            "io.stat": "259:1 rbytes=9699328 wbytes=80064512 rios=432 wios=11449 dbytes=0 dios=0",
+            "memory.current": "353738752",
+            "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0",
+            "memory.max": "2147483648",
+            "memory.peak": "375058432"
+          },
+          "sptag-bdc176fc-tikv": {
+            "cpu.max": "800000 100000",
+            "cpu.stat": "usage_usec 4212073631\nuser_usec 2760363360\nsystem_usec 1451710270\nnice_usec 0\ncore_sched.force_idle_usec 0\nnr_periods 76827\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0",
+            "cpuset.cpus.effective": "0-23",
+            "io.stat": "259:1 rbytes=40597655552 wbytes=144194703360 rios=4163587 wios=8589636 dbytes=0 dios=0",
+            "memory.current": "12598845440",
+            "memory.events": "low 0\nhigh 0\nmax 50862\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0",
+            "memory.max": "12884901888",
+            "memory.peak": "12885127168"
+          }
+        },
+        "unix_seconds": 1794460761.727545
+      },
+      "command": [
+        "nice",
+        "-n",
+        "0",
+        "taskset",
+        "-c",
+        "0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15",
+        "/home/baotonglu/SPTAG/Release/postingbackendperf",
+        "run10k",
+        "direct",
+        "/datadisk/sptag-backends-bdc176fc/matched-postings-20261111/frozen-tikv-32",
+        "/home/baotonglu/SPTAG/evaluation/2026-11-12-pluggable-postings-10k/inputs/queries-10000.u8bin",
+        "/datadisk/sptag-backends-bdc176fc/full10k-20261112-settled/output-r2-tikv-direct-32",
+        "tikv",
+        "127.0.0.1:34991",
+        "sptag/pluggable-1cc2c33dc01a474bacfa1b6de8cdfc39/tikv-32/"
+      ],
+      "elapsed_seconds": 829.8847315311432,
+      "environment": {
+        "OMP_NUM_THREADS": "8",
+        "OPENBLAS_NUM_THREADS": "1"
+      },
+      "label": "r2-tikv-direct-32",
+      "log": "raw/r2-tikv-direct-32.attempt-63.log",
+      "returncode": 1,
+      "start_unix": 1794460761.7275295
+    }
+  ],
+  "by_backend": {
+    "fileio": {
+      "complete_processes": 12,
+      "fatal_failed_processes": 0,
+      "observed_process_completion_fraction": 1.0
+    },
+    "rocksdb": {
+      "complete_processes": 12,
+      "fatal_failed_processes": 0,
+      "observed_process_completion_fraction": 1.0
+    },
+    "tikv": {
+      "complete_processes": 12,
+      "fatal_failed_processes": 3,
+      "observed_process_completion_fraction": 0.8
+    }
+  },
+  "failed_final_query_processes": 3,
+  "initial_attempt_excluded_complete_processes": 12,
+  "initial_attempt_failed_query_processes": 1,
+  "interpretation": "Final medians require complete successful4-pass processes and are conditional throughput. Failed process partial output, memory pressure and server metrics remain available; not an error-free serving-capacity/availability claim.",
+  "interrupted_nice_guard_warmups": 1,
+  "query_process_success_fraction": 0.9230769230769231,
+  "successful_final_query_processes": 36
+}

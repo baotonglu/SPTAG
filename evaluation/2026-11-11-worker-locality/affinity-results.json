@@ -1,0 +1,675 @@
+{
+  "method": {
+    "cases": [
+      [
+        "inproc-wide",
+        0,
+        "0-15"
+      ],
+      [
+        "rpc1-wide",
+        1,
+        "0-15"
+      ],
+      [
+        "rpc16-wide",
+        16,
+        "0-15"
+      ],
+      [
+        "inproc-cpu2",
+        0,
+        "2"
+      ],
+      [
+        "rpc1-cpu2",
+        1,
+        "2"
+      ],
+      [
+        "rpc16-cpu2",
+        16,
+        "2"
+      ],
+      [
+        "rpc1-l3",
+        1,
+        "0-7"
+      ],
+      [
+        "rpc16-l3",
+        16,
+        "0-7"
+      ]
+    ],
+    "repetitions": 3,
+    "warmup_s": 5,
+    "measurement_s": 8,
+    "binaries": {
+      "server": "006d1c395be58b9e6b3df16dfe1d7890bae772d108ed5fad05e9b03375f435f8",
+      "driver": "89020f41324d11b8f3d226de6fcbc77af38a57b3078d5f4cbc933d6b3a36506e"
+    },
+    "source_changes": "Prior diagnostic timestamps plus removal of unsafe endpoint debug logging in copied Connection.cpp"
+  },
+  "matched_prefix": 1981,
+  "groups": {
+    "inproc-wide": {
+      "runs": [
+        {
+          "name": "inproc-wide-r1-v2",
+          "qps": 369.375,
+          "p50_ms": 2.752245,
+          "measured_queries": 2956,
+          "matched_prefix": 1981,
+          "means": {
+            "total_ms": 2.7171437279151944,
+            "search_ms": 2.7171437279151944,
+            "search_cpu_ms": 2.7179479545684,
+            "outside_ms": 0.0
+          },
+          "search_threads": 1,
+          "cpus": [
+            0
+          ],
+          "between_request_cpu_changes": 0,
+          "within_request_cpu_changes": 0
+        },
+        {
+          "name": "inproc-wide-r2-v2",
+          "qps": 359.625,
+          "p50_ms": 2.817466,
+          "measured_queries": 2878,
+          "matched_prefix": 1981,
+          "means": {
+            "total_ms": 2.7680581489146894,
+            "search_ms": 2.7680581489146894,
+            "search_cpu_ms": 2.7689629772842,
+            "outside_ms": 0.0
+          },
+          "search_threads": 1,
+          "cpus": [
+            1,
+            8
+          ],
+          "between_request_cpu_changes": 1,
+          "within_request_cpu_changes": 1
+        },
+        {
+          "name": "inproc-wide-r3-v2",
+          "qps": 365.625,
+          "p50_ms": 2.7741,
+          "measured_queries": 2926,
+          "matched_prefix": 1981,
+          "means": {
+            "total_ms": 2.7421368096920746,
+            "search_ms": 2.7421368096920746,
+            "search_cpu_ms": 2.7429832463402324,
+            "outside_ms": 0.0
+          },
+          "search_threads": 1,
+          "cpus": [
+            0,
+            9
+          ],
+          "between_request_cpu_changes": 1,
+          "within_request_cpu_changes": 1
+        }
+      ],
+      "median_qps": 365.625,
+      "means": {
+        "total_ms": 2.742446228840653,
+        "search_ms": 2.742446228840653,
+        "search_cpu_ms": 2.7432980593976106,
+        "outside_ms": 0.0
+      }
+    },
+    "rpc1-wide": {
+      "runs": [
+        {
+          "name": "rpc1-wide-r1-v2",
+          "qps": 337.75,
+          "p50_ms": 3.017209,
+          "measured_queries": 2703,
+          "matched_prefix": 1981,
+          "means": {
+            "total_ms": 2.9472108657243816,
+            "search_ms": 2.8167502619888944,
+            "search_cpu_ms": 2.81784577839475,
+            "outside_ms": 0.13046060373548712
+          },
+          "search_threads": 1,
+          "cpus": [
+            0,
+            1,
+            2
+          ],
+          "between_request_cpu_changes": 7,
+          "within_request_cpu_changes": 0
+        },
+        {
+          "name": "rpc1-wide-r2-v2",
+          "qps": 311.625,
+          "p50_ms": 3.267512,
+          "measured_queries": 2494,
+          "matched_prefix": 1981,
+          "means": {
+            "total_ms": 3.2162306037354873,
+            "search_ms": 3.0679190545179202,
+            "search_cpu_ms": 3.0690316855123676,
+            "outside_ms": 0.14831154921756687
+          },
+          "search_threads": 1,
+          "cpus": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            11,
+            15
+          ],
+          "between_request_cpu_changes": 39,
+          "within_request_cpu_changes": 1
+        },
+        {
+          "name": "rpc1-wide-r3-v2",
+          "qps": 311.75,
+          "p50_ms": 3.265651,
+          "measured_queries": 2495,
+          "matched_prefix": 1981,
+          "means": {
+            "total_ms": 3.208600914184755,
+            "search_ms": 3.072151241797072,
+            "search_cpu_ms": 3.0735246390711763,
+            "outside_ms": 0.136449672387683
+          },
+          "search_threads": 1,
+          "cpus": [
+            9,
+            11,
+            12,
+            13,
+            14,
+            15
+          ],
+          "between_request_cpu_changes": 9,
+          "within_request_cpu_changes": 0
+        }
+      ],
+      "median_qps": 311.75,
+      "means": {
+        "total_ms": 3.124014127881541,
+        "search_ms": 2.9856068527679622,
+        "search_cpu_ms": 2.986800700992765,
+        "outside_ms": 0.138407275113579
+      }
+    },
+    "rpc16-wide": {
+      "runs": [
+        {
+          "name": "rpc16-wide-r1-v2",
+          "qps": 258.75,
+          "p50_ms": 3.932092,
+          "measured_queries": 2071,
+          "matched_prefix": 1981,
+          "means": {
+            "total_ms": 3.853357677940434,
+            "search_ms": 3.6889208899545682,
+            "search_cpu_ms": 3.690541969207471,
+            "outside_ms": 0.16443678798586572
+          },
+          "search_threads": 16,
+          "cpus": [
+            0,
+            2,
+            3,
+            7,
+            8,
+            9,
+            14,
+            15
+          ],
+          "between_request_cpu_changes": 1327,
+          "within_request_cpu_changes": 0
+        },
+        {
+          "name": "rpc16-wide-r2-v2",
+          "qps": 247.5,
+          "p50_ms": 4.089376,
+          "measured_queries": 1981,
+          "matched_prefix": 1981,
+          "means": {
+            "total_ms": 4.03669415446744,
+            "search_ms": 3.868226792529026,
+            "search_cpu_ms": 3.869805629984856,
+            "outside_ms": 0.16846736193841494
+          },
+          "search_threads": 16,
+          "cpus": [
+            0,
+            1,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15
+          ],
+          "between_request_cpu_changes": 1543,
+          "within_request_cpu_changes": 0
+        },
+        {
+          "name": "rpc16-wide-r3-v2",
+          "qps": 262.625,
+          "p50_ms": 3.888132,
+          "measured_queries": 2102,
+          "matched_prefix": 1981,
+          "means": {
+            "total_ms": 3.8014222523977788,
+            "search_ms": 3.6280237188288744,
+            "search_cpu_ms": 3.629455032306916,
+            "outside_ms": 0.1733985335689046
+          },
+          "search_threads": 16,
+          "cpus": [
+            0,
+            1,
+            5,
+            6,
+            8,
+            11,
+            15
+          ],
+          "between_request_cpu_changes": 620,
+          "within_request_cpu_changes": 0
+        }
+      ],
+      "median_qps": 258.75,
+      "means": {
+        "total_ms": 3.897158028268551,
+        "search_ms": 3.7283904671041563,
+        "search_cpu_ms": 3.7299342104997475,
+        "outside_ms": 0.1687675611643951
+      }
+    },
+    "inproc-cpu2": {
+      "runs": [
+        {
+          "name": "inproc-cpu2-r1-v2",
+          "qps": 349.25,
+          "p50_ms": 2.905288,
+          "measured_queries": 2795,
+          "matched_prefix": 1981,
+          "means": {
+            "total_ms": 2.8313935870772338,
+            "search_ms": 2.8313935870772338,
+            "search_cpu_ms": 2.8324087062089855,
+            "outside_ms": 0.0
+          },
+          "search_threads": 1,
+          "cpus": [
+            2
+          ],
+          "between_request_cpu_changes": 0,
+          "within_request_cpu_changes": 0
+        },
+        {
+          "name": "inproc-cpu2-r2-v2",
+          "qps": 333.5,
+          "p50_ms": 3.05683,
+          "measured_queries": 2669,
+          "matched_prefix": 1981,
+          "means": {
+            "total_ms": 2.9493897688036346,
+            "search_ms": 2.9493897688036346,
+            "search_cpu_ms": 2.9505858394750124,
+            "outside_ms": 0.0
+          },
+          "search_threads": 1,
+          "cpus": [
+            2
+          ],
+          "between_request_cpu_changes": 0,
+          "within_request_cpu_changes": 0
+        },
+        {
+          "name": "inproc-cpu2-r3-v2",
+          "qps": 345.0,
+          "p50_ms": 2.947648,
+          "measured_queries": 2761,
+          "matched_prefix": 1981,
+          "means": {
+            "total_ms": 2.8660115517415448,
+            "search_ms": 2.8660115517415448,
+            "search_cpu_ms": 2.8669448616860174,
+            "outside_ms": 0.0
+          },
+          "search_threads": 1,
+          "cpus": [
+            2
+          ],
+          "between_request_cpu_changes": 0,
+          "within_request_cpu_changes": 0
+        }
+      ],
+      "median_qps": 345.0,
+      "means": {
+        "total_ms": 2.882264969207471,
+        "search_ms": 2.882264969207471,
+        "search_cpu_ms": 2.8833131357900053,
+        "outside_ms": 0.0
+      }
+    },
+    "rpc1-cpu2": {
+      "runs": [
+        {
+          "name": "rpc1-cpu2-r1-v2",
+          "qps": 298.375,
+          "p50_ms": 3.392463,
+          "measured_queries": 2388,
+          "matched_prefix": 1981,
+          "means": {
+            "total_ms": 3.3359033513377083,
+            "search_ms": 3.1969985724381624,
+            "search_cpu_ms": 3.1738178041393237,
+            "outside_ms": 0.1389047788995457
+          },
+          "search_threads": 1,
+          "cpus": [
+            2
+          ],
+          "between_request_cpu_changes": 0,
+          "within_request_cpu_changes": 0
+        },
+        {
+          "name": "rpc1-cpu2-r2-v2",
+          "qps": 303.5,
+          "p50_ms": 3.357906,
+          "measured_queries": 2429,
+          "matched_prefix": 1981,
+          "means": {
+            "total_ms": 3.322308398283695,
+            "search_ms": 3.176094208985361,
+            "search_cpu_ms": 3.151639829883897,
+            "outside_ms": 0.14621418929833419
+          },
+          "search_threads": 1,
+          "cpus": [
+            2
+          ],
+          "between_request_cpu_changes": 0,
+          "within_request_cpu_changes": 0
+        },
+        {
+          "name": "rpc1-cpu2-r3-v2",
+          "qps": 307.25,
+          "p50_ms": 3.301592,
+          "measured_queries": 2459,
+          "matched_prefix": 1981,
+          "means": {
+            "total_ms": 3.2337368021201414,
+            "search_ms": 3.089508349318526,
+            "search_cpu_ms": 3.067096080767289,
+            "outside_ms": 0.14422845280161534
+          },
+          "search_threads": 1,
+          "cpus": [
+            2
+          ],
+          "between_request_cpu_changes": 0,
+          "within_request_cpu_changes": 0
+        }
+      ],
+      "median_qps": 303.5,
+      "means": {
+        "total_ms": 3.297316183913848,
+        "search_ms": 3.1542003769140163,
+        "search_cpu_ms": 3.1308512382635034,
+        "outside_ms": 0.14311580699983173
+      }
+    },
+    "rpc16-cpu2": {
+      "runs": [
+        {
+          "name": "rpc16-cpu2-r1-v2",
+          "qps": 276.5,
+          "p50_ms": 3.690534,
+          "measured_queries": 2213,
+          "matched_prefix": 1981,
+          "means": {
+            "total_ms": 3.601940361938415,
+            "search_ms": 3.4797449868753154,
+            "search_cpu_ms": 3.4411911297324584,
+            "outside_ms": 0.12219537506309945
+          },
+          "search_threads": 16,
+          "cpus": [
+            2
+          ],
+          "between_request_cpu_changes": 0,
+          "within_request_cpu_changes": 0
+        },
+        {
+          "name": "rpc16-cpu2-r2-v2",
+          "qps": 279.625,
+          "p50_ms": 3.632387,
+          "measured_queries": 2238,
+          "matched_prefix": 1981,
+          "means": {
+            "total_ms": 3.5493817834427057,
+            "search_ms": 3.428812961130742,
+            "search_cpu_ms": 3.3907796410903583,
+            "outside_ms": 0.12056882231196366
+          },
+          "search_threads": 16,
+          "cpus": [
+            2
+          ],
+          "between_request_cpu_changes": 0,
+          "within_request_cpu_changes": 0
+        },
+        {
+          "name": "rpc16-cpu2-r3-v2",
+          "qps": 286.625,
+          "p50_ms": 3.557287,
+          "measured_queries": 2294,
+          "matched_prefix": 1981,
+          "means": {
+            "total_ms": 3.4601829964664312,
+            "search_ms": 3.3380382771327612,
+            "search_cpu_ms": 3.3005187829379103,
+            "outside_ms": 0.12214471933366987
+          },
+          "search_threads": 16,
+          "cpus": [
+            2
+          ],
+          "between_request_cpu_changes": 0,
+          "within_request_cpu_changes": 0
+        }
+      ],
+      "median_qps": 279.625,
+      "means": {
+        "total_ms": 3.5371683806158507,
+        "search_ms": 3.415532075046273,
+        "search_cpu_ms": 3.3774965179202425,
+        "outside_ms": 0.12163630556957766
+      }
+    },
+    "rpc1-l3": {
+      "runs": [
+        {
+          "name": "rpc1-l3-r1-v2",
+          "qps": 319.0,
+          "p50_ms": 3.200678,
+          "measured_queries": 2553,
+          "matched_prefix": 1981,
+          "means": {
+            "total_ms": 3.127501472488642,
+            "search_ms": 2.985985066128218,
+            "search_cpu_ms": 2.9872058223119637,
+            "outside_ms": 0.14151640636042404
+          },
+          "search_threads": 1,
+          "cpus": [
+            0,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "between_request_cpu_changes": 18,
+          "within_request_cpu_changes": 0
+        },
+        {
+          "name": "rpc1-l3-r2-v2",
+          "qps": 312.25,
+          "p50_ms": 3.270496,
+          "measured_queries": 2499,
+          "matched_prefix": 1981,
+          "means": {
+            "total_ms": 3.19896579656739,
+            "search_ms": 3.0593531751640586,
+            "search_cpu_ms": 3.0606421458859163,
+            "outside_ms": 0.13961262140333164
+          },
+          "search_threads": 1,
+          "cpus": [
+            4,
+            5
+          ],
+          "between_request_cpu_changes": 10,
+          "within_request_cpu_changes": 0
+        },
+        {
+          "name": "rpc1-l3-r3-v2",
+          "qps": 326.75,
+          "p50_ms": 3.112913,
+          "measured_queries": 2615,
+          "matched_prefix": 1981,
+          "means": {
+            "total_ms": 3.0565552069661788,
+            "search_ms": 2.9208002655224634,
+            "search_cpu_ms": 2.922058669863705,
+            "outside_ms": 0.1357549414437153
+          },
+          "search_threads": 1,
+          "cpus": [
+            1,
+            2,
+            3
+          ],
+          "between_request_cpu_changes": 3,
+          "within_request_cpu_changes": 0
+        }
+      ],
+      "median_qps": 319.0,
+      "means": {
+        "total_ms": 3.12767415867407,
+        "search_ms": 2.9887128356049133,
+        "search_cpu_ms": 2.989968879353862,
+        "outside_ms": 0.13896132306915698
+      }
+    },
+    "rpc16-l3": {
+      "runs": [
+        {
+          "name": "rpc16-l3-r1-v2",
+          "qps": 272.75,
+          "p50_ms": 3.739567,
+          "measured_queries": 2183,
+          "matched_prefix": 1981,
+          "means": {
+            "total_ms": 3.6566657415446744,
+            "search_ms": 3.501191110550227,
+            "search_cpu_ms": 3.5029119621403333,
+            "outside_ms": 0.15547463099444725
+          },
+          "search_threads": 16,
+          "cpus": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "between_request_cpu_changes": 1569,
+          "within_request_cpu_changes": 0
+        },
+        {
+          "name": "rpc16-l3-r2-v2",
+          "qps": 272.0,
+          "p50_ms": 3.757651,
+          "measured_queries": 2177,
+          "matched_prefix": 1981,
+          "means": {
+            "total_ms": 3.674894038869258,
+            "search_ms": 3.524813989904089,
+            "search_cpu_ms": 3.52637900454316,
+            "outside_ms": 0.1500800489651691
+          },
+          "search_threads": 16,
+          "cpus": [
+            0,
+            1,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "between_request_cpu_changes": 1043,
+          "within_request_cpu_changes": 0
+        },
+        {
+          "name": "rpc16-l3-r3-v2",
+          "qps": 279.625,
+          "p50_ms": 3.653317,
+          "measured_queries": 2238,
+          "matched_prefix": 1981,
+          "means": {
+            "total_ms": 3.564280600201918,
+            "search_ms": 3.4172408359414437,
+            "search_cpu_ms": 3.4188593730439174,
+            "outside_ms": 0.1470397642604745
+          },
+          "search_threads": 16,
+          "cpus": [
+            0,
+            1,
+            2,
+            4,
+            5,
+            6,
+            7
+          ],
+          "between_request_cpu_changes": 1645,
+          "within_request_cpu_changes": 0
+        }
+      ],
+      "median_qps": 272.75,
+      "means": {
+        "total_ms": 3.6319467935386167,
+        "search_ms": 3.4810819787985867,
+        "search_cpu_ms": 3.4827167799091368,
+        "outside_ms": 0.15086481474003027
+      }
+    }
+  },
+  "validated_requests": 59117,
+  "validation": "Every request successful; query trace and raw latency checked; RPC stage order and joins checked; allowed CPU sets checked."
+}

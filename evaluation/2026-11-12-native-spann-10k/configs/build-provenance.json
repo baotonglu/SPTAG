@@ -1,0 +1,10 @@
+{
+  "binary_sha256": "926b0cf2a23563a87248178c10834a687fe8610ce799eb0d6b00caa132cd9ca9",
+  "commit": "539f6a60711c490d72902176cb0aad608bcb60e4",
+  "compatibility_patch_sha256": "9f466ab212bcb970737546ffef530c1990367894286c3484399b6694b9bf1a1c",
+  "implementation": "Original RocksDBIO, FileIO and TiKVIO; no shared posting adapters",
+  "native_archive_sha256": "18caa4f37ac5cd4d2fdd440c27fae58777b858ecfe912defa6f64a956712746e",
+  "source_archive_sha256": "2c4818abb4442cc1aed81e978eafebeabdb3f1eff338c4eb4e35aa10d9fe186b",
+  "transport": "Unmodified historical 16 independent gRPC channels, 8 CompletionQueues",
+  "transport_optimization_ancestor": "95bcb20f48f7864072f9443ec91027875382b722"
+}

@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="850" viewBox="0 0 1200 850" role="img" aria-labelledby="title description">
+<title id="title">SPTAG pinned-base multi-tenant validation</title>
+<desc id="description">Three-repeat median throughput. Resident random and pressure cyclic are different workloads. Native comparisons have physical backend confounds.</desc>
+<rect width="1200" height="850" fill="#f3f6f5"/>
+<g font-family="DejaVu Sans,Arial,sans-serif" fill="#172e35">
+<text x="48" y="42" font-size="27" text-anchor="start">SPTAG multi-tenant validation</text>
+<text x="48" y="68" font-size="14" text-anchor="start">Pinned base 196d1e5 | 117 completed protocol seats | three fresh-process repeats</text>
+<rect x="660" y="83" width="14" height="14" rx="3" fill="#15766d"/>
+<text x="682" y="95" font-size="13" text-anchor="start">ROCKSDB</text>
+<rect x="820" y="83" width="14" height="14" rx="3" fill="#bd790b"/>
+<text x="842" y="95" font-size="13" text-anchor="start">FILEIO</text>
+<rect x="980" y="83" width="14" height="14" rx="3" fill="#386fa3"/>
+<text x="1002" y="95" font-size="13" text-anchor="start">TIKV</text>
+<rect x="30" y="115" width="1140" height="204" rx="12" fill="white" stroke="#dce5e2"/>
+<text x="52" y="143" font-size="18" text-anchor="start">Equal-size SIFT1M: 32 GiB / independent-random search</text>
+<path d="M75 273H1130" stroke="#b7c8c3"/>
+<text x="53" y="168" font-size="12" text-anchor="start">QPS</text>
+<rect x="162.5" y="211.1" width="40" height="61.9" rx="3" fill="#15766d"/>
+<text x="182.5" y="204.09547559994184" font-size="12" text-anchor="middle">3,558</text>
+<rect x="217.5" y="234.7" width="40" height="38.3" rx="3" fill="#bd790b"/>
+<text x="237.5" y="227.7020975445164" font-size="12" text-anchor="middle">2,201</text>
+<rect x="272.5" y="244.9" width="40" height="28.1" rx="3" fill="#386fa3"/>
+<text x="292.5" y="237.85396890758292" font-size="12" text-anchor="middle">1,618</text>
+<text x="237.5" y="300" font-size="13" text-anchor="middle">1 tenant</text>
+<rect x="407.5" y="203.7" width="40" height="69.3" rx="3" fill="#15766d"/>
+<text x="427.5" y="196.69490940386714" font-size="12" text-anchor="middle">3,983</text>
+<rect x="462.5" y="233.4" width="40" height="39.6" rx="3" fill="#bd790b"/>
+<text x="482.5" y="226.37385198781263" font-size="12" text-anchor="middle">2,277</text>
+<rect x="517.5" y="230.7" width="40" height="42.3" rx="3" fill="#386fa3"/>
+<text x="537.5" y="223.68035769379873" font-size="12" text-anchor="middle">2,432</text>
+<text x="482.5" y="300" font-size="13" text-anchor="middle">8 tenants</text>
+<rect x="652.5" y="211.9" width="40" height="61.1" rx="3" fill="#15766d"/>
+<text x="672.5" y="204.93792905427742" font-size="12" text-anchor="middle">3,509</text>
+<rect x="707.5" y="233.5" width="40" height="39.5" rx="3" fill="#bd790b"/>
+<text x="727.5" y="226.50854600352886" font-size="12" text-anchor="middle">2,270</text>
+<rect x="762.5" y="225.1" width="40" height="47.9" rx="3" fill="#386fa3"/>
+<text x="782.5" y="218.11838316988687" font-size="12" text-anchor="middle">2,752</text>
+<text x="727.5" y="300" font-size="13" text-anchor="middle">32 tenants</text>
+<rect x="897.5" y="200.3" width="40" height="72.7" rx="3" fill="#15766d"/>
+<text x="917.5" y="193.25081524512296" font-size="12" text-anchor="middle">4,181</text>
+<rect x="952.5" y="234.1" width="40" height="38.9" rx="3" fill="#bd790b"/>
+<text x="972.5" y="227.10610860242525" font-size="12" text-anchor="middle">2,235</text>
+<rect x="1007.5" y="219.6" width="40" height="53.4" rx="3" fill="#386fa3"/>
+<text x="1027.5" y="212.59509517419983" font-size="12" text-anchor="middle">3,069</text>
+<text x="972.5" y="300" font-size="13" text-anchor="middle">128 tenants</text>
+<rect x="30" y="333" width="1140" height="204" rx="12" fill="white" stroke="#dce5e2"/>
+<text x="52" y="361" font-size="18" text-anchor="start">Equal-size SIFT1M: half-allocation budget / cyclic-intent search</text>
+<path d="M75 491H1130" stroke="#b7c8c3"/>
+<text x="53" y="386" font-size="12" text-anchor="start">QPS</text>
+<rect x="203.3" y="425.3" width="40" height="65.7" rx="3" fill="#15766d"/>
+<text x="223.33333333333337" y="418.3367887846655" font-size="12" text-anchor="middle">136</text>
+<rect x="258.3" y="424.0" width="40" height="67.0" rx="3" fill="#bd790b"/>
+<text x="278.33333333333337" y="416.9911271657153" font-size="12" text-anchor="middle">139</text>
+<rect x="313.3" y="418.3" width="40" height="72.7" rx="3" fill="#386fa3"/>
+<text x="333.33333333333337" y="411.305895617112" font-size="12" text-anchor="middle">150</text>
+<text x="278.33333333333337" y="518" font-size="13" text-anchor="middle">8 tenants</text>
+<rect x="530.0" y="462.3" width="40" height="28.7" rx="3" fill="#15766d"/>
+<text x="550.0" y="455.34867264608414" font-size="12" text-anchor="middle">59</text>
+<rect x="585.0" y="461.4" width="40" height="29.6" rx="3" fill="#bd790b"/>
+<text x="605.0" y="454.38220008650944" font-size="12" text-anchor="middle">61</text>
+<rect x="640.0" y="462.6" width="40" height="28.4" rx="3" fill="#386fa3"/>
+<text x="660.0" y="455.64037083053165" font-size="12" text-anchor="middle">59</text>
+<text x="605.0" y="518" font-size="13" text-anchor="middle">32 tenants</text>
+<rect x="856.7" y="434.2" width="40" height="56.8" rx="3" fill="#15766d"/>
+<text x="876.6666666666667" y="427.1972111070766" font-size="12" text-anchor="middle">118</text>
+<rect x="911.7" y="433.2" width="40" height="57.8" rx="3" fill="#bd790b"/>
+<text x="931.6666666666667" y="426.1750424564071" font-size="12" text-anchor="middle">120</text>
+<rect x="966.7" y="437.5" width="40" height="53.5" rx="3" fill="#386fa3"/>
+<text x="986.6666666666667" y="430.4832279740059" font-size="12" text-anchor="middle">111</text>
+<text x="931.6666666666667" y="518" font-size="13" text-anchor="middle">128 tenants</text>
+<rect x="30" y="551" width="1140" height="211" rx="12" fill="white" stroke="#dce5e2"/>
+<text x="52" y="581" font-size="17" text-anchor="start">Single-tenant native / current: throughput differences are not isolated manager overhead</text>
+<rect x="180" y="650.8" width="54" height="57.2" rx="3" fill="#8b9da7"/>
+<text x="207" y="644.7951111111112" font-size="12" text-anchor="middle">2,340</text>
+<text x="207" y="728" font-size="12" text-anchor="middle">native</text>
+<rect x="254" y="624.6" width="54" height="83.4" rx="3" fill="#15766d"/>
+<text x="281" y="618.6232592511111" font-size="12" text-anchor="middle">3,411</text>
+<text x="281" y="728" font-size="12" text-anchor="middle">current</text>
+<text x="244" y="750" font-size="12" text-anchor="middle">ROCKSDB</text>
+<rect x="530" y="660.5" width="54" height="47.5" rx="3" fill="#8b9da7"/>
+<text x="557" y="654.5402963044445" font-size="12" text-anchor="middle">1,942</text>
+<text x="557" y="728" font-size="12" text-anchor="middle">native</text>
+<rect x="604" y="664.6" width="54" height="43.4" rx="3" fill="#bd790b"/>
+<text x="631" y="658.5899259177778" font-size="12" text-anchor="middle">1,776</text>
+<text x="631" y="728" font-size="12" text-anchor="middle">current</text>
+<text x="594" y="750" font-size="12" text-anchor="middle">FILEIO</text>
+<rect x="880" y="695.5" width="54" height="12.5" rx="3" fill="#8b9da7"/>
+<text x="907" y="689.4534814806667" font-size="12" text-anchor="middle">513</text>
+<text x="907" y="728" font-size="12" text-anchor="middle">native</text>
+<rect x="954" y="673.9" width="54" height="34.1" rx="3" fill="#386fa3"/>
+<text x="981" y="667.9" font-size="12" text-anchor="middle">1,395</text>
+<text x="981" y="728" font-size="12" text-anchor="middle">current</text>
+<text x="944" y="750" font-size="12" text-anchor="middle">TIKV</text>
+<text x="40" y="788" font-size="13" text-anchor="start">Read chart scales differ. Random/resident vs cyclic/pressure changes both trace and budget.</text>
+<text x="40" y="811" font-size="13" text-anchor="start" fill="#a33b31">Pressure 8/32 mixed writes: zero ACK/s in these budgets. Native compatibility and restore gates remain.</text>
+<text x="40" y="834" font-size="13" text-anchor="start">Head allocation is not RSS. No Bucket/DataBlockSize tuning; uncertain writes are not replayed.</text>
+</g>
+</svg>

@@ -1,0 +1,256 @@
+{
+  "fileio": {
+    "DeletedIDs.bin_0": {
+      "allocated_bytes": 50008064,
+      "logical_bytes": 50000004,
+      "sha256": "081a96f5f072ec1624e4f1385ecf4937fbed4af2741c60f6a338c3a4d393fa66"
+    },
+    "DeletedIDs.bin_1": {
+      "allocated_bytes": 9940992,
+      "logical_bytes": 9938699,
+      "sha256": "e09053f461fe33c9ef0afc37124e52dfc826e7f943ce115afcc4929dbe3d5a47"
+    },
+    "HeadIndex/deletes.bin": {
+      "allocated_bytes": 405504,
+      "logical_bytes": 403443,
+      "sha256": "3746ea582b61b26e3520ba4602a649e90850020f3999ab0744d7d6e414c3a8b4"
+    },
+    "HeadIndex/graph.bin": {
+      "allocated_bytes": 51646464,
+      "logical_bytes": 51639176,
+      "sha256": "2bf7c7b52109bf5838eae7355be00b54255274f223436651209b877c6567a480"
+    },
+    "HeadIndex/tree.bin": {
+      "allocated_bytes": 4841472,
+      "logical_bytes": 4841208,
+      "sha256": "c60864f90bf4887aac7e5ed20caa064e98ef47068b88c35b69a789485ee2a4eb"
+    },
+    "HeadIndex/vectors.bin": {
+      "allocated_bytes": 51646464,
+      "logical_bytes": 51639176,
+      "sha256": "d0605692b2d6351ee4ecca9ae654d6f267c54cdf417611cb1d5970c7eff3f2d6"
+    },
+    "SPTAGHeadVectorIDs.bin": {
+      "allocated_bytes": 1613824,
+      "logical_bytes": 1613732,
+      "sha256": "ba0e65b9c9c463a899094ca82d89a1f5970088a56c5963a8e9fa707380a54772"
+    },
+    "ssdmapping_0": {
+      "allocated_bytes": 191299584,
+      "logical_bytes": 191293608,
+      "sha256": "60c6460c06f1a07b8c9812673eb3435cef4b1abec494cffaed43f955764520b7"
+    },
+    "ssdmapping_0_postings": {
+      "allocated_bytes": 17076002816,
+      "logical_bytes": 22548578304,
+      "sha256": "6cf96db50d2c536849bb750a5e1d657bd65ac0c9648130840f6affad6af58edd"
+    },
+    "ssdmapping_0_postings_blockpool": {
+      "allocated_bytes": 10690560,
+      "logical_bytes": 10688648,
+      "sha256": "92b5dc840ec2e85a92af1e61070c856c0dad73aefbd180896f17dc7ac59c08ba"
+    }
+  },
+  "rocksdb": {
+    "DeletedIDs.bin_0": {
+      "allocated_bytes": 50003968,
+      "logical_bytes": 50000004,
+      "sha256": "081a96f5f072ec1624e4f1385ecf4937fbed4af2741c60f6a338c3a4d393fa66"
+    },
+    "DeletedIDs.bin_1": {
+      "allocated_bytes": 9940992,
+      "logical_bytes": 9938699,
+      "sha256": "e09053f461fe33c9ef0afc37124e52dfc826e7f943ce115afcc4929dbe3d5a47"
+    },
+    "HeadIndex/deletes.bin": {
+      "allocated_bytes": 405504,
+      "logical_bytes": 403443,
+      "sha256": "3746ea582b61b26e3520ba4602a649e90850020f3999ab0744d7d6e414c3a8b4"
+    },
+    "HeadIndex/graph.bin": {
+      "allocated_bytes": 51642368,
+      "logical_bytes": 51639176,
+      "sha256": "2bf7c7b52109bf5838eae7355be00b54255274f223436651209b877c6567a480"
+    },
+    "HeadIndex/tree.bin": {
+      "allocated_bytes": 4841472,
+      "logical_bytes": 4841208,
+      "sha256": "c60864f90bf4887aac7e5ed20caa064e98ef47068b88c35b69a789485ee2a4eb"
+    },
+    "HeadIndex/vectors.bin": {
+      "allocated_bytes": 51642368,
+      "logical_bytes": 51639176,
+      "sha256": "d0605692b2d6351ee4ecca9ae654d6f267c54cdf417611cb1d5970c7eff3f2d6"
+    },
+    "SPTAGHeadVectorIDs.bin": {
+      "allocated_bytes": 1613824,
+      "logical_bytes": 1613732,
+      "sha256": "ba0e65b9c9c463a899094ca82d89a1f5970088a56c5963a8e9fa707380a54772"
+    },
+    "rocksdb_0/001178.blob": {
+      "allocated_bytes": 129851392,
+      "logical_bytes": 129846023,
+      "sha256": "f0944412772e826800d891db244262d7941d91f878a210fb6c1df7e0b86c8ac4"
+    },
+    "rocksdb_0/001181.blob": {
+      "allocated_bytes": 1206829056,
+      "logical_bytes": 1206824488,
+      "sha256": "904840071ae5c067de544fc88eb3d864abbc2eeac5c721c574bc089204f91a78"
+    },
+    "rocksdb_0/001183.blob": {
+      "allocated_bytes": 392732672,
+      "logical_bytes": 392727933,
+      "sha256": "7f100e43b97bf6d22b1949e893fdbf021638196c00b1c438f199346312ad1883"
+    },
+    "rocksdb_0/001184.blob": {
+      "allocated_bytes": 134651904,
+      "logical_bytes": 134645395,
+      "sha256": "2dbcdeecc2751cf4fe868abf3893349566b927633ff2f77a0c70418125f5ed3e"
+    },
+    "rocksdb_0/001186.blob": {
+      "allocated_bytes": 904769536,
+      "logical_bytes": 904763859,
+      "sha256": "e6d198d2b38533c3930042a2bf72270d4846b5b282f87bf3792d21651fd66cc7"
+    },
+    "rocksdb_0/001253.blob": {
+      "allocated_bytes": 1755770880,
+      "logical_bytes": 1755762852,
+      "sha256": "6c4d97800dab88a7daed811548be6f272d810d4cef07fa54864c201fd55e3a06"
+    },
+    "rocksdb_0/001255.blob": {
+      "allocated_bytes": 392605696,
+      "logical_bytes": 392599674,
+      "sha256": "3e1b554752bdee8add3fb623779c51f40aca2cd2878dc97e951188a9bd51617e"
+    },
+    "rocksdb_0/001256.blob": {
+      "allocated_bytes": 1865080832,
+      "logical_bytes": 1865073992,
+      "sha256": "aaf33e4672f9dcde6f8ce6c6882050c3576bbb059d82b1a05cfb43c3e5598019"
+    },
+    "rocksdb_0/001257.blob": {
+      "allocated_bytes": 1047105536,
+      "logical_bytes": 1047100060,
+      "sha256": "4d66a7dfd395600adbd3af1340cce884cc50cef17aa0b440de2759ea5e2257b9"
+    },
+    "rocksdb_0/001258.blob": {
+      "allocated_bytes": 1053700096,
+      "logical_bytes": 1053693435,
+      "sha256": "2cd77031943775599af48b1c50685fce3aa3c932cd2dffc229d0c6f8e45eb7ba"
+    },
+    "rocksdb_0/001264.blob": {
+      "allocated_bytes": 30208000,
+      "logical_bytes": 30206148,
+      "sha256": "7370f2761f945355f663fde5336f9b45ceaaf3297ea1ecfacd1cb8e2e3e7dc9c"
+    },
+    "rocksdb_0/001421.sst": {
+      "allocated_bytes": 6094848,
+      "logical_bytes": 6086721,
+      "sha256": "ab409038be647ae777881657965d7a8302c4321e9134d87bbe438917590c7630"
+    },
+    "rocksdb_0/001422.blob": {
+      "allocated_bytes": 233439232,
+      "logical_bytes": 233431274,
+      "sha256": "8fb3e0aaabfde3edcfb0ace5b65862eda3be4c4e2dff0c80b46dd10e5200ece5"
+    },
+    "rocksdb_0/001423.sst": {
+      "allocated_bytes": 5722112,
+      "logical_bytes": 5717978,
+      "sha256": "16c9407a19015f7c2684f58fc255dfef626aca7ae2c08fac3e6e31a09a4b3714"
+    },
+    "rocksdb_0/001424.blob": {
+      "allocated_bytes": 138280960,
+      "logical_bytes": 138276102,
+      "sha256": "82a06ecc5433a4d248fea63f792e4775718410a4ffaf59ab09b19771c7f34b44"
+    },
+    "rocksdb_0/001425.sst": {
+      "allocated_bytes": 5877760,
+      "logical_bytes": 5873512,
+      "sha256": "f5711cb0820aa65fc568a4d2a87f5fab0c26aa21f1cb03933d6fbbc83880883f"
+    },
+    "rocksdb_0/001426.blob": {
+      "allocated_bytes": 237457408,
+      "logical_bytes": 237450766,
+      "sha256": "7fae4828a49d82f44be158ce48058f58fd26396a80be0350c83e308eae8bb731"
+    },
+    "rocksdb_0/001427.blob": {
+      "allocated_bytes": 307617792,
+      "logical_bytes": 307609876,
+      "sha256": "d1933300d7b2288d26c52da105a73fd6158606569c8614940c2739ae584d3de1"
+    },
+    "rocksdb_0/001428.blob": {
+      "allocated_bytes": 735096832,
+      "logical_bytes": 735090341,
+      "sha256": "5c21eb94f287ee27e5d9dd6597b87737e84074c69767f05a8dde7b6a052c7050"
+    },
+    "rocksdb_0/001429.sst": {
+      "allocated_bytes": 5722112,
+      "logical_bytes": 5714363,
+      "sha256": "8c0f76e37645c0ad5a72ade58d8d13003f0669e867517e34be29fcff5ebc4feb"
+    },
+    "rocksdb_0/001430.blob": {
+      "allocated_bytes": 188874752,
+      "logical_bytes": 188869181,
+      "sha256": "a18573b80bd732940be602811c0bbe291f1cf119892daba76718578700936c88"
+    },
+    "rocksdb_0/001431.blob": {
+      "allocated_bytes": 449847296,
+      "logical_bytes": 449840650,
+      "sha256": "8b0c6b4c0528e1660bd22eb62a5eb653d1b479fad1c82c28d8ad397fe235d669"
+    },
+    "rocksdb_0/001432.sst": {
+      "allocated_bytes": 5824512,
+      "logical_bytes": 5819640,
+      "sha256": "3a750778ec543a0db19ae749006099033fbe1a321811b651421ee3fb9786732e"
+    },
+    "rocksdb_0/001433.sst": {
+      "allocated_bytes": 5660672,
+      "logical_bytes": 5655965,
+      "sha256": "ad5e1818d63bd972868d439a7bcb27d007062c83df12541897fecfa49af91cd2"
+    },
+    "rocksdb_0/001434.sst": {
+      "allocated_bytes": 5648384,
+      "logical_bytes": 5642393,
+      "sha256": "449cd945fb15131f4785f66312d2dbb901af03bd7f3f2a46f8b032739a5516f6"
+    },
+    "rocksdb_0/001435.sst": {
+      "allocated_bytes": 2883584,
+      "logical_bytes": 2876634,
+      "sha256": "96c9ae1c6d83ad88539132e267a151e437ae91d03b594968a60fd0c830b36486"
+    },
+    "rocksdb_0/001436.sst": {
+      "allocated_bytes": 5718016,
+      "logical_bytes": 5712933,
+      "sha256": "bf6b8f0d638d2ad1c972c339c7b3d5a854599f7060cbcb848290dac849c9edd1"
+    },
+    "rocksdb_0/001437.sst": {
+      "allocated_bytes": 5783552,
+      "logical_bytes": 5778517,
+      "sha256": "eeeb7c6a5d1e97848a23aca5abf119825b250444025e4e946ffa6c0ba8623398"
+    },
+    "rocksdb_0/001438.blob": {
+      "allocated_bytes": 520298496,
+      "logical_bytes": 520290514,
+      "sha256": "6972ff381165a98eaa79dd4451cfc426e23fad2b6584028de4c4fa0d5300c505"
+    },
+    "rocksdb_0/001439.sst": {
+      "allocated_bytes": 5861376,
+      "logical_bytes": 5854514,
+      "sha256": "978e5f6261809297ae8de85152fb5f5c410f95dad095bad897adb14708d36bf7"
+    },
+    "rocksdb_0/001440.blob": {
+      "allocated_bytes": 192225280,
+      "logical_bytes": 192219638,
+      "sha256": "c67675adf71a796eac85fcfa78027c5211d85564f4d9e27cc5e7b0e5e1bbbd77"
+    },
+    "rocksdb_0/001441.blob": {
+      "allocated_bytes": 125345792,
+      "logical_bytes": 125340533,
+      "sha256": "367fa9e5262ecf1e87747102e8f6047c1f5077c75a41f1e63127f4013e1404cc"
+    },
+    "rocksdb_0/001442.blob": {
+      "allocated_bytes": 187211776,
+      "logical_bytes": 187206104,
+      "sha256": "bb66e67bbd0df03a51aa13e1af9e19b2ec3d5111669291e1129544f1ba033b3b"
+    }
+  }
+}

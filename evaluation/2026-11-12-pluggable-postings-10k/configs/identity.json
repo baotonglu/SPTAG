@@ -1,0 +1,202 @@
+{
+  "binary_sha256": "a277d4cca733c00eee2a105659bbf2621454e86d9a71dd38b56e30c3ff86f725",
+  "config": {
+    "backends": [
+      "rocksdb",
+      "fileio",
+      "tikv"
+    ],
+    "binary": "/home/baotonglu/SPTAG/Release/postingbackendperf",
+    "cache_bytes": 3221225472,
+    "campaign_id": "full10k-20261112-settled",
+    "cpus": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "environment": {
+      "OMP_NUM_THREADS": "8",
+      "OPENBLAS_NUM_THREADS": "1"
+    },
+    "fixture_root": "/datadisk/sptag-backends-bdc176fc/matched-postings-20261111",
+    "modes": [
+      "direct",
+      "managed"
+    ],
+    "nice": 10,
+    "orders": [
+      [
+        "rocksdb-direct-1",
+        "rocksdb-managed-1",
+        "fileio-direct-1",
+        "fileio-managed-1",
+        "tikv-direct-1",
+        "tikv-managed-1",
+        "rocksdb-direct-32",
+        "rocksdb-managed-32",
+        "fileio-direct-32",
+        "fileio-managed-32",
+        "tikv-direct-32",
+        "tikv-managed-32"
+      ],
+      [
+        "tikv-managed-32",
+        "tikv-direct-32",
+        "fileio-managed-32",
+        "fileio-direct-32",
+        "rocksdb-managed-32",
+        "rocksdb-direct-32",
+        "tikv-managed-1",
+        "tikv-direct-1",
+        "fileio-managed-1",
+        "fileio-direct-1",
+        "rocksdb-managed-1",
+        "rocksdb-direct-1"
+      ],
+      [
+        "tikv-direct-1",
+        "tikv-managed-1",
+        "rocksdb-direct-32",
+        "rocksdb-managed-32",
+        "fileio-direct-32",
+        "fileio-managed-32",
+        "tikv-direct-32",
+        "tikv-managed-32",
+        "rocksdb-direct-1",
+        "rocksdb-managed-1",
+        "fileio-direct-1",
+        "fileio-managed-1"
+      ]
+    ],
+    "parent_tikv_limits": {
+      "cpu_max": "800000 100000",
+      "memory_max_bytes": 12884901888,
+      "server_block_cache_bytes": 3221225472
+    },
+    "pd": "127.0.0.1:34991",
+    "protocol": {
+      "passes": [
+        "warmup10000",
+        "measured10000",
+        "warmup10000",
+        "measured10000"
+      ],
+      "queries": 10000,
+      "statistics": "SearchIndex default null SearchStats on both entrypoints",
+      "threads": 16,
+      "top_k": 5
+    },
+    "query": "/home/baotonglu/SPTAG/evaluation/2026-11-12-pluggable-postings-10k/inputs/queries-10000.u8bin",
+    "query_sha256": "eca755831fc9a8004e14886df48b81109a8ed3bfc6b632509c93c0460a30d552",
+    "run_id": "1cc2c33dc01a474bacfa1b6de8cdfc39",
+    "settings": [
+      {
+        "backend": "rocksdb",
+        "mode": "direct",
+        "name": "rocksdb-direct-1",
+        "tenants": 1
+      },
+      {
+        "backend": "rocksdb",
+        "mode": "managed",
+        "name": "rocksdb-managed-1",
+        "tenants": 1
+      },
+      {
+        "backend": "fileio",
+        "mode": "direct",
+        "name": "fileio-direct-1",
+        "tenants": 1
+      },
+      {
+        "backend": "fileio",
+        "mode": "managed",
+        "name": "fileio-managed-1",
+        "tenants": 1
+      },
+      {
+        "backend": "tikv",
+        "mode": "direct",
+        "name": "tikv-direct-1",
+        "tenants": 1
+      },
+      {
+        "backend": "tikv",
+        "mode": "managed",
+        "name": "tikv-managed-1",
+        "tenants": 1
+      },
+      {
+        "backend": "rocksdb",
+        "mode": "direct",
+        "name": "rocksdb-direct-32",
+        "tenants": 32
+      },
+      {
+        "backend": "rocksdb",
+        "mode": "managed",
+        "name": "rocksdb-managed-32",
+        "tenants": 32
+      },
+      {
+        "backend": "fileio",
+        "mode": "direct",
+        "name": "fileio-direct-32",
+        "tenants": 32
+      },
+      {
+        "backend": "fileio",
+        "mode": "managed",
+        "name": "fileio-managed-32",
+        "tenants": 32
+      },
+      {
+        "backend": "tikv",
+        "mode": "direct",
+        "name": "tikv-direct-32",
+        "tenants": 32
+      },
+      {
+        "backend": "tikv",
+        "mode": "managed",
+        "name": "tikv-managed-32",
+        "tenants": 32
+      }
+    ],
+    "settling": {
+      "full_region_id_epoch_hash_unchanged": true,
+      "other_backend_intervals": 4,
+      "tikv_consecutive_5s_intervals": 12,
+      "tikv_min_post_restore_seconds": 90
+    },
+    "source": "/home/baotonglu/.copilot/session-state/bdc176fc-dad0-4047-b20e-44617f35d16f/files/serving-multitenant-20261110",
+    "tenants": [
+      1,
+      32
+    ],
+    "tikv_address": "127.0.0.1:31361",
+    "version": 2,
+    "work_root": "/datadisk/sptag-backends-bdc176fc/full10k-20261112-settled"
+  },
+  "harness_sha256": "939e5ded4e63f9c484c2170b20e5542741ee734b0083e4934ae84e24815cbc50",
+  "uname": [
+    "Linux",
+    "GCRAZGDL1547",
+    "7.0.0-1017-azure",
+    "#17~24.04.1-Ubuntu SMP PREEMPT Thu Sep 24 18:46:57 UTC 2026",
+    "x86_64"
+  ]
+}

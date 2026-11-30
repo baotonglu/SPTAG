@@ -1,0 +1,231 @@
+{
+  "advertise-client-urls": "http://127.0.0.1:35391",
+  "advertise-peer-urls": "http://127.0.0.1:35401",
+  "auto-compaction-mode": "periodic",
+  "auto-compaction-retention-v2": "1h",
+  "client-urls": "http://127.0.0.1:35391",
+  "cluster-version": "9.0.0-beta.2",
+  "controller": {
+    "degraded-mode-wait-duration": "0s",
+    "enable-controller-trace-log": "false",
+    "ltb-max-wait-duration": "30s",
+    "ltb-token-rpc-max-delay": "1s",
+    "request-unit": {
+      "read-base-cost": 0.125,
+      "read-cost-per-byte": 1.52587890625e-05,
+      "read-cpu-ms-cost": 0.3333333333333333,
+      "read-per-batch-base-cost": 0.5,
+      "write-base-cost": 1,
+      "write-cost-per-byte": 0.0009765625,
+      "write-per-batch-base-cost": 1
+    }
+  },
+  "dashboard": {
+    "disable-custom-prom-addr": false,
+    "enable-experimental": false,
+    "enable-telemetry": false,
+    "internal-proxy": false,
+    "public-path-prefix": "",
+    "temp-dir": "",
+    "tidb-cacert-path": "",
+    "tidb-cert-path": "",
+    "tidb-key-path": ""
+  },
+  "data-dir": "/data/pd",
+  "election-interval": "3s",
+  "enable-grpc-gateway": true,
+  "enable-local-tso": false,
+  "enable-prevote": true,
+  "force-new-cluster": false,
+  "initial-cluster": "sptag-bdc176fc-repair-regression-pd=http://127.0.0.1:35401",
+  "initial-cluster-state": "new",
+  "initial-cluster-token": "pd-cluster",
+  "join": "",
+  "keyspace": {
+    "check-region-split-interval": "50ms",
+    "pre-alloc": null,
+    "wait-region-split": true,
+    "wait-region-split-timeout": "30s"
+  },
+  "label-property": {},
+  "labels": {},
+  "lease": 5,
+  "log": {
+    "development": false,
+    "disable-caller": false,
+    "disable-error-verbose": true,
+    "disable-stacktrace": false,
+    "disable-timestamp": false,
+    "error-output-path": "",
+    "file": {
+      "filename": "/data/pd.log",
+      "max-backups": 0,
+      "max-days": 0,
+      "max-size": 300
+    },
+    "format": "text",
+    "level": "info",
+    "sampling": null
+  },
+  "max-concurrent-tso-proxy-streamings": 5000,
+  "max-request-bytes": 157286400,
+  "metering": {},
+  "metric": {
+    "address": "",
+    "interval": "15s",
+    "job": "sptag-bdc176fc-repair-regression-pd"
+  },
+  "micro-service": {
+    "enable-resource-manager-fallback": "true",
+    "enable-scheduling-fallback": "true",
+    "enable-tso-dynamic-switching": "false"
+  },
+  "name": "sptag-bdc176fc-repair-regression-pd",
+  "pd-server": {
+    "block-safe-point-v1": "false",
+    "dashboard-address": "http://127.0.0.1:35391",
+    "enable-gogc-tuner": "true",
+    "flow-round-by-digit": 3,
+    "gc-tuner-threshold": 0.6,
+    "key-type": "table",
+    "max-gap-reset-ts": "24h0m0s",
+    "metric-storage": "",
+    "min-resolved-ts-persistence-interval": "1s",
+    "runtime-services": "",
+    "server-memory-limit": 0,
+    "server-memory-limit-gc-trigger": 0.7,
+    "use-region-storage": "true"
+  },
+  "peer-urls": "http://127.0.0.1:35401",
+  "quota-backend-bytes": "8GiB",
+  "replication": {
+    "enable-placement-rules": "false",
+    "enable-placement-rules-cache": "false",
+    "isolation-level": "",
+    "location-labels": "",
+    "max-replicas": 1,
+    "strictly-match-label": "false"
+  },
+  "replication-mode": {
+    "dr-auto-sync": {
+      "dr": "",
+      "dr-replicas": 0,
+      "label-key": "",
+      "pause-region-split": "false",
+      "primary": "",
+      "primary-replicas": 0,
+      "wait-recover-timeout": "0s",
+      "wait-store-timeout": "1m0s"
+    },
+    "replication-mode": "majority"
+  },
+  "schedule": {
+    "affinity-schedule-limit": 0,
+    "enable-cross-table-merge": "true",
+    "enable-debug-metrics": "false",
+    "enable-diagnostic": "true",
+    "enable-heartbeat-breakdown-metrics": "true",
+    "enable-heartbeat-concurrent-runner": "true",
+    "enable-joint-consensus": "true",
+    "enable-location-replacement": "true",
+    "enable-make-up-replica": "true",
+    "enable-one-way-merge": "false",
+    "enable-remove-down-replica": "true",
+    "enable-remove-extra-replica": "true",
+    "enable-replace-offline-replica": "true",
+    "enable-tikv-split-region": "true",
+    "enable-witness": "false",
+    "high-space-ratio": 0.7,
+    "hot-region-cache-hits-threshold": 3,
+    "hot-region-schedule-limit": 4,
+    "hot-regions-reserved-days": 7,
+    "hot-regions-write-interval": "10m0s",
+    "leader-schedule-limit": 4,
+    "leader-schedule-policy": "count",
+    "low-space-ratio": 0.8,
+    "max-affinity-merge-region-size": 256,
+    "max-merge-region-keys": 540000,
+    "max-merge-region-size": 54,
+    "max-movable-hot-peer-size": 512,
+    "max-pending-peer-count": 64,
+    "max-snapshot-count": 64,
+    "max-store-down-time": "30m0s",
+    "max-store-preparing-time": "48h0m0s",
+    "merge-schedule-limit": 8,
+    "patrol-region-interval": "10ms",
+    "patrol-region-worker-count": 1,
+    "region-schedule-limit": 2048,
+    "region-score-formula-version": "v2",
+    "replica-schedule-limit": 64,
+    "scheduler-max-waiting-operator": 5,
+    "schedulers-v2": [
+      {
+        "args": null,
+        "args-payload": "",
+        "disable": false,
+        "type": "balance-region"
+      },
+      {
+        "args": null,
+        "args-payload": "",
+        "disable": false,
+        "type": "balance-leader"
+      },
+      {
+        "args": null,
+        "args-payload": "",
+        "disable": false,
+        "type": "hot-region"
+      },
+      {
+        "args": null,
+        "args-payload": "",
+        "disable": false,
+        "type": "evict-slow-store"
+      },
+      {
+        "args": null,
+        "args-payload": "",
+        "disable": false,
+        "type": "evict-stopping-store"
+      }
+    ],
+    "slow-store-evicting-affected-store-ratio-threshold": 0.3,
+    "split-merge-interval": "1h0m0s",
+    "store-limit": {
+      "1": {
+        "add-peer": 15,
+        "remove-peer": 15
+      }
+    },
+    "store-limit-version": "v1",
+    "switch-witness-interval": "1h0m0s",
+    "tolerant-size-ratio": 0,
+    "witness-schedule-limit": 4
+  },
+  "security": {
+    "SSLCABytes": null,
+    "SSLCertBytes": null,
+    "SSLKEYBytes": null,
+    "cacert-path": "",
+    "cert-allowed-cn": null,
+    "cert-path": "",
+    "encryption": {
+      "data-encryption-method": "plaintext",
+      "data-key-rotation-period": "168h0m0s",
+      "master-key": {
+        "endpoint": "",
+        "key-id": "",
+        "path": "",
+        "region": "",
+        "type": "plaintext"
+      }
+    },
+    "key-path": "",
+    "redact-info-log": false
+  },
+  "tick-interval": "500ms",
+  "tso-proxy-recv-from-client-timeout": "1h0m0s",
+  "tso-save-interval": "5s",
+  "tso-update-physical-interval": "50ms"
+}

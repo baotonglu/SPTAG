@@ -1,0 +1,384 @@
+{
+  "diagnostic": {
+    "full10k_attempt": "r0-tikv fatally returned fewer than5 valid results in excluded warmup; raw partial attempt retained, not retried or pooled",
+    "main_tikv_policy": "Original intended distributed version map, without local version cache",
+    "native_tikv_local_map_smoke": {
+      "deterministic_across_four_passes": true,
+      "exact_rocksdb_parity": false,
+      "recall_at5": 0.506
+    }
+  },
+  "exact_comparison": {
+    "fileio-vs-direct": {
+      "differing_ranked_answers": 0,
+      "examples": [],
+      "total": 50000
+    },
+    "fileio-vs-managed": {
+      "differing_ranked_answers": 0,
+      "examples": [],
+      "total": 50000
+    },
+    "rocksdb-vs-direct": {
+      "differing_ranked_answers": 0,
+      "examples": [],
+      "total": 50000
+    },
+    "rocksdb-vs-managed": {
+      "differing_ranked_answers": 0,
+      "examples": [],
+      "total": 50000
+    },
+    "tikv-distributed-vs-direct": {
+      "differing_ranked_answers": 0,
+      "examples": [],
+      "total": 50000
+    },
+    "tikv-distributed-vs-managed": {
+      "differing_ranked_answers": 0,
+      "examples": [],
+      "total": 50000
+    }
+  },
+  "interpretation": "Native single1M vs historical shared single1M. TiKV uses a fresh isolated cluster but region topology can change during queries; not a paired capacity comparison. Native intended TiKV has remote version-map work absent from shared/local-map paths.",
+  "settings": {
+    "fileio": {
+      "max_qps": 1855.2728271484375,
+      "median_p95_ms": 12.058500289916992,
+      "median_p99_ms": 14.154500007629395,
+      "median_qps": 1850.447998046875,
+      "min_qps": 1837.9781494140625,
+      "recall_at5": 0.97802,
+      "rounds": [
+        {
+          "cpu_seconds": 47.786697999999994,
+          "maxrss_kib": 277764,
+          "mean_ms": 8.696601867675781,
+          "p50_ms": 8.444000244140625,
+          "p95_ms": 12.211999893188477,
+          "p99_ms": 14.531999588012695,
+          "process_read_bytes": 9646776320,
+          "process_write_bytes": 4096,
+          "qps": 1837.9781494140625,
+          "recall_at5": 0.97802,
+          "repetition": 0,
+          "round": 1,
+          "strict_id_recall_at5": 0.978
+        },
+        {
+          "cpu_seconds": 47.38360000000003,
+          "maxrss_kib": 277764,
+          "mean_ms": 8.652304649353027,
+          "p50_ms": 8.409000396728516,
+          "p95_ms": 12.125,
+          "p99_ms": 14.345000267028809,
+          "process_read_bytes": 9646776320,
+          "process_write_bytes": 4096,
+          "qps": 1847.5321044921875,
+          "recall_at5": 0.97802,
+          "repetition": 0,
+          "round": 2,
+          "strict_id_recall_at5": 0.978
+        },
+        {
+          "cpu_seconds": 47.11918700000001,
+          "maxrss_kib": 277988,
+          "mean_ms": 8.631274223327637,
+          "p50_ms": 8.392999649047852,
+          "p95_ms": 12.057000160217285,
+          "p99_ms": 14.211999893188477,
+          "process_read_bytes": 9646776320,
+          "process_write_bytes": 4096,
+          "qps": 1851.738037109375,
+          "recall_at5": 0.97802,
+          "repetition": 1,
+          "round": 1,
+          "strict_id_recall_at5": 0.978
+        },
+        {
+          "cpu_seconds": 47.07839999999999,
+          "maxrss_kib": 278084,
+          "mean_ms": 8.643826484680176,
+          "p50_ms": 8.4399995803833,
+          "p95_ms": 12.0600004196167,
+          "p99_ms": 14.097000122070312,
+          "process_read_bytes": 9646776320,
+          "process_write_bytes": 4096,
+          "qps": 1849.157958984375,
+          "recall_at5": 0.97802,
+          "repetition": 1,
+          "round": 2,
+          "strict_id_recall_at5": 0.978
+        },
+        {
+          "cpu_seconds": 46.89001499999999,
+          "maxrss_kib": 277992,
+          "mean_ms": 8.62603759765625,
+          "p50_ms": 8.394000053405762,
+          "p95_ms": 11.940999984741211,
+          "p99_ms": 14.045999526977539,
+          "process_read_bytes": 9646776320,
+          "process_write_bytes": 4096,
+          "qps": 1852.9488525390625,
+          "recall_at5": 0.97802,
+          "repetition": 2,
+          "round": 1,
+          "strict_id_recall_at5": 0.978
+        },
+        {
+          "cpu_seconds": 47.10626199999999,
+          "maxrss_kib": 277992,
+          "mean_ms": 8.615145683288574,
+          "p50_ms": 8.369999885559082,
+          "p95_ms": 12.020999908447266,
+          "p99_ms": 13.973999977111816,
+          "process_read_bytes": 9646776320,
+          "process_write_bytes": 4096,
+          "qps": 1855.2728271484375,
+          "recall_at5": 0.97802,
+          "repetition": 2,
+          "round": 2,
+          "strict_id_recall_at5": 0.978
+        }
+      ],
+      "shared_comparison": {
+        "direct": {
+          "exact_ranked_answer_parity": true,
+          "native_over_shared_qps": 0.8956763554835757,
+          "shared_median_qps": 2065.9783935546875
+        },
+        "managed": {
+          "exact_ranked_answer_parity": true,
+          "native_over_shared_qps": 1.0185564447311308,
+          "shared_median_qps": 1816.73583984375
+        }
+      }
+    },
+    "rocksdb": {
+      "max_qps": 2231.995849609375,
+      "median_p95_ms": 11.234000205993652,
+      "median_p99_ms": 13.087499618530273,
+      "median_qps": 2206.8720703125,
+      "min_qps": 2201.447265625,
+      "recall_at5": 0.97802,
+      "rounds": [
+        {
+          "cpu_seconds": 71.61079600000001,
+          "maxrss_kib": 241760,
+          "mean_ms": 7.161524295806885,
+          "p50_ms": 6.85099983215332,
+          "p95_ms": 11.442999839782715,
+          "p99_ms": 13.611000061035156,
+          "process_read_bytes": 0,
+          "process_write_bytes": 4096,
+          "qps": 2231.995849609375,
+          "recall_at5": 0.97802,
+          "repetition": 0,
+          "round": 1,
+          "strict_id_recall_at5": 0.978
+        },
+        {
+          "cpu_seconds": 72.54779099999996,
+          "maxrss_kib": 242772,
+          "mean_ms": 7.25984525680542,
+          "p50_ms": 6.9629998207092285,
+          "p95_ms": 11.631999969482422,
+          "p99_ms": 13.510000228881836,
+          "process_read_bytes": 0,
+          "process_write_bytes": 4096,
+          "qps": 2201.447265625,
+          "recall_at5": 0.97802,
+          "repetition": 0,
+          "round": 2,
+          "strict_id_recall_at5": 0.978
+        },
+        {
+          "cpu_seconds": 72.03851200000001,
+          "maxrss_kib": 242872,
+          "mean_ms": 7.218029022216797,
+          "p50_ms": 7.070000171661377,
+          "p95_ms": 11.175000190734863,
+          "p99_ms": 12.984000205993652,
+          "process_read_bytes": 0,
+          "process_write_bytes": 4096,
+          "qps": 2214.16015625,
+          "recall_at5": 0.97802,
+          "repetition": 1,
+          "round": 1,
+          "strict_id_recall_at5": 0.978
+        },
+        {
+          "cpu_seconds": 72.48954799999998,
+          "maxrss_kib": 243744,
+          "mean_ms": 7.247806072235107,
+          "p50_ms": 7.103000164031982,
+          "p95_ms": 10.998000144958496,
+          "p99_ms": 12.736000061035156,
+          "process_read_bytes": 0,
+          "process_write_bytes": 4096,
+          "qps": 2205.175537109375,
+          "recall_at5": 0.97802,
+          "repetition": 1,
+          "round": 2,
+          "strict_id_recall_at5": 0.978
+        },
+        {
+          "cpu_seconds": 72.48825299999999,
+          "maxrss_kib": 242864,
+          "mean_ms": 7.248009204864502,
+          "p50_ms": 7.014999866485596,
+          "p95_ms": 11.25100040435791,
+          "p99_ms": 13.168999671936035,
+          "process_read_bytes": 0,
+          "process_write_bytes": 4096,
+          "qps": 2205.492919921875,
+          "recall_at5": 0.97802,
+          "repetition": 2,
+          "round": 1,
+          "strict_id_recall_at5": 0.978
+        },
+        {
+          "cpu_seconds": 72.40170499999999,
+          "maxrss_kib": 242884,
+          "mean_ms": 7.238265037536621,
+          "p50_ms": 6.986000061035156,
+          "p95_ms": 11.217000007629395,
+          "p99_ms": 13.005999565124512,
+          "process_read_bytes": 0,
+          "process_write_bytes": 4096,
+          "qps": 2208.251220703125,
+          "recall_at5": 0.97802,
+          "repetition": 2,
+          "round": 2,
+          "strict_id_recall_at5": 0.978
+        }
+      ],
+      "shared_comparison": {
+        "direct": {
+          "exact_ranked_answer_parity": true,
+          "native_over_shared_qps": 0.8950086992407323,
+          "shared_median_qps": 2465.7548828125
+        },
+        "managed": {
+          "exact_ranked_answer_parity": true,
+          "native_over_shared_qps": 0.9679720043161387,
+          "shared_median_qps": 2279.8924560546875
+        }
+      }
+    },
+    "tikv-distributed": {
+      "max_qps": 940.8027954101562,
+      "median_p95_ms": 26.824999809265137,
+      "median_p99_ms": 28.816499710083008,
+      "median_qps": 705.5509033203125,
+      "min_qps": 701.2357177734375,
+      "recall_at5": 0.97802,
+      "rounds": [
+        {
+          "cpu_seconds": 82.016125,
+          "maxrss_kib": 270604,
+          "mean_ms": 16.99700927734375,
+          "p50_ms": 17.1299991607666,
+          "p95_ms": 21.46500015258789,
+          "p99_ms": 23.488000869750977,
+          "process_read_bytes": 0,
+          "process_write_bytes": 4096,
+          "qps": 940.8027954101562,
+          "recall_at5": 0.97802,
+          "repetition": 0,
+          "round": 1,
+          "strict_id_recall_at5": 0.978
+        },
+        {
+          "cpu_seconds": 99.64127599999998,
+          "maxrss_kib": 302476,
+          "mean_ms": 20.701953887939453,
+          "p50_ms": 20.402999877929688,
+          "p95_ms": 24.986000061035156,
+          "p99_ms": 27.75,
+          "process_read_bytes": 0,
+          "process_write_bytes": 4096,
+          "qps": 772.5230712890625,
+          "recall_at5": 0.97802,
+          "repetition": 0,
+          "round": 2,
+          "strict_id_recall_at5": 0.978
+        },
+        {
+          "cpu_seconds": 111.78834799999998,
+          "maxrss_kib": 262532,
+          "mean_ms": 22.609474182128906,
+          "p50_ms": 22.4060001373291,
+          "p95_ms": 26.816999435424805,
+          "p99_ms": 28.81399917602539,
+          "process_read_bytes": 0,
+          "process_write_bytes": 4096,
+          "qps": 707.4044189453125,
+          "recall_at5": 0.97802,
+          "repetition": 1,
+          "round": 1,
+          "strict_id_recall_at5": 0.978
+        },
+        {
+          "cpu_seconds": 111.34096999999991,
+          "maxrss_kib": 273860,
+          "mean_ms": 22.727752685546875,
+          "p50_ms": 22.559999465942383,
+          "p95_ms": 26.89699935913086,
+          "p99_ms": 28.910999298095703,
+          "process_read_bytes": 0,
+          "process_write_bytes": 4096,
+          "qps": 703.6973876953125,
+          "recall_at5": 0.97802,
+          "repetition": 1,
+          "round": 2,
+          "strict_id_recall_at5": 0.978
+        },
+        {
+          "cpu_seconds": 113.600221,
+          "maxrss_kib": 255828,
+          "mean_ms": 22.8084716796875,
+          "p50_ms": 22.634000778198242,
+          "p95_ms": 26.83300018310547,
+          "p99_ms": 28.819000244140625,
+          "process_read_bytes": 0,
+          "process_write_bytes": 4096,
+          "qps": 701.2357177734375,
+          "recall_at5": 0.97802,
+          "repetition": 2,
+          "round": 1,
+          "strict_id_recall_at5": 0.978
+        },
+        {
+          "cpu_seconds": 113.21588700000001,
+          "maxrss_kib": 268308,
+          "mean_ms": 22.7824649810791,
+          "p50_ms": 22.579999923706055,
+          "p95_ms": 27.048999786376953,
+          "p99_ms": 29.257999420166016,
+          "process_read_bytes": 0,
+          "process_write_bytes": 4096,
+          "qps": 701.9598388671875,
+          "recall_at5": 0.97802,
+          "repetition": 2,
+          "round": 2,
+          "strict_id_recall_at5": 0.978
+        }
+      ],
+      "shared_comparison": {
+        "direct": {
+          "exact_ranked_answer_parity": true,
+          "native_over_shared_qps": 1.0344325046595229,
+          "shared_median_qps": 682.065673828125
+        },
+        "managed": {
+          "exact_ranked_answer_parity": true,
+          "native_over_shared_qps": 0.9938490910164814,
+          "shared_median_qps": 709.9175415039062
+        }
+      }
+    }
+  },
+  "verified_queries": 360000,
+  "verified_ranked_answers": 1800000
+}

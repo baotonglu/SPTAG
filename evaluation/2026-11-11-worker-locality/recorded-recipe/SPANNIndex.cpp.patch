@@ -1,0 +1,105 @@
+diff --git a/home/baotonglu/SPTAG/AnnService/src/Core/SPANN/SPANNIndex.cpp b/home/baotonglu/.copilot/session-state/bdc176fc-dad0-4047-b20e-44617f35d16f/files/worker-cause-20261111/source/SPANNIndex.cpp
+index 4379e07c..27771d29 100644
+--- a/home/baotonglu/SPTAG/AnnService/src/Core/SPANN/SPANNIndex.cpp
++++ b/home/baotonglu/.copilot/session-state/bdc176fc-dad0-4047-b20e-44617f35d16f/files/worker-cause-20261111/source/SPANNIndex.cpp
+@@ -9,6 +9,7 @@
+ #include <random>
+ #include <shared_mutex>
+ #include <filesystem>
++#include "rpc_profile.h"
+ 
+ #include "inc/Core/ResultIterator.h"
+ #include "inc/Core/SPANN/SPANNResultIterator.h"
+@@ -158,6 +159,9 @@ template <typename T> ErrorCode Index<T>::LoadIndexDataFromMemory(const std::vec
+ template <typename T>
+ ErrorCode Index<T>::LoadIndexData(const std::vector<std::shared_ptr<Helper::DiskIO>> &p_indexStreams)
+ {
++    if (const char *pool = std::getenv("DIAG_WORKSPACE_POOL"))
++        if (std::string(pool) == "spann" || std::string(pool) == "both")
++            m_workSpaceFactory = std::make_unique<COMMON::SharedPoolWorkSpaceFactory<ExtraWorkSpace>>();
+     m_topIndex->SetQuantizer(m_pQuantizer);
+ 
+     if (!m_options.m_persistentBufferPath.empty() && !direxists(m_options.m_persistentBufferPath.c_str()))
+@@ -345,6 +349,8 @@ template <typename T> ErrorCode Index<T>::SearchIndex(QueryResult &p_query, bool
+ 
+ template <typename T> ErrorCode Index<T>::SearchIndex(QueryResult &p_query, SearchStats* p_stats, bool p_searchDeleted) const
+ {
++    RPCProfile::Row diag{'I'};
++    diag.t[0] = RPCProfile::Now();
+     if (!m_bReady)
+         return ErrorCode::EmptyIndex;
+ 
+@@ -363,10 +369,12 @@ template <typename T> ErrorCode Index<T>::SearchIndex(QueryResult &p_query, Sear
+     }
+ 
+     ErrorCode ret;
++    diag.t[1] = RPCProfile::Now();
+     auto searchStart = std::chrono::high_resolution_clock::now();
+     if ((ret = m_topIndex->SearchIndex(*p_queryResults)) != ErrorCode::Success)
+         return ret;
+     auto headEnd = std::chrono::high_resolution_clock::now();
++    diag.t[2] = RPCProfile::Now();
+     if (p_stats)
+     {
+         p_stats->m_totalLatency = std::chrono::duration_cast<std::chrono::microseconds>(headEnd - searchStart).count() / 1000.0;
+@@ -383,6 +391,7 @@ template <typename T> ErrorCode Index<T>::SearchIndex(QueryResult &p_query, Sear
+     if ((ret = SearchDiskIndex(*p_queryResults, p_stats)) != ErrorCode::Success)
+         return ret;
+     auto diskEnd = std::chrono::high_resolution_clock::now();
++    diag.t[3] = RPCProfile::Now();
+     if (p_stats)
+     {
+         p_stats->m_exLatency = std::chrono::duration_cast<std::chrono::microseconds>(diskEnd - headEnd).count() / 1000.0;
+@@ -407,6 +416,8 @@ template <typename T> ErrorCode Index<T>::SearchIndex(QueryResult &p_query, Sear
+             p_query.SetMetadata(i, (result < 0) ? ByteArray::c_empty : m_pMetadata->GetMetadataCopy(result));
+         }
+     }
++    diag.t[4] = RPCProfile::Now();
++    RPCProfile::store.Add(diag);
+     return ErrorCode::Success;
+ }
+ 
+@@ -730,12 +741,17 @@ ErrorCode Index<T>::SearchHeadIndex(QueryResult& p_query, int p_tolayer, ExtraWo
+ template <typename T> 
+ ErrorCode Index<T>::SearchDiskIndex(QueryResult &p_query, SearchStats *p_stats, int p_tolayer, ExtraWorkSpace *p_exWorkSpace) const
+ {
++    RPCProfile::Row diag{'W'};
++    diag.resource = dynamic_cast<COMMON::SharedPoolWorkSpaceFactory<ExtraWorkSpace>*>(m_workSpaceFactory.get()) != nullptr;
++    diag.t[0] = RPCProfile::Now();
+     if (m_extraSearchers.size() == 0) return ErrorCode::EmptyIndex;
+ 
+     COMMON::QueryResultSet<T>& localResults = *((COMMON::QueryResultSet<T> *)&p_query);
+     std::unique_ptr<ExtraWorkSpace> workSpace;
+     if (p_exWorkSpace == nullptr) {
+         workSpace = m_workSpaceFactory->GetWorkSpace();
++        diag.t[1] = RPCProfile::Now();
++        diag.t[4] = !workSpace;
+         if (!workSpace)
+         {
+             workSpace.reset(new ExtraWorkSpace());
+@@ -748,6 +764,8 @@ ErrorCode Index<T>::SearchDiskIndex(QueryResult &p_query, SearchStats *p_stats,
+         p_exWorkSpace = workSpace.get();
+         p_exWorkSpace->m_versionReadPolicy = COMMON::VersionReadPolicy::BypassCacheNoFill;
+     }
++    diag.t[2] = RPCProfile::Now();
++    diag.t[3] = reinterpret_cast<uintptr_t>(p_exWorkSpace);
+ 
+     std::vector<BasicResult> remainResults;
+     bool needInternalSort = (localResults.GetResultNum() > m_options.m_searchInternalResultNum);
+@@ -784,6 +802,7 @@ ErrorCode Index<T>::SearchDiskIndex(QueryResult &p_query, SearchStats *p_stats,
+ 
+         }
+         auto setupEnd = std::chrono::high_resolution_clock::now();
++        diag.t[5] += std::chrono::duration_cast<std::chrono::nanoseconds>(setupEnd - setupStart).count();
+         double setupLatency = (double)std::chrono::duration_cast<std::chrono::microseconds>(setupEnd - setupStart).count() / 1000;
+ 
+         localResults.Reset();
+@@ -812,6 +831,8 @@ ErrorCode Index<T>::SearchDiskIndex(QueryResult &p_query, SearchStats *p_stats,
+     }
+     localResults.SortResult();
+     if (workSpace != nullptr) m_workSpaceFactory->ReturnWorkSpace(std::move(workSpace));
++    diag.t[6] = RPCProfile::Now();
++    RPCProfile::store.Add(diag);
+     return ErrorCode::Success;
+ }
+ 

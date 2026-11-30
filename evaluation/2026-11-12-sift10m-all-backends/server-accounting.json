@@ -1,0 +1,2053 @@
+{
+  "native": {
+    "containers": {
+      "sptag-bdc176fc-10m-native-pd": {
+        "cpu_quota": "200000 100000",
+        "cpu_usage_seconds": 102.202391,
+        "io_usage": {
+          "dbytes": 0,
+          "dios": 0,
+          "rbytes": 0,
+          "rios": 0,
+          "wbytes": 8044544,
+          "wios": 1621
+        },
+        "lifecycle_count": 1,
+        "memory_end_bytes": 238014464,
+        "memory_events": "high 0\nlow 0\nmax 0\noom 0\noom_group_kill 0\noom_kill 0\nsock_throttled 0",
+        "memory_limit_bytes": 2147483648,
+        "memory_peak_bytes": 239497216,
+        "scope": "Sums of individual server cgroup lifecycles, including excluded import/recovery/Close/retirement/verification; counters are never subtracted across restart resets. Complete per-lifecycle start/end and perphase5s samples retained."
+      },
+      "sptag-bdc176fc-10m-native-tikv": {
+        "cpu_quota": "800000 100000",
+        "cpu_usage_seconds": 2663.215723,
+        "io_usage": {
+          "dbytes": 0,
+          "dios": 0,
+          "rbytes": 73653305344,
+          "rios": 3390253,
+          "wbytes": 52231471104,
+          "wios": 420060
+        },
+        "lifecycle_count": 1,
+        "memory_end_bytes": 12859387904,
+        "memory_events": "high 0\nlow 0\nmax 58753\noom 0\noom_group_kill 0\noom_kill 0\nsock_throttled 0",
+        "memory_limit_bytes": 12884901888,
+        "memory_peak_bytes": 12885196800,
+        "scope": "Sums of individual server cgroup lifecycles, including excluded import/recovery/Close/retirement/verification; counters are never subtracted across restart resets. Complete per-lifecycle start/end and perphase5s samples retained."
+      }
+    },
+    "lifecycles": [
+      {
+        "end": {
+          "background_metrics": [
+            "tikv_engine_num_immutable_mem_table{cf=\"default\",db=\"kv\"} 0",
+            "tikv_engine_num_immutable_mem_table{cf=\"lock\",db=\"kv\"} 0",
+            "tikv_engine_num_immutable_mem_table{cf=\"raft\",db=\"kv\"} 0",
+            "tikv_engine_num_immutable_mem_table{cf=\"write\",db=\"kv\"} 0",
+            "tikv_engine_num_running_compactions{db=\"kv\"} 0",
+            "tikv_engine_num_running_flushes{db=\"kv\"} 0",
+            "tikv_engine_pending_compaction_bytes{cf=\"default\",db=\"kv\"} 0",
+            "tikv_engine_pending_compaction_bytes{cf=\"lock\",db=\"kv\"} 0",
+            "tikv_engine_pending_compaction_bytes{cf=\"raft\",db=\"kv\"} 0",
+            "tikv_engine_pending_compaction_bytes{cf=\"write\",db=\"kv\"} 0"
+          ],
+          "background_total": 0.0,
+          "containers": {
+            "sptag-bdc176fc-10m-native-pd": {
+              "cpu.max": "200000 100000",
+              "cpu.stat": "usage_usec 102807385\nuser_usec 97338327\nsystem_usec 5469057\nnice_usec 0\ncore_sched.force_idle_usec 0\nnr_periods 12175\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0",
+              "id": "2f1884d83d6c3e642f4f7f8a96bff06669c30e5e2b05e34c143c1791c4f706e1",
+              "image": "pingcap/pd@sha256:2a79836fcfe4948103b9eed9f69cc664208c3e6d5bae5e12d0c01e29c3d1598e",
+              "image_id": "sha256:4996a18bf689914db5820748342710b9a37ed0aaa7816aec4a1e09e5a6b9c401",
+              "io.stat": "259:1 rbytes=12288 wbytes=8970240 rios=2 wios=1787 dbytes=0 dios=0",
+              "memory.current": "238014464",
+              "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0",
+              "memory.max": "2147483648",
+              "memory.peak": "239497216",
+              "running": true
+            },
+            "sptag-bdc176fc-10m-native-tikv": {
+              "cpu.max": "800000 100000",
+              "cpu.stat": "usage_usec 2667993219\nuser_usec 1964913917\nsystem_usec 703079301\nnice_usec 0\ncore_sched.force_idle_usec 0\nnr_periods 12153\nnr_throttled 1337\nthrottled_usec 33028518\nnr_bursts 0\nburst_usec 0",
+              "id": "f1b240729bd9ce680bccdb8d3297c9eb80313ca518a792e45068c1b245f9b97c",
+              "image": "pingcap/tikv@sha256:b6893e84e1914cff9fd262daac479ab24ef07ad99b15fd2b33457d02cb9ee38a",
+              "image_id": "sha256:a55a2a42f390f2e3a1b1c4c7cee637eff8bef8f86d8231d2fcf49d30cedc52f2",
+              "io.stat": "259:1 rbytes=73657028608 wbytes=52231704576 rios=3390352 wios=420092 dbytes=0 dios=0",
+              "memory.current": "12859387904",
+              "memory.events": "low 0\nhigh 0\nmax 58753\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0",
+              "memory.max": "12884901888",
+              "memory.peak": "12885196800",
+              "running": true
+            }
+          },
+          "region_count": 277,
+          "stores": {
+            "count": 1,
+            "stores": [
+              {
+                "status": {
+                  "available": "226.9GiB",
+                  "capacity": "879.1GiB",
+                  "last_heartbeat_ts": "2026-11-12T13:46:40.420905234Z",
+                  "leader_count": 277,
+                  "leader_score": 277,
+                  "leader_size": 12530,
+                  "leader_weight": 1,
+                  "region_count": 277,
+                  "region_score": 23485.11637668854,
+                  "region_size": 12530,
+                  "region_weight": 1,
+                  "slow_score": 1,
+                  "slow_trend": {
+                    "cause_rate": 0,
+                    "cause_value": 250045.2432885906,
+                    "result_rate": 2780164.848210383,
+                    "result_value": 111641.5
+                  },
+                  "start_ts": "2026-11-12T13:26:30Z",
+                  "uptime": "20m10.420905234s",
+                  "used_size": "21.7GiB"
+                },
+                "store": {
+                  "address": "127.0.0.1:31761",
+                  "deploy_path": "/",
+                  "git_hash": "f5b820a91a6403ba11bba1bbcb3e3cca3e0d88db",
+                  "id": 1,
+                  "last_heartbeat": 1794491200420905234,
+                  "node_state": 1,
+                  "peer_address": "127.0.0.1:31761",
+                  "start_timestamp": 1794489990,
+                  "state_name": "Up",
+                  "status_address": "127.0.0.1:31781",
+                  "version": "9.0.0-beta.2"
+                }
+              }
+            ]
+          },
+          "time": 1794491206.1987894,
+          "topology_sha256": "37121676f37c9f44e912a0c76c828f5278600009f13535e69f85f5624429c1df",
+          "write_bytes": 52231704576
+        },
+        "purpose": "primary-import-and-query",
+        "start": {
+          "background_metrics": [
+            "tikv_engine_num_immutable_mem_table{cf=\"default\",db=\"kv\"} 0",
+            "tikv_engine_num_immutable_mem_table{cf=\"lock\",db=\"kv\"} 0",
+            "tikv_engine_num_immutable_mem_table{cf=\"raft\",db=\"kv\"} 0",
+            "tikv_engine_num_immutable_mem_table{cf=\"write\",db=\"kv\"} 0",
+            "tikv_engine_num_running_compactions{db=\"kv\"} 0",
+            "tikv_engine_num_running_flushes{db=\"kv\"} 0",
+            "tikv_engine_pending_compaction_bytes{cf=\"default\",db=\"kv\"} 0",
+            "tikv_engine_pending_compaction_bytes{cf=\"lock\",db=\"kv\"} 0",
+            "tikv_engine_pending_compaction_bytes{cf=\"raft\",db=\"kv\"} 0",
+            "tikv_engine_pending_compaction_bytes{cf=\"write\",db=\"kv\"} 0"
+          ],
+          "background_total": 0.0,
+          "containers": {
+            "sptag-bdc176fc-10m-native-pd": {
+              "cpu.max": "200000 100000",
+              "cpu.stat": "usage_usec 604994\nuser_usec 408731\nsystem_usec 196263\nnice_usec 0\ncore_sched.force_idle_usec 0\nnr_periods 135\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0",
+              "id": "2f1884d83d6c3e642f4f7f8a96bff06669c30e5e2b05e34c143c1791c4f706e1",
+              "image": "pingcap/pd@sha256:2a79836fcfe4948103b9eed9f69cc664208c3e6d5bae5e12d0c01e29c3d1598e",
+              "image_id": "sha256:4996a18bf689914db5820748342710b9a37ed0aaa7816aec4a1e09e5a6b9c401",
+              "io.stat": "259:1 rbytes=12288 wbytes=925696 rios=2 wios=166 dbytes=0 dios=0",
+              "memory.current": "49487872",
+              "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0",
+              "memory.max": "2147483648",
+              "memory.peak": "49655808",
+              "running": true
+            },
+            "sptag-bdc176fc-10m-native-tikv": {
+              "cpu.max": "800000 100000",
+              "cpu.stat": "usage_usec 4777496\nuser_usec 3311309\nsystem_usec 1466186\nnice_usec 0\ncore_sched.force_idle_usec 0\nnr_periods 121\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0",
+              "id": "f1b240729bd9ce680bccdb8d3297c9eb80313ca518a792e45068c1b245f9b97c",
+              "image": "pingcap/tikv@sha256:b6893e84e1914cff9fd262daac479ab24ef07ad99b15fd2b33457d02cb9ee38a",
+              "image_id": "sha256:a55a2a42f390f2e3a1b1c4c7cee637eff8bef8f86d8231d2fcf49d30cedc52f2",
+              "io.stat": "259:1 rbytes=3723264 wbytes=233472 rios=99 wios=32 dbytes=0 dios=0",
+              "memory.current": "2578137088",
+              "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0",
+              "memory.max": "12884901888",
+              "memory.peak": "2580217856",
+              "running": true
+            }
+          },
+          "region_count": 5,
+          "stores": {
+            "count": 1,
+            "stores": [
+              {
+                "status": {
+                  "available": "247.6GiB",
+                  "capacity": "879.1GiB",
+                  "last_heartbeat_ts": "2026-11-12T13:26:40.286898493Z",
+                  "leader_count": 5,
+                  "leader_score": 5,
+                  "leader_size": 4,
+                  "leader_weight": 1,
+                  "region_count": 5,
+                  "region_score": 7.1641047264001365,
+                  "region_size": 4,
+                  "region_weight": 1,
+                  "slow_score": 1,
+                  "slow_trend": {
+                    "cause_rate": 0,
+                    "cause_value": 250068.08080808082,
+                    "result_rate": 0,
+                    "result_value": 0
+                  },
+                  "start_ts": "2026-11-12T13:26:30Z",
+                  "uptime": "10.286898493s",
+                  "used_size": "9.055GiB"
+                },
+                "store": {
+                  "address": "127.0.0.1:31761",
+                  "deploy_path": "/",
+                  "git_hash": "f5b820a91a6403ba11bba1bbcb3e3cca3e0d88db",
+                  "id": 1,
+                  "last_heartbeat": 1794490000286898493,
+                  "node_state": 1,
+                  "peer_address": "127.0.0.1:31761",
+                  "start_timestamp": 1794489990,
+                  "state_name": "Up",
+                  "status_address": "127.0.0.1:31781",
+                  "version": "9.0.0-beta.2"
+                }
+              }
+            ]
+          },
+          "time": 1794490002.2196627,
+          "topology_sha256": "eb5d8d5e813790864de0add17b554cb63bf4fbfef690b9c55d93e5610cbf0470",
+          "write_bytes": 233472
+        },
+        "stopped": {
+          "final_metrics_may_be_unavailable_after_server_failure": true,
+          "ports_closed": true,
+          "running": false,
+          "time": 1794491227.8966398
+        }
+      }
+    ],
+    "region_count_end": 277,
+    "region_count_start": 5,
+    "stopped": {
+      "final_metrics_may_be_unavailable_after_server_failure": true,
+      "ports_closed": true,
+      "running": false,
+      "time": 1794491227.8966398
+    }
+  },
+  "shared1": {
+    "containers": {
+      "sptag-bdc176fc-10m-shared1-pd": {
+        "cpu_quota": "200000 100000",
+        "cpu_usage_seconds": 191.263266,
+        "io_usage": {
+          "dbytes": 0,
+          "dios": 0,
+          "rbytes": 368640,
+          "rios": 21,
+          "wbytes": 18034688,
+          "wios": 3349
+        },
+        "lifecycle_count": 1,
+        "memory_end_bytes": 244924416,
+        "memory_events": "high 0\nlow 0\nmax 0\noom 0\noom_group_kill 0\noom_kill 0\nsock_throttled 0",
+        "memory_limit_bytes": 2147483648,
+        "memory_peak_bytes": 246906880,
+        "scope": "Sums of individual server cgroup lifecycles, including excluded import/recovery/Close/retirement/verification; counters are never subtracted across restart resets. Complete per-lifecycle start/end and perphase5s samples retained."
+      },
+      "sptag-bdc176fc-10m-shared1-tikv": {
+        "cpu_quota": "800000 100000",
+        "cpu_usage_seconds": 3027.75345,
+        "io_usage": {
+          "dbytes": 0,
+          "dios": 0,
+          "rbytes": 18558439424,
+          "rios": 594041,
+          "wbytes": 92269330432,
+          "wios": 11669545
+        },
+        "lifecycle_count": 1,
+        "memory_end_bytes": 7939153920,
+        "memory_events": "high 0\nlow 0\nmax 16488\noom 0\noom_group_kill 0\noom_kill 0\nsock_throttled 0",
+        "memory_limit_bytes": 12884901888,
+        "memory_peak_bytes": 12884922368,
+        "scope": "Sums of individual server cgroup lifecycles, including excluded import/recovery/Close/retirement/verification; counters are never subtracted across restart resets. Complete per-lifecycle start/end and perphase5s samples retained."
+      }
+    },
+    "lifecycles": [
+      {
+        "end": {
+          "background_metrics": [
+            "tikv_engine_num_immutable_mem_table{cf=\"default\",db=\"kv\"} 0",
+            "tikv_engine_num_immutable_mem_table{cf=\"lock\",db=\"kv\"} 0",
+            "tikv_engine_num_immutable_mem_table{cf=\"raft\",db=\"kv\"} 0",
+            "tikv_engine_num_immutable_mem_table{cf=\"write\",db=\"kv\"} 0",
+            "tikv_engine_num_running_compactions{db=\"kv\"} 0",
+            "tikv_engine_num_running_flushes{db=\"kv\"} 0",
+            "tikv_engine_pending_compaction_bytes{cf=\"default\",db=\"kv\"} 0",
+            "tikv_engine_pending_compaction_bytes{cf=\"lock\",db=\"kv\"} 0",
+            "tikv_engine_pending_compaction_bytes{cf=\"raft\",db=\"kv\"} 0",
+            "tikv_engine_pending_compaction_bytes{cf=\"write\",db=\"kv\"} 0"
+          ],
+          "background_total": 0.0,
+          "containers": {
+            "sptag-bdc176fc-10m-shared1-pd": {
+              "cpu.max": "200000 100000",
+              "cpu.stat": "usage_usec 191831299\nuser_usec 184536739\nsystem_usec 7294560\nnice_usec 0\ncore_sched.force_idle_usec 0\nnr_periods 27270\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0",
+              "id": "b9b1c386fb98c391c403f7e4bffb459f37f45a86d2240ff763d126d77284f9c5",
+              "image": "pingcap/pd@sha256:2a79836fcfe4948103b9eed9f69cc664208c3e6d5bae5e12d0c01e29c3d1598e",
+              "image_id": "sha256:4996a18bf689914db5820748342710b9a37ed0aaa7816aec4a1e09e5a6b9c401",
+              "io.stat": "259:1 rbytes=598016 wbytes=18350080 rios=46 wios=3405 dbytes=0 dios=0",
+              "memory.current": "244924416",
+              "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0",
+              "memory.max": "2147483648",
+              "memory.peak": "246906880",
+              "running": true
+            },
+            "sptag-bdc176fc-10m-shared1-tikv": {
+              "cpu.max": "800000 100000",
+              "cpu.stat": "usage_usec 3032110437\nuser_usec 1801515215\nsystem_usec 1230595222\nnice_usec 0\ncore_sched.force_idle_usec 0\nnr_periods 27239\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0",
+              "id": "35b11dd59cd5908a2261c6396f01ec516b0e6624eed4136b73c61914e66995a9",
+              "image": "pingcap/tikv@sha256:b6893e84e1914cff9fd262daac479ab24ef07ad99b15fd2b33457d02cb9ee38a",
+              "image_id": "sha256:a55a2a42f390f2e3a1b1c4c7cee637eff8bef8f86d8231d2fcf49d30cedc52f2",
+              "io.stat": "259:1 rbytes=18558816256 wbytes=92269502464 rios=594124 wios=11669562 dbytes=0 dios=0\n8:16 rbytes=4096 wbytes=0 rios=1 wios=0 dbytes=0 dios=0",
+              "memory.current": "7939153920",
+              "memory.events": "low 0\nhigh 0\nmax 16488\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0",
+              "memory.max": "12884901888",
+              "memory.peak": "12884922368",
+              "running": true
+            }
+          },
+          "region_count": 252,
+          "stores": {
+            "count": 1,
+            "stores": [
+              {
+                "status": {
+                  "available": "386.3GiB",
+                  "capacity": "879.1GiB",
+                  "last_heartbeat_ts": "2026-11-12T11:48:16.388156375Z",
+                  "leader_count": 252,
+                  "leader_score": 252,
+                  "leader_size": 11945,
+                  "leader_weight": 1,
+                  "region_count": 252,
+                  "region_score": 18490.833360648074,
+                  "region_size": 11945,
+                  "region_weight": 1,
+                  "slow_score": 1,
+                  "slow_trend": {
+                    "cause_rate": 0,
+                    "cause_value": 250038.0602006689,
+                    "result_rate": 0,
+                    "result_value": 3
+                  },
+                  "start_ts": "2026-11-12T11:02:56Z",
+                  "uptime": "45m20.388156375s",
+                  "used_size": "14.71GiB"
+                },
+                "store": {
+                  "address": "127.0.0.1:31761",
+                  "deploy_path": "/",
+                  "git_hash": "f5b820a91a6403ba11bba1bbcb3e3cca3e0d88db",
+                  "id": 1,
+                  "last_heartbeat": 1794484096388156375,
+                  "node_state": 1,
+                  "peer_address": "127.0.0.1:31761",
+                  "start_timestamp": 1794481376,
+                  "state_name": "Up",
+                  "status_address": "127.0.0.1:31781",
+                  "version": "9.0.0-beta.2"
+                }
+              }
+            ]
+          },
+          "time": 1794484100.1108756,
+          "topology_sha256": "1e7a79ec7e8420a9efb1db4768f7f2857217e3bec2fb58922fae33c2f2f452a8",
+          "write_bytes": 92269502464
+        },
+        "purpose": "primary-import-and-query",
+        "start": {
+          "background_metrics": [
+            "tikv_engine_num_immutable_mem_table{cf=\"default\",db=\"kv\"} 0",
+            "tikv_engine_num_immutable_mem_table{cf=\"lock\",db=\"kv\"} 0",
+            "tikv_engine_num_immutable_mem_table{cf=\"raft\",db=\"kv\"} 0",
+            "tikv_engine_num_immutable_mem_table{cf=\"write\",db=\"kv\"} 0",
+            "tikv_engine_num_running_compactions{db=\"kv\"} 0",
+            "tikv_engine_num_running_flushes{db=\"kv\"} 0",
+            "tikv_engine_pending_compaction_bytes{cf=\"default\",db=\"kv\"} 0",
+            "tikv_engine_pending_compaction_bytes{cf=\"lock\",db=\"kv\"} 0",
+            "tikv_engine_pending_compaction_bytes{cf=\"raft\",db=\"kv\"} 0",
+            "tikv_engine_pending_compaction_bytes{cf=\"write\",db=\"kv\"} 0"
+          ],
+          "background_total": 0.0,
+          "containers": {
+            "sptag-bdc176fc-10m-shared1-pd": {
+              "cpu.max": "200000 100000",
+              "cpu.stat": "usage_usec 568033\nuser_usec 359541\nsystem_usec 208491\nnice_usec 0\ncore_sched.force_idle_usec 0\nnr_periods 149\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0",
+              "id": "b9b1c386fb98c391c403f7e4bffb459f37f45a86d2240ff763d126d77284f9c5",
+              "image": "pingcap/pd@sha256:2a79836fcfe4948103b9eed9f69cc664208c3e6d5bae5e12d0c01e29c3d1598e",
+              "image_id": "sha256:4996a18bf689914db5820748342710b9a37ed0aaa7816aec4a1e09e5a6b9c401",
+              "io.stat": "259:1 rbytes=229376 wbytes=315392 rios=25 wios=56 dbytes=0 dios=0",
+              "memory.current": "57696256",
+              "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0",
+              "memory.max": "2147483648",
+              "memory.peak": "58101760",
+              "running": true
+            },
+            "sptag-bdc176fc-10m-shared1-tikv": {
+              "cpu.max": "800000 100000",
+              "cpu.stat": "usage_usec 4356987\nuser_usec 3194640\nsystem_usec 1162347\nnice_usec 0\ncore_sched.force_idle_usec 0\nnr_periods 119\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0",
+              "id": "35b11dd59cd5908a2261c6396f01ec516b0e6624eed4136b73c61914e66995a9",
+              "image": "pingcap/tikv@sha256:b6893e84e1914cff9fd262daac479ab24ef07ad99b15fd2b33457d02cb9ee38a",
+              "image_id": "sha256:a55a2a42f390f2e3a1b1c4c7cee637eff8bef8f86d8231d2fcf49d30cedc52f2",
+              "io.stat": "259:1 rbytes=376832 wbytes=172032 rios=83 wios=17 dbytes=0 dios=0\n8:16 rbytes=4096 wbytes=0 rios=1 wios=0 dbytes=0 dios=0",
+              "memory.current": "2574954496",
+              "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0",
+              "memory.max": "12884901888",
+              "memory.peak": "2576015360",
+              "running": true
+            }
+          },
+          "region_count": 5,
+          "stores": {
+            "count": 1,
+            "stores": [
+              {
+                "status": {
+                  "available": "420.3GiB",
+                  "capacity": "879.1GiB",
+                  "last_heartbeat_ts": "2026-11-12T11:03:06.115672032Z",
+                  "leader_count": 5,
+                  "leader_score": 5,
+                  "leader_size": 0,
+                  "leader_weight": 1,
+                  "region_count": 5,
+                  "region_score": 0,
+                  "region_size": 0,
+                  "region_weight": 1,
+                  "slow_score": 1,
+                  "slow_trend": {
+                    "cause_rate": 0,
+                    "cause_value": 250071.78787878787,
+                    "result_rate": 0,
+                    "result_value": 0
+                  },
+                  "start_ts": "2026-11-12T11:02:56Z",
+                  "uptime": "10.115672032s",
+                  "used_size": "9.055GiB"
+                },
+                "store": {
+                  "address": "127.0.0.1:31761",
+                  "deploy_path": "/",
+                  "git_hash": "f5b820a91a6403ba11bba1bbcb3e3cca3e0d88db",
+                  "id": 1,
+                  "last_heartbeat": 1794481386115672032,
+                  "node_state": 1,
+                  "peer_address": "127.0.0.1:31761",
+                  "start_timestamp": 1794481376,
+                  "state_name": "Up",
+                  "status_address": "127.0.0.1:31781",
+                  "version": "9.0.0-beta.2"
+                }
+              }
+            ]
+          },
+          "time": 1794481388.0437837,
+          "topology_sha256": "eb5d8d5e813790864de0add17b554cb63bf4fbfef690b9c55d93e5610cbf0470",
+          "write_bytes": 172032
+        },
+        "stopped": {
+          "final_metrics_may_be_unavailable_after_server_failure": true,
+          "ports_closed": true,
+          "running": false,
+          "time": 1794484121.0806203
+        }
+      }
+    ],
+    "region_count_end": 252,
+    "region_count_start": 5,
+    "stopped": {
+      "final_metrics_may_be_unavailable_after_server_failure": true,
+      "ports_closed": true,
+      "running": false,
+      "time": 1794484121.0806203
+    }
+  },
+  "shared1-r0-direct": {
+    "containers": {
+      "sptag-bdc176fc-10m-shared1-r0-direct-pd": {
+        "cpu_quota": "200000 100000",
+        "cpu_usage_seconds": 167.556598,
+        "io_usage": {
+          "dbytes": 0,
+          "dios": 0,
+          "rbytes": 118784,
+          "rios": 9,
+          "wbytes": 14966784,
+          "wios": 2926
+        },
+        "lifecycle_count": 2,
+        "memory_end_bytes": 239095808,
+        "memory_events": "high 0\nlow 0\nmax 0\noom 0\noom_group_kill 0\noom_kill 0\nsock_throttled 0",
+        "memory_limit_bytes": 2147483648,
+        "memory_peak_bytes": 242884608,
+        "scope": "Sums of individual server cgroup lifecycles, including excluded import/recovery/Close/retirement/verification; counters are never subtracted across restart resets. Complete per-lifecycle start/end and perphase5s samples retained."
+      },
+      "sptag-bdc176fc-10m-shared1-r0-direct-tikv": {
+        "cpu_quota": "800000 100000",
+        "cpu_usage_seconds": 2761.907216,
+        "io_usage": {
+          "dbytes": 0,
+          "dios": 0,
+          "rbytes": 18190336000,
+          "rios": 864081,
+          "wbytes": 91215917056,
+          "wios": 11667678
+        },
+        "lifecycle_count": 2,
+        "memory_end_bytes": 8933511168,
+        "memory_events": "high 0\nlow 0\nmax 20364\noom 0\noom_group_kill 0\noom_kill 0\nsock_throttled 0",
+        "memory_limit_bytes": 12884901888,
+        "memory_peak_bytes": 12885065728,
+        "scope": "Sums of individual server cgroup lifecycles, including excluded import/recovery/Close/retirement/verification; counters are never subtracted across restart resets. Complete per-lifecycle start/end and perphase5s samples retained."
+      }
+    },
+    "lifecycles": [
+      {
+        "end": {
+          "background_metrics": [
+            "tikv_engine_num_immutable_mem_table{cf=\"default\",db=\"kv\"} 0",
+            "tikv_engine_num_immutable_mem_table{cf=\"lock\",db=\"kv\"} 0",
+            "tikv_engine_num_immutable_mem_table{cf=\"raft\",db=\"kv\"} 0",
+            "tikv_engine_num_immutable_mem_table{cf=\"write\",db=\"kv\"} 0",
+            "tikv_engine_num_running_compactions{db=\"kv\"} 0",
+            "tikv_engine_num_running_flushes{db=\"kv\"} 0",
+            "tikv_engine_pending_compaction_bytes{cf=\"default\",db=\"kv\"} 0",
+            "tikv_engine_pending_compaction_bytes{cf=\"lock\",db=\"kv\"} 0",
+            "tikv_engine_pending_compaction_bytes{cf=\"raft\",db=\"kv\"} 0",
+            "tikv_engine_pending_compaction_bytes{cf=\"write\",db=\"kv\"} 0"
+          ],
+          "background_total": 0.0,
+          "containers": {
+            "sptag-bdc176fc-10m-shared1-r0-direct-pd": {
+              "cpu.max": "200000 100000",
+              "cpu.stat": "usage_usec 105546846\nuser_usec 100387351\nsystem_usec 5159495\nnice_usec 0\ncore_sched.force_idle_usec 0\nnr_periods 14131\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0",
+              "id": "7b27aa93da4c77bb5a9d53fa1bee003a061faac3a194007f03b61a2fc1d032fd",
+              "image": "pingcap/pd@sha256:2a79836fcfe4948103b9eed9f69cc664208c3e6d5bae5e12d0c01e29c3d1598e",
+              "image_id": "sha256:4996a18bf689914db5820748342710b9a37ed0aaa7816aec4a1e09e5a6b9c401",
+              "io.stat": "259:1 rbytes=643072 wbytes=10592256 rios=36 wios=1980 dbytes=0 dios=0",
+              "memory.current": "236425216",
+              "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0",
+              "memory.max": "2147483648",
+              "memory.peak": "239988736",
+              "running": true
+            },
+            "sptag-bdc176fc-10m-shared1-r0-direct-tikv": {
+              "cpu.max": "800000 100000",
+              "cpu.stat": "usage_usec 1547866813\nuser_usec 945386700\nsystem_usec 602480112\nnice_usec 0\ncore_sched.force_idle_usec 0\nnr_periods 14105\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0",
+              "id": "b355d4a574fac65b4fb8af779f4cbdc1158c34d338e35f48ac5d0da665165dc8",
+              "image": "pingcap/tikv@sha256:b6893e84e1914cff9fd262daac479ab24ef07ad99b15fd2b33457d02cb9ee38a",
+              "image_id": "sha256:a55a2a42f390f2e3a1b1c4c7cee637eff8bef8f86d8231d2fcf49d30cedc52f2",
+              "io.stat": "259:1 rbytes=8925233152 wbytes=68226359296 rios=622525 wios=6871386 dbytes=0 dios=0",
+              "memory.current": "12849209344",
+              "memory.events": "low 0\nhigh 0\nmax 16311\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0",
+              "memory.max": "12884901888",
+              "memory.peak": "12885065728",
+              "running": true
+            }
+          },
+          "region_count": 252,
+          "stores": {
+            "count": 1,
+            "stores": [
+              {
+                "status": {
+                  "available": "342.8GiB",
+                  "capacity": "879.1GiB",
+                  "last_heartbeat_ts": "2026-11-12T12:13:17.185859169Z",
+                  "leader_count": 252,
+                  "leader_score": 252,
+                  "leader_size": 11849,
+                  "leader_weight": 1,
+                  "region_count": 252,
+                  "region_score": 18915.961159923827,
+                  "region_size": 11849,
+                  "region_weight": 1,
+                  "slow_score": 1,
+                  "slow_trend": {
+                    "cause_rate": 0,
+                    "cause_value": 250032.58389261746,
+                    "result_rate": 840274.5690128367,
+                    "result_value": 35337
+                  },
+                  "start_ts": "2026-11-12T11:49:47Z",
+                  "uptime": "23m30.185859169s",
+                  "used_size": "22.39GiB"
+                },
+                "store": {
+                  "address": "127.0.0.1:31761",
+                  "deploy_path": "/",
+                  "git_hash": "f5b820a91a6403ba11bba1bbcb3e3cca3e0d88db",
+                  "id": 1,
+                  "last_heartbeat": 1794485597185859169,
+                  "node_state": 1,
+                  "peer_address": "127.0.0.1:31761",
+                  "start_timestamp": 1794484187,
+                  "state_name": "Up",
+                  "status_address": "127.0.0.1:31781",
+                  "version": "9.0.0-beta.2"
+                }
+              }
+            ]
+          },
+          "time": 1794485598.3377593,
+          "topology_sha256": "69914732f92c296a93511b5d20d5f55a9bf6a35da8d70559c533c887b20a91be",
+          "write_bytes": 68226359296
+        },
+        "purpose": "primary-import-and-query",
+        "start": {
+          "background_metrics": [
+            "tikv_engine_num_immutable_mem_table{cf=\"default\",db=\"kv\"} 0",
+            "tikv_engine_num_immutable_mem_table{cf=\"lock\",db=\"kv\"} 0",
+            "tikv_engine_num_immutable_mem_table{cf=\"raft\",db=\"kv\"} 0",
+            "tikv_engine_num_immutable_mem_table{cf=\"write\",db=\"kv\"} 0",
+            "tikv_engine_num_running_compactions{db=\"kv\"} 0",
+            "tikv_engine_num_running_flushes{db=\"kv\"} 0",
+            "tikv_engine_pending_compaction_bytes{cf=\"default\",db=\"kv\"} 0",
+            "tikv_engine_pending_compaction_bytes{cf=\"lock\",db=\"kv\"} 0",
+            "tikv_engine_pending_compaction_bytes{cf=\"raft\",db=\"kv\"} 0",
+            "tikv_engine_pending_compaction_bytes{cf=\"write\",db=\"kv\"} 0"
+          ],
+          "background_total": 0.0,
+          "containers": {
+            "sptag-bdc176fc-10m-shared1-r0-direct-pd": {
+              "cpu.max": "200000 100000",
+              "cpu.stat": "usage_usec 644151\nuser_usec 457545\nsystem_usec 186606\nnice_usec 0\ncore_sched.force_idle_usec 0\nnr_periods 137\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0",
+              "id": "7b27aa93da4c77bb5a9d53fa1bee003a061faac3a194007f03b61a2fc1d032fd",
+              "image": "pingcap/pd@sha256:2a79836fcfe4948103b9eed9f69cc664208c3e6d5bae5e12d0c01e29c3d1598e",
+              "image_id": "sha256:4996a18bf689914db5820748342710b9a37ed0aaa7816aec4a1e09e5a6b9c401",
+              "io.stat": "259:1 rbytes=606208 wbytes=905216 rios=31 wios=160 dbytes=0 dios=0",
+              "memory.current": "49061888",
+              "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0",
+              "memory.max": "2147483648",
+              "memory.peak": "49078272",
+              "running": true
+            },
+            "sptag-bdc176fc-10m-shared1-r0-direct-tikv": {
+              "cpu.max": "800000 100000",
+              "cpu.stat": "usage_usec 4581605\nuser_usec 3221327\nsystem_usec 1360277\nnice_usec 0\ncore_sched.force_idle_usec 0\nnr_periods 121\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0",
+              "id": "b355d4a574fac65b4fb8af779f4cbdc1158c34d338e35f48ac5d0da665165dc8",
+              "image": "pingcap/tikv@sha256:b6893e84e1914cff9fd262daac479ab24ef07ad99b15fd2b33457d02cb9ee38a",
+              "image_id": "sha256:a55a2a42f390f2e3a1b1c4c7cee637eff8bef8f86d8231d2fcf49d30cedc52f2",
+              "io.stat": "259:1 rbytes=8192 wbytes=233472 rios=1 wios=32 dbytes=0 dios=0",
+              "memory.current": "2574012416",
+              "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0",
+              "memory.max": "12884901888",
+              "memory.peak": "2575384576",
+              "running": true
+            }
+          },
+          "region_count": 5,
+          "stores": {
+            "count": 1,
+            "stores": [
+              {
+                "status": {
+                  "available": "377.3GiB",
+                  "capacity": "879.1GiB",
+                  "last_heartbeat_ts": "2026-11-12T11:49:57.046781846Z",
+                  "leader_count": 5,
+                  "leader_score": 5,
+                  "leader_size": 4,
+                  "leader_weight": 1,
+                  "region_count": 5,
+                  "region_score": 6.222129028464494,
+                  "region_size": 4,
+                  "region_weight": 1,
+                  "slow_score": 1,
+                  "slow_trend": {
+                    "cause_rate": 0,
+                    "cause_value": 250061.12626262626,
+                    "result_rate": 0,
+                    "result_value": 0
+                  },
+                  "start_ts": "2026-11-12T11:49:47Z",
+                  "uptime": "10.046781846s",
+                  "used_size": "9.055GiB"
+                },
+                "store": {
+                  "address": "127.0.0.1:31761",
+                  "deploy_path": "/",
+                  "git_hash": "f5b820a91a6403ba11bba1bbcb3e3cca3e0d88db",
+                  "id": 1,
+                  "last_heartbeat": 1794484197046781846,
+                  "node_state": 1,
+                  "peer_address": "127.0.0.1:31761",
+                  "start_timestamp": 1794484187,
+                  "state_name": "Up",
+                  "status_address": "127.0.0.1:31781",
+                  "version": "9.0.0-beta.2"
+                }
+              }
+            ]
+          },
+          "time": 1794484198.9738016,
+          "topology_sha256": "eb5d8d5e813790864de0add17b554cb63bf4fbfef690b9c55d93e5610cbf0470",
+          "write_bytes": 233472
+        },
+        "stopped": {
+          "final_metrics_may_be_unavailable_after_server_failure": true,
+          "ports_closed": true,
+          "running": false,
+          "time": 1794485619.4021769
+        }
+      },
+      {
+        "end": {
+          "background_metrics": [
+            "tikv_engine_num_immutable_mem_table{cf=\"default\",db=\"kv\"} 0",
+            "tikv_engine_num_immutable_mem_table{cf=\"lock\",db=\"kv\"} 0",
+            "tikv_engine_num_immutable_mem_table{cf=\"raft\",db=\"kv\"} 0",
+            "tikv_engine_num_immutable_mem_table{cf=\"write\",db=\"kv\"} 0",
+            "tikv_engine_num_running_compactions{db=\"kv\"} 0",
+            "tikv_engine_num_running_flushes{db=\"kv\"} 0",
+            "tikv_engine_pending_compaction_bytes{cf=\"default\",db=\"kv\"} 0",
+            "tikv_engine_pending_compaction_bytes{cf=\"lock\",db=\"kv\"} 0",
+            "tikv_engine_pending_compaction_bytes{cf=\"raft\",db=\"kv\"} 0",
+            "tikv_engine_pending_compaction_bytes{cf=\"write\",db=\"kv\"} 0"
+          ],
+          "background_total": 0.0,
+          "containers": {
+            "sptag-bdc176fc-10m-shared1-r0-direct-pd": {
+              "cpu.max": "200000 100000",
+              "cpu.stat": "usage_usec 63964256\nuser_usec 61519540\nsystem_usec 2444715\nnice_usec 0\ncore_sched.force_idle_usec 0\nnr_periods 8727\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0",
+              "id": "7b27aa93da4c77bb5a9d53fa1bee003a061faac3a194007f03b61a2fc1d032fd",
+              "image": "pingcap/pd@sha256:2a79836fcfe4948103b9eed9f69cc664208c3e6d5bae5e12d0c01e29c3d1598e",
+              "image_id": "sha256:4996a18bf689914db5820748342710b9a37ed0aaa7816aec4a1e09e5a6b9c401",
+              "io.stat": "259:1 rbytes=1122304 wbytes=5550080 rios=61 wios=1160 dbytes=0 dios=0",
+              "memory.current": "239095808",
+              "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0",
+              "memory.max": "2147483648",
+              "memory.peak": "242884608",
+              "running": true
+            },
+            "sptag-bdc176fc-10m-shared1-r0-direct-tikv": {
+              "cpu.max": "800000 100000",
+              "cpu.stat": "usage_usec 1238083113\nuser_usec 727866913\nsystem_usec 510216199\nnice_usec 0\ncore_sched.force_idle_usec 0\nnr_periods 8681\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0",
+              "id": "b355d4a574fac65b4fb8af779f4cbdc1158c34d338e35f48ac5d0da665165dc8",
+              "image": "pingcap/tikv@sha256:b6893e84e1914cff9fd262daac479ab24ef07ad99b15fd2b33457d02cb9ee38a",
+              "image_id": "sha256:a55a2a42f390f2e3a1b1c4c7cee637eff8bef8f86d8231d2fcf49d30cedc52f2",
+              "io.stat": "259:1 rbytes=25076023296 wbytes=24237887488 rios=420186 wios=4801242 dbytes=0 dios=0\n8:16 rbytes=4096 wbytes=0 rios=1 wios=0 dbytes=0 dios=0",
+              "memory.current": "8933511168",
+              "memory.events": "low 0\nhigh 0\nmax 4053\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0",
+              "memory.max": "12884901888",
+              "memory.peak": "12884901888",
+              "running": true
+            }
+          },
+          "region_count": 252,
+          "stores": {
+            "count": 1,
+            "stores": [
+              {
+                "status": {
+                  "available": "239GiB",
+                  "capacity": "879.1GiB",
+                  "last_heartbeat_ts": "2026-11-12T14:02:41.118341364Z",
+                  "leader_count": 252,
+                  "leader_score": 252,
+                  "leader_size": 6126,
+                  "leader_weight": 1,
+                  "region_count": 252,
+                  "region_score": 11211.805350253779,
+                  "region_size": 6126,
+                  "region_weight": 1,
+                  "slow_score": 1,
+                  "slow_trend": {
+                    "cause_rate": 0,
+                    "cause_value": 250037.70234113713,
+                    "result_rate": 0,
+                    "result_value": 3
+                  },
+                  "start_ts": "2026-11-12T13:48:31Z",
+                  "uptime": "14m10.118341364s",
+                  "used_size": "13.01GiB"
+                },
+                "store": {
+                  "address": "127.0.0.1:31761",
+                  "deploy_path": "/",
+                  "git_hash": "f5b820a91a6403ba11bba1bbcb3e3cca3e0d88db",
+                  "id": 1,
+                  "last_heartbeat": 1794492161118341364,
+                  "node_state": 1,
+                  "peer_address": "127.0.0.1:31761",
+                  "start_timestamp": 1794491311,
+                  "state_name": "Up",
+                  "status_address": "127.0.0.1:31781",
+                  "version": "9.0.0-beta.2"
+                }
+              }
+            ]
+          },
+          "time": 1794492166.5870974,
+          "topology_sha256": "69914732f92c296a93511b5d20d5f55a9bf6a35da8d70559c533c887b20a91be",
+          "write_bytes": 24237887488
+        },
+        "purpose": "excluded-failed-generation-retirement",
+        "start": {
+          "background_metrics": [
+            "tikv_engine_num_immutable_mem_table{cf=\"default\",db=\"kv\"} 0",
+            "tikv_engine_num_immutable_mem_table{cf=\"lock\",db=\"kv\"} 0",
+            "tikv_engine_num_immutable_mem_table{cf=\"raft\",db=\"kv\"} 0",
+            "tikv_engine_num_immutable_mem_table{cf=\"write\",db=\"kv\"} 0",
+            "tikv_engine_num_running_compactions{db=\"kv\"} 1",
+            "tikv_engine_num_running_flushes{db=\"kv\"} 0",
+            "tikv_engine_pending_compaction_bytes{cf=\"default\",db=\"kv\"} 3214916213",
+            "tikv_engine_pending_compaction_bytes{cf=\"lock\",db=\"kv\"} 0",
+            "tikv_engine_pending_compaction_bytes{cf=\"raft\",db=\"kv\"} 0",
+            "tikv_engine_pending_compaction_bytes{cf=\"write\",db=\"kv\"} 0"
+          ],
+          "background_total": 3214916214.0,
+          "containers": {
+            "sptag-bdc176fc-10m-shared1-r0-direct-pd": {
+              "cpu.max": "200000 100000",
+              "cpu.stat": "usage_usec 1310353\nuser_usec 1047650\nsystem_usec 262703\nnice_usec 0\ncore_sched.force_idle_usec 0\nnr_periods 287\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0",
+              "id": "7b27aa93da4c77bb5a9d53fa1bee003a061faac3a194007f03b61a2fc1d032fd",
+              "image": "pingcap/pd@sha256:2a79836fcfe4948103b9eed9f69cc664208c3e6d5bae5e12d0c01e29c3d1598e",
+              "image_id": "sha256:4996a18bf689914db5820748342710b9a37ed0aaa7816aec4a1e09e5a6b9c401",
+              "io.stat": "259:1 rbytes=1040384 wbytes=270336 rios=57 wios=54 dbytes=0 dios=0",
+              "memory.current": "170160128",
+              "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0",
+              "memory.max": "2147483648",
+              "memory.peak": "170164224",
+              "running": true
+            },
+            "sptag-bdc176fc-10m-shared1-r0-direct-tikv": {
+              "cpu.max": "800000 100000",
+              "cpu.stat": "usage_usec 19461105\nuser_usec 8354182\nsystem_usec 11106922\nnice_usec 0\ncore_sched.force_idle_usec 0\nnr_periods 241\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0",
+              "id": "b355d4a574fac65b4fb8af779f4cbdc1158c34d338e35f48ac5d0da665165dc8",
+              "image": "pingcap/tikv@sha256:b6893e84e1914cff9fd262daac479ab24ef07ad99b15fd2b33457d02cb9ee38a",
+              "image_id": "sha256:a55a2a42f390f2e3a1b1c4c7cee637eff8bef8f86d8231d2fcf49d30cedc52f2",
+              "io.stat": "259:1 rbytes=15810912256 wbytes=1248096256 rios=178629 wios=4918 dbytes=0 dios=0\n8:16 rbytes=4096 wbytes=0 rios=1 wios=0 dbytes=0 dios=0",
+              "memory.current": "9954467840",
+              "memory.events": "low 0\nhigh 0\nmax 1549\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0",
+              "memory.max": "12884901888",
+              "memory.peak": "12884901888",
+              "running": true
+            }
+          },
+          "region_count": 252,
+          "stores": {
+            "count": 1,
+            "stores": [
+              {
+                "status": {
+                  "available": "229.8GiB",
+                  "capacity": "879.1GiB",
+                  "last_heartbeat_ts": "2026-11-12T13:48:41.035429912Z",
+                  "leader_count": 252,
+                  "leader_score": 252,
+                  "leader_size": 0,
+                  "leader_weight": 1,
+                  "region_count": 252,
+                  "region_score": 0,
+                  "region_size": 0,
+                  "region_weight": 1,
+                  "slow_score": 1,
+                  "slow_trend": {
+                    "cause_rate": 0,
+                    "cause_value": 250052.44444444444,
+                    "result_rate": 0,
+                    "result_value": 0
+                  },
+                  "start_ts": "2026-11-12T13:48:31Z",
+                  "uptime": "10.035429912s",
+                  "used_size": "20.85GiB"
+                },
+                "store": {
+                  "address": "127.0.0.1:31761",
+                  "deploy_path": "/",
+                  "git_hash": "f5b820a91a6403ba11bba1bbcb3e3cca3e0d88db",
+                  "id": 1,
+                  "last_heartbeat": 1794491321035429912,
+                  "node_state": 1,
+                  "peer_address": "127.0.0.1:31761",
+                  "start_timestamp": 1794491311,
+                  "state_name": "Up",
+                  "status_address": "127.0.0.1:31781",
+                  "version": "9.0.0-beta.2"
+                }
+              }
+            ]
+          },
+          "time": 1794491322.6211288,
+          "topology_sha256": "69914732f92c296a93511b5d20d5f55a9bf6a35da8d70559c533c887b20a91be",
+          "write_bytes": 1248096256
+        },
+        "stopped": {
+          "final_metrics_may_be_unavailable_after_server_failure": true,
+          "ports_closed": true,
+          "running": false,
+          "time": 1794492187.6098738
+        }
+      }
+    ],
+    "region_count_end": 252,
+    "region_count_start": 5,
+    "stopped": {
+      "final_metrics_may_be_unavailable_after_server_failure": true,
+      "ports_closed": true,
+      "running": false,
+      "time": 1794492187.6098738
+    }
+  },
+  "shared1-r0-managed": {
+    "containers": {
+      "sptag-bdc176fc-10m-shared1-r0-managed-pd": {
+        "cpu_quota": "200000 100000",
+        "cpu_usage_seconds": 170.247207,
+        "io_usage": {
+          "dbytes": 0,
+          "dios": 0,
+          "rbytes": 524288,
+          "rios": 13,
+          "wbytes": 15613952,
+          "wios": 2961
+        },
+        "lifecycle_count": 1,
+        "memory_end_bytes": 238485504,
+        "memory_events": "high 0\nlow 0\nmax 0\noom 0\noom_group_kill 0\noom_kill 0\nsock_throttled 0",
+        "memory_limit_bytes": 2147483648,
+        "memory_peak_bytes": 240775168,
+        "scope": "Sums of individual server cgroup lifecycles, including excluded import/recovery/Close/retirement/verification; counters are never subtracted across restart resets. Complete per-lifecycle start/end and perphase5s samples retained."
+      },
+      "sptag-bdc176fc-10m-shared1-r0-managed-tikv": {
+        "cpu_quota": "800000 100000",
+        "cpu_usage_seconds": 2766.6917,
+        "io_usage": {
+          "dbytes": 0,
+          "dios": 0,
+          "rbytes": 15677571072,
+          "rios": 931721,
+          "wbytes": 92181954560,
+          "wios": 11670154
+        },
+        "lifecycle_count": 1,
+        "memory_end_bytes": 7963058176,
+        "memory_events": "high 0\nlow 0\nmax 18454\noom 0\noom_group_kill 0\noom_kill 0\nsock_throttled 0",
+        "memory_limit_bytes": 12884901888,
+        "memory_peak_bytes": 12885078016,
+        "scope": "Sums of individual server cgroup lifecycles, including excluded import/recovery/Close/retirement/verification; counters are never subtracted across restart resets. Complete per-lifecycle start/end and perphase5s samples retained."
+      }
+    },
+    "lifecycles": [
+      {
+        "end": {
+          "background_metrics": [
+            "tikv_engine_num_immutable_mem_table{cf=\"default\",db=\"kv\"} 0",
+            "tikv_engine_num_immutable_mem_table{cf=\"lock\",db=\"kv\"} 0",
+            "tikv_engine_num_immutable_mem_table{cf=\"raft\",db=\"kv\"} 0",
+            "tikv_engine_num_immutable_mem_table{cf=\"write\",db=\"kv\"} 0",
+            "tikv_engine_num_running_compactions{db=\"kv\"} 0",
+            "tikv_engine_num_running_flushes{db=\"kv\"} 0",
+            "tikv_engine_pending_compaction_bytes{cf=\"default\",db=\"kv\"} 0",
+            "tikv_engine_pending_compaction_bytes{cf=\"lock\",db=\"kv\"} 0",
+            "tikv_engine_pending_compaction_bytes{cf=\"raft\",db=\"kv\"} 0",
+            "tikv_engine_pending_compaction_bytes{cf=\"write\",db=\"kv\"} 0"
+          ],
+          "background_total": 0.0,
+          "containers": {
+            "sptag-bdc176fc-10m-shared1-r0-managed-pd": {
+              "cpu.max": "200000 100000",
+              "cpu.stat": "usage_usec 170881614\nuser_usec 163929327\nsystem_usec 6952287\nnice_usec 0\ncore_sched.force_idle_usec 0\nnr_periods 22715\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0",
+              "id": "7c6e275a362eab3e6c045098fa5e097b09b62e2cfe8c8c12a14f91f53023a65e",
+              "image": "pingcap/pd@sha256:2a79836fcfe4948103b9eed9f69cc664208c3e6d5bae5e12d0c01e29c3d1598e",
+              "image_id": "sha256:4996a18bf689914db5820748342710b9a37ed0aaa7816aec4a1e09e5a6b9c401",
+              "io.stat": "259:1 rbytes=1286144 wbytes=16531456 rios=34 wios=3124 dbytes=0 dios=0",
+              "memory.current": "238485504",
+              "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0",
+              "memory.max": "2147483648",
+              "memory.peak": "240775168",
+              "running": true
+            },
+            "sptag-bdc176fc-10m-shared1-r0-managed-tikv": {
+              "cpu.max": "800000 100000",
+              "cpu.stat": "usage_usec 2771193452\nuser_usec 1671562112\nsystem_usec 1099631339\nnice_usec 0\ncore_sched.force_idle_usec 0\nnr_periods 22687\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0",
+              "id": "444d37be5313c3e09949fb41f26ffea8ea5c9021ee2c6be28c2ba468ae025db6",
+              "image": "pingcap/tikv@sha256:b6893e84e1914cff9fd262daac479ab24ef07ad99b15fd2b33457d02cb9ee38a",
+              "image_id": "sha256:a55a2a42f390f2e3a1b1c4c7cee637eff8bef8f86d8231d2fcf49d30cedc52f2",
+              "io.stat": "259:1 rbytes=15682244608 wbytes=92182188032 rios=931787 wios=11670186 dbytes=0 dios=0",
+              "memory.current": "7963058176",
+              "memory.events": "low 0\nhigh 0\nmax 18454\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0",
+              "memory.max": "12884901888",
+              "memory.peak": "12885078016",
+              "running": true
+            }
+          },
+          "region_count": 252,
+          "stores": {
+            "count": 1,
+            "stores": [
+              {
+                "status": {
+                  "available": "194.5GiB",
+                  "capacity": "879.1GiB",
+                  "last_heartbeat_ts": "2026-11-12T14:56:59.772888653Z",
+                  "leader_count": 252,
+                  "leader_score": 252,
+                  "leader_size": 9970,
+                  "leader_weight": 1,
+                  "region_count": 252,
+                  "region_score": 21308.629720604233,
+                  "region_size": 9970,
+                  "region_weight": 1,
+                  "slow_score": 1,
+                  "slow_trend": {
+                    "cause_rate": 0,
+                    "cause_value": 250035.34949832776,
+                    "result_rate": 0,
+                    "result_value": 3
+                  },
+                  "start_ts": "2026-11-12T14:19:19Z",
+                  "uptime": "37m40.772888653s",
+                  "used_size": "16.08GiB"
+                },
+                "store": {
+                  "address": "127.0.0.1:31761",
+                  "deploy_path": "/",
+                  "git_hash": "f5b820a91a6403ba11bba1bbcb3e3cca3e0d88db",
+                  "id": 1,
+                  "last_heartbeat": 1794495419772888653,
+                  "node_state": 1,
+                  "peer_address": "127.0.0.1:31761",
+                  "start_timestamp": 1794493159,
+                  "state_name": "Up",
+                  "status_address": "127.0.0.1:31781",
+                  "version": "9.0.0-beta.2"
+                }
+              }
+            ]
+          },
+          "time": 1794495429.0880523,
+          "topology_sha256": "b0d1dab1388efb4a85adfb94858b60461e8c4d4150ddca14838a135d2903069b",
+          "write_bytes": 92182188032
+        },
+        "purpose": "primary-import-and-query",
+        "start": {
+          "background_metrics": [
+            "tikv_engine_num_immutable_mem_table{cf=\"default\",db=\"kv\"} 0",
+            "tikv_engine_num_immutable_mem_table{cf=\"lock\",db=\"kv\"} 0",
+            "tikv_engine_num_immutable_mem_table{cf=\"raft\",db=\"kv\"} 0",
+            "tikv_engine_num_immutable_mem_table{cf=\"write\",db=\"kv\"} 0",
+            "tikv_engine_num_running_compactions{db=\"kv\"} 0",
+            "tikv_engine_num_running_flushes{db=\"kv\"} 0",
+            "tikv_engine_pending_compaction_bytes{cf=\"default\",db=\"kv\"} 0",
+            "tikv_engine_pending_compaction_bytes{cf=\"lock\",db=\"kv\"} 0",
+            "tikv_engine_pending_compaction_bytes{cf=\"raft\",db=\"kv\"} 0",
+            "tikv_engine_pending_compaction_bytes{cf=\"write\",db=\"kv\"} 0"
+          ],
+          "background_total": 0.0,
+          "containers": {
+            "sptag-bdc176fc-10m-shared1-r0-managed-pd": {
+              "cpu.max": "200000 100000",
+              "cpu.stat": "usage_usec 634407\nuser_usec 416840\nsystem_usec 217566\nnice_usec 0\ncore_sched.force_idle_usec 0\nnr_periods 138\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0",
+              "id": "7c6e275a362eab3e6c045098fa5e097b09b62e2cfe8c8c12a14f91f53023a65e",
+              "image": "pingcap/pd@sha256:2a79836fcfe4948103b9eed9f69cc664208c3e6d5bae5e12d0c01e29c3d1598e",
+              "image_id": "sha256:4996a18bf689914db5820748342710b9a37ed0aaa7816aec4a1e09e5a6b9c401",
+              "io.stat": "259:1 rbytes=761856 wbytes=917504 rios=21 wios=163 dbytes=0 dios=0",
+              "memory.current": "50151424",
+              "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0",
+              "memory.max": "2147483648",
+              "memory.peak": "51134464",
+              "running": true
+            },
+            "sptag-bdc176fc-10m-shared1-r0-managed-tikv": {
+              "cpu.max": "800000 100000",
+              "cpu.stat": "usage_usec 4501752\nuser_usec 3193212\nsystem_usec 1308539\nnice_usec 0\ncore_sched.force_idle_usec 0\nnr_periods 121\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0",
+              "id": "444d37be5313c3e09949fb41f26ffea8ea5c9021ee2c6be28c2ba468ae025db6",
+              "image": "pingcap/tikv@sha256:b6893e84e1914cff9fd262daac479ab24ef07ad99b15fd2b33457d02cb9ee38a",
+              "image_id": "sha256:a55a2a42f390f2e3a1b1c4c7cee637eff8bef8f86d8231d2fcf49d30cedc52f2",
+              "io.stat": "259:1 rbytes=4673536 wbytes=233472 rios=66 wios=32 dbytes=0 dios=0",
+              "memory.current": "2579030016",
+              "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0",
+              "memory.max": "12884901888",
+              "memory.peak": "2579599360",
+              "running": true
+            }
+          },
+          "region_count": 5,
+          "stores": {
+            "count": 1,
+            "stores": [
+              {
+                "status": {
+                  "available": "218.5GiB",
+                  "capacity": "879.1GiB",
+                  "last_heartbeat_ts": "2026-11-12T14:19:29.54407049Z",
+                  "leader_count": 5,
+                  "leader_score": 5,
+                  "leader_size": 4,
+                  "leader_weight": 1,
+                  "region_count": 5,
+                  "region_score": 7.679088761527588,
+                  "region_size": 4,
+                  "region_weight": 1,
+                  "slow_score": 1,
+                  "slow_trend": {
+                    "cause_rate": 0,
+                    "cause_value": 250074.77777777778,
+                    "result_rate": 0,
+                    "result_value": 0
+                  },
+                  "start_ts": "2026-11-12T14:19:19Z",
+                  "uptime": "10.54407049s",
+                  "used_size": "9.055GiB"
+                },
+                "store": {
+                  "address": "127.0.0.1:31761",
+                  "deploy_path": "/",
+                  "git_hash": "f5b820a91a6403ba11bba1bbcb3e3cca3e0d88db",
+                  "id": 1,
+                  "last_heartbeat": 1794493169544070490,
+                  "node_state": 1,
+                  "peer_address": "127.0.0.1:31761",
+                  "start_timestamp": 1794493159,
+                  "state_name": "Up",
+                  "status_address": "127.0.0.1:31781",
+                  "version": "9.0.0-beta.2"
+                }
+              }
+            ]
+          },
+          "time": 1794493171.4635596,
+          "topology_sha256": "eb5d8d5e813790864de0add17b554cb63bf4fbfef690b9c55d93e5610cbf0470",
+          "write_bytes": 233472
+        },
+        "stopped": {
+          "final_metrics_may_be_unavailable_after_server_failure": true,
+          "ports_closed": true,
+          "running": false,
+          "time": 1794495454.7323098
+        }
+      }
+    ],
+    "region_count_end": 252,
+    "region_count_start": 5,
+    "stopped": {
+      "final_metrics_may_be_unavailable_after_server_failure": true,
+      "ports_closed": true,
+      "running": false,
+      "time": 1794495454.7323098
+    }
+  },
+  "shared32": {
+    "containers": {
+      "sptag-bdc176fc-10m-shared32-pd": {
+        "cpu_quota": "200000 100000",
+        "cpu_usage_seconds": 200.172493,
+        "io_usage": {
+          "dbytes": 0,
+          "dios": 0,
+          "rbytes": 286720,
+          "rios": 12,
+          "wbytes": 19271680,
+          "wios": 3701
+        },
+        "lifecycle_count": 1,
+        "memory_end_bytes": 237375488,
+        "memory_events": "high 0\nlow 0\nmax 0\noom 0\noom_group_kill 0\noom_kill 0\nsock_throttled 0",
+        "memory_limit_bytes": 2147483648,
+        "memory_peak_bytes": 238510080,
+        "scope": "Sums of individual server cgroup lifecycles, including excluded import/recovery/Close/retirement/verification; counters are never subtracted across restart resets. Complete per-lifecycle start/end and perphase5s samples retained."
+      },
+      "sptag-bdc176fc-10m-shared32-tikv": {
+        "cpu_quota": "800000 100000",
+        "cpu_usage_seconds": 3030.963121,
+        "io_usage": {
+          "dbytes": 0,
+          "dios": 0,
+          "rbytes": 16961466368,
+          "rios": 543441,
+          "wbytes": 91141840896,
+          "wios": 11727865
+        },
+        "lifecycle_count": 1,
+        "memory_end_bytes": 8868179968,
+        "memory_events": "high 0\nlow 0\nmax 15217\noom 0\noom_group_kill 0\noom_kill 0\nsock_throttled 0",
+        "memory_limit_bytes": 12884901888,
+        "memory_peak_bytes": 12884934656,
+        "scope": "Sums of individual server cgroup lifecycles, including excluded import/recovery/Close/retirement/verification; counters are never subtracted across restart resets. Complete per-lifecycle start/end and perphase5s samples retained."
+      }
+    },
+    "lifecycles": [
+      {
+        "end": {
+          "background_metrics": [
+            "tikv_engine_num_immutable_mem_table{cf=\"default\",db=\"kv\"} 0",
+            "tikv_engine_num_immutable_mem_table{cf=\"lock\",db=\"kv\"} 0",
+            "tikv_engine_num_immutable_mem_table{cf=\"raft\",db=\"kv\"} 0",
+            "tikv_engine_num_immutable_mem_table{cf=\"write\",db=\"kv\"} 0",
+            "tikv_engine_num_running_compactions{db=\"kv\"} 0",
+            "tikv_engine_num_running_flushes{db=\"kv\"} 0",
+            "tikv_engine_pending_compaction_bytes{cf=\"default\",db=\"kv\"} 0",
+            "tikv_engine_pending_compaction_bytes{cf=\"lock\",db=\"kv\"} 0",
+            "tikv_engine_pending_compaction_bytes{cf=\"raft\",db=\"kv\"} 0",
+            "tikv_engine_pending_compaction_bytes{cf=\"write\",db=\"kv\"} 0"
+          ],
+          "background_total": 0.0,
+          "containers": {
+            "sptag-bdc176fc-10m-shared32-pd": {
+              "cpu.max": "200000 100000",
+              "cpu.stat": "usage_usec 200834605\nuser_usec 192085284\nsystem_usec 8749320\nnice_usec 0\ncore_sched.force_idle_usec 0\nnr_periods 27301\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0",
+              "id": "0680aebe4775432e8b7b70d6b4cc7d98406bfe2ba7b340b97804992bb567d076",
+              "image": "pingcap/pd@sha256:2a79836fcfe4948103b9eed9f69cc664208c3e6d5bae5e12d0c01e29c3d1598e",
+              "image_id": "sha256:4996a18bf689914db5820748342710b9a37ed0aaa7816aec4a1e09e5a6b9c401",
+              "io.stat": "259:1 rbytes=368640 wbytes=20172800 rios=16 wios=3865 dbytes=0 dios=0",
+              "memory.current": "237375488",
+              "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0",
+              "memory.max": "2147483648",
+              "memory.peak": "238510080",
+              "running": true
+            },
+            "sptag-bdc176fc-10m-shared32-tikv": {
+              "cpu.max": "800000 100000",
+              "cpu.stat": "usage_usec 3035537279\nuser_usec 1798274898\nsystem_usec 1237262381\nnice_usec 0\ncore_sched.force_idle_usec 0\nnr_periods 27285\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0",
+              "id": "df3bd2eefd8f4a6af8f14b47f3f720f361ac42921fdee8f45c4ab8e306a3b5e0",
+              "image": "pingcap/tikv@sha256:b6893e84e1914cff9fd262daac479ab24ef07ad99b15fd2b33457d02cb9ee38a",
+              "image_id": "sha256:a55a2a42f390f2e3a1b1c4c7cee637eff8bef8f86d8231d2fcf49d30cedc52f2",
+              "io.stat": "259:1 rbytes=16965189632 wbytes=91142074368 rios=543540 wios=11727897 dbytes=0 dios=0",
+              "memory.current": "8868179968",
+              "memory.events": "low 0\nhigh 0\nmax 15217\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0",
+              "memory.max": "12884901888",
+              "memory.peak": "12884934656",
+              "running": true
+            }
+          },
+          "region_count": 247,
+          "stores": {
+            "count": 1,
+            "stores": [
+              {
+                "status": {
+                  "available": "299.4GiB",
+                  "capacity": "879.1GiB",
+                  "last_heartbeat_ts": "2026-11-12T13:00:07.031347156Z",
+                  "leader_count": 247,
+                  "leader_score": 247,
+                  "leader_size": 9846,
+                  "leader_weight": 1,
+                  "region_count": 247,
+                  "region_score": 16369.753180920748,
+                  "region_size": 9846,
+                  "region_weight": 1,
+                  "slow_score": 1,
+                  "slow_trend": {
+                    "cause_rate": 0,
+                    "cause_value": 250035.22408026757,
+                    "result_rate": 0,
+                    "result_value": 3
+                  },
+                  "start_ts": "2026-11-12T12:14:46Z",
+                  "uptime": "45m21.031347156s",
+                  "used_size": "15.44GiB"
+                },
+                "store": {
+                  "address": "127.0.0.1:31761",
+                  "deploy_path": "/",
+                  "git_hash": "f5b820a91a6403ba11bba1bbcb3e3cca3e0d88db",
+                  "id": 1,
+                  "last_heartbeat": 1794488407031347156,
+                  "node_state": 1,
+                  "peer_address": "127.0.0.1:31761",
+                  "start_timestamp": 1794485686,
+                  "state_name": "Up",
+                  "status_address": "127.0.0.1:31781",
+                  "version": "9.0.0-beta.2"
+                }
+              }
+            ]
+          },
+          "time": 1794488415.0927837,
+          "topology_sha256": "845400541752a24ed9c3999180039fe9136250e6cf1a9c2ac20e8c6b5426a2f2",
+          "write_bytes": 91142074368
+        },
+        "purpose": "primary-import-and-query",
+        "start": {
+          "background_metrics": [
+            "tikv_engine_num_immutable_mem_table{cf=\"default\",db=\"kv\"} 0",
+            "tikv_engine_num_immutable_mem_table{cf=\"lock\",db=\"kv\"} 0",
+            "tikv_engine_num_immutable_mem_table{cf=\"raft\",db=\"kv\"} 0",
+            "tikv_engine_num_immutable_mem_table{cf=\"write\",db=\"kv\"} 0",
+            "tikv_engine_num_running_compactions{db=\"kv\"} 0",
+            "tikv_engine_num_running_flushes{db=\"kv\"} 0",
+            "tikv_engine_pending_compaction_bytes{cf=\"default\",db=\"kv\"} 0",
+            "tikv_engine_pending_compaction_bytes{cf=\"lock\",db=\"kv\"} 0",
+            "tikv_engine_pending_compaction_bytes{cf=\"raft\",db=\"kv\"} 0",
+            "tikv_engine_pending_compaction_bytes{cf=\"write\",db=\"kv\"} 0"
+          ],
+          "background_total": 0.0,
+          "containers": {
+            "sptag-bdc176fc-10m-shared32-pd": {
+              "cpu.max": "200000 100000",
+              "cpu.stat": "usage_usec 662112\nuser_usec 476514\nsystem_usec 185598\nnice_usec 0\ncore_sched.force_idle_usec 0\nnr_periods 137\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0",
+              "id": "0680aebe4775432e8b7b70d6b4cc7d98406bfe2ba7b340b97804992bb567d076",
+              "image": "pingcap/pd@sha256:2a79836fcfe4948103b9eed9f69cc664208c3e6d5bae5e12d0c01e29c3d1598e",
+              "image_id": "sha256:4996a18bf689914db5820748342710b9a37ed0aaa7816aec4a1e09e5a6b9c401",
+              "io.stat": "259:1 rbytes=81920 wbytes=901120 rios=4 wios=164 dbytes=0 dios=0",
+              "memory.current": "47153152",
+              "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0",
+              "memory.max": "2147483648",
+              "memory.peak": "47337472",
+              "running": true
+            },
+            "sptag-bdc176fc-10m-shared32-tikv": {
+              "cpu.max": "800000 100000",
+              "cpu.stat": "usage_usec 4574158\nuser_usec 3219507\nsystem_usec 1354650\nnice_usec 0\ncore_sched.force_idle_usec 0\nnr_periods 121\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0",
+              "id": "df3bd2eefd8f4a6af8f14b47f3f720f361ac42921fdee8f45c4ab8e306a3b5e0",
+              "image": "pingcap/tikv@sha256:b6893e84e1914cff9fd262daac479ab24ef07ad99b15fd2b33457d02cb9ee38a",
+              "image_id": "sha256:a55a2a42f390f2e3a1b1c4c7cee637eff8bef8f86d8231d2fcf49d30cedc52f2",
+              "io.stat": "259:1 rbytes=3723264 wbytes=233472 rios=99 wios=32 dbytes=0 dios=0",
+              "memory.current": "2577821696",
+              "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0",
+              "memory.max": "12884901888",
+              "memory.peak": "2580238336",
+              "running": true
+            }
+          },
+          "region_count": 5,
+          "stores": {
+            "count": 1,
+            "stores": [
+              {
+                "status": {
+                  "available": "333.8GiB",
+                  "capacity": "879.1GiB",
+                  "last_heartbeat_ts": "2026-11-12T12:14:56.767397091Z",
+                  "leader_count": 5,
+                  "leader_score": 5,
+                  "leader_size": 4,
+                  "leader_weight": 1,
+                  "region_count": 5,
+                  "region_score": 6.4317262007985,
+                  "region_size": 4,
+                  "region_weight": 1,
+                  "slow_score": 1,
+                  "slow_trend": {
+                    "cause_rate": 0,
+                    "cause_value": 250083.44949494948,
+                    "result_rate": 0,
+                    "result_value": 0
+                  },
+                  "start_ts": "2026-11-12T12:14:46Z",
+                  "uptime": "10.767397091s",
+                  "used_size": "9.055GiB"
+                },
+                "store": {
+                  "address": "127.0.0.1:31761",
+                  "deploy_path": "/",
+                  "git_hash": "f5b820a91a6403ba11bba1bbcb3e3cca3e0d88db",
+                  "id": 1,
+                  "last_heartbeat": 1794485696767397091,
+                  "node_state": 1,
+                  "peer_address": "127.0.0.1:31761",
+                  "start_timestamp": 1794485686,
+                  "state_name": "Up",
+                  "status_address": "127.0.0.1:31781",
+                  "version": "9.0.0-beta.2"
+                }
+              }
+            ]
+          },
+          "time": 1794485698.6880229,
+          "topology_sha256": "eb5d8d5e813790864de0add17b554cb63bf4fbfef690b9c55d93e5610cbf0470",
+          "write_bytes": 233472
+        },
+        "stopped": {
+          "final_metrics_may_be_unavailable_after_server_failure": true,
+          "ports_closed": true,
+          "running": false,
+          "time": 1794488442.0192175
+        }
+      }
+    ],
+    "region_count_end": 247,
+    "region_count_start": 5,
+    "stopped": {
+      "final_metrics_may_be_unavailable_after_server_failure": true,
+      "ports_closed": true,
+      "running": false,
+      "time": 1794488442.0192175
+    }
+  },
+  "shared32-r0-direct": {
+    "containers": {
+      "sptag-bdc176fc-10m-shared32-r0-direct-pd": {
+        "cpu_quota": "200000 100000",
+        "cpu_usage_seconds": 161.429626,
+        "io_usage": {
+          "dbytes": 0,
+          "dios": 0,
+          "rbytes": 57344,
+          "rios": 2,
+          "wbytes": 14929920,
+          "wios": 2969
+        },
+        "lifecycle_count": 2,
+        "memory_end_bytes": 246272000,
+        "memory_events": "high 0\nlow 0\nmax 0\noom 0\noom_group_kill 0\noom_kill 0\nsock_throttled 0",
+        "memory_limit_bytes": 2147483648,
+        "memory_peak_bytes": 247349248,
+        "scope": "Sums of individual server cgroup lifecycles, including excluded import/recovery/Close/retirement/verification; counters are never subtracted across restart resets. Complete per-lifecycle start/end and perphase5s samples retained."
+      },
+      "sptag-bdc176fc-10m-shared32-r0-direct-tikv": {
+        "cpu_quota": "800000 100000",
+        "cpu_usage_seconds": 2730.405623,
+        "io_usage": {
+          "dbytes": 0,
+          "dios": 0,
+          "rbytes": 17490653184,
+          "rios": 801340,
+          "wbytes": 90292723712,
+          "wios": 11736582
+        },
+        "lifecycle_count": 2,
+        "memory_end_bytes": 9032093696,
+        "memory_events": "high 0\nlow 0\nmax 20043\noom 0\noom_group_kill 0\noom_kill 0\nsock_throttled 0",
+        "memory_limit_bytes": 12884901888,
+        "memory_peak_bytes": 12885045248,
+        "scope": "Sums of individual server cgroup lifecycles, including excluded import/recovery/Close/retirement/verification; counters are never subtracted across restart resets. Complete per-lifecycle start/end and perphase5s samples retained."
+      }
+    },
+    "lifecycles": [
+      {
+        "end": {
+          "background_metrics": [
+            "tikv_engine_num_immutable_mem_table{cf=\"default\",db=\"kv\"} 0",
+            "tikv_engine_num_immutable_mem_table{cf=\"lock\",db=\"kv\"} 0",
+            "tikv_engine_num_immutable_mem_table{cf=\"raft\",db=\"kv\"} 0",
+            "tikv_engine_num_immutable_mem_table{cf=\"write\",db=\"kv\"} 0",
+            "tikv_engine_num_running_compactions{db=\"kv\"} 0",
+            "tikv_engine_num_running_flushes{db=\"kv\"} 0",
+            "tikv_engine_pending_compaction_bytes{cf=\"default\",db=\"kv\"} 0",
+            "tikv_engine_pending_compaction_bytes{cf=\"lock\",db=\"kv\"} 0",
+            "tikv_engine_pending_compaction_bytes{cf=\"raft\",db=\"kv\"} 0",
+            "tikv_engine_pending_compaction_bytes{cf=\"write\",db=\"kv\"} 0"
+          ],
+          "background_total": 0.0,
+          "containers": {
+            "sptag-bdc176fc-10m-shared32-r0-direct-pd": {
+              "cpu.max": "200000 100000",
+              "cpu.stat": "usage_usec 101298052\nuser_usec 96872163\nsystem_usec 4425889\nnice_usec 0\ncore_sched.force_idle_usec 0\nnr_periods 14084\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0",
+              "id": "ec32403e18dc2f52f71d09551aa2668c946085bac2ce9c5a996906dd77e66494",
+              "image": "pingcap/pd@sha256:2a79836fcfe4948103b9eed9f69cc664208c3e6d5bae5e12d0c01e29c3d1598e",
+              "image_id": "sha256:4996a18bf689914db5820748342710b9a37ed0aaa7816aec4a1e09e5a6b9c401",
+              "io.stat": "259:1 rbytes=483328 wbytes=10539008 rios=27 wios=2126 dbytes=0 dios=0",
+              "memory.current": "236355584",
+              "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0",
+              "memory.max": "2147483648",
+              "memory.peak": "237056000",
+              "running": true
+            },
+            "sptag-bdc176fc-10m-shared32-r0-direct-tikv": {
+              "cpu.max": "800000 100000",
+              "cpu.stat": "usage_usec 1520658325\nuser_usec 921571302\nsystem_usec 599087023\nnice_usec 0\ncore_sched.force_idle_usec 0\nnr_periods 14059\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0",
+              "id": "8f37a314bca25bb068cfd5da6dbede502cc9606ff57bb0802f1b9d16ea464e73",
+              "image": "pingcap/tikv@sha256:b6893e84e1914cff9fd262daac479ab24ef07ad99b15fd2b33457d02cb9ee38a",
+              "image_id": "sha256:a55a2a42f390f2e3a1b1c4c7cee637eff8bef8f86d8231d2fcf49d30cedc52f2",
+              "io.stat": "259:1 rbytes=8521908224 wbytes=67109945344 rios=578782 wios=6922602 dbytes=0 dios=0",
+              "memory.current": "12849557504",
+              "memory.events": "low 0\nhigh 0\nmax 15876\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0",
+              "memory.max": "12884901888",
+              "memory.peak": "12885045248",
+              "running": true
+            }
+          },
+          "region_count": 248,
+          "stores": {
+            "count": 1,
+            "stores": [
+              {
+                "status": {
+                  "available": "256.6GiB",
+                  "capacity": "879.1GiB",
+                  "last_heartbeat_ts": "2026-11-12T13:25:00.438092598Z",
+                  "leader_count": 248,
+                  "leader_score": 248,
+                  "leader_size": 11654,
+                  "leader_weight": 1,
+                  "region_count": 248,
+                  "region_score": 20557.04114454225,
+                  "region_size": 11654,
+                  "region_weight": 1,
+                  "slow_score": 1,
+                  "slow_trend": {
+                    "cause_rate": 0,
+                    "cause_value": 250053.11241610738,
+                    "result_rate": 1044769.8013081189,
+                    "result_value": 48871
+                  },
+                  "start_ts": "2026-11-12T13:01:40Z",
+                  "uptime": "23m20.438092598s",
+                  "used_size": "22.08GiB"
+                },
+                "store": {
+                  "address": "127.0.0.1:31761",
+                  "deploy_path": "/",
+                  "git_hash": "f5b820a91a6403ba11bba1bbcb3e3cca3e0d88db",
+                  "id": 1,
+                  "last_heartbeat": 1794489900438092598,
+                  "node_state": 1,
+                  "peer_address": "127.0.0.1:31761",
+                  "start_timestamp": 1794488500,
+                  "state_name": "Up",
+                  "status_address": "127.0.0.1:31781",
+                  "version": "9.0.0-beta.2"
+                }
+              }
+            ]
+          },
+          "time": 1794489906.321223,
+          "topology_sha256": "a36ee21821d41e55a7b4986a8cc6a2c4be4172a8c5f5d68a57ae476a1c06a281",
+          "write_bytes": 67109945344
+        },
+        "purpose": "primary-import-and-query",
+        "start": {
+          "background_metrics": [
+            "tikv_engine_num_immutable_mem_table{cf=\"default\",db=\"kv\"} 0",
+            "tikv_engine_num_immutable_mem_table{cf=\"lock\",db=\"kv\"} 0",
+            "tikv_engine_num_immutable_mem_table{cf=\"raft\",db=\"kv\"} 0",
+            "tikv_engine_num_immutable_mem_table{cf=\"write\",db=\"kv\"} 0",
+            "tikv_engine_num_running_compactions{db=\"kv\"} 0",
+            "tikv_engine_num_running_flushes{db=\"kv\"} 0",
+            "tikv_engine_pending_compaction_bytes{cf=\"default\",db=\"kv\"} 0",
+            "tikv_engine_pending_compaction_bytes{cf=\"lock\",db=\"kv\"} 0",
+            "tikv_engine_pending_compaction_bytes{cf=\"raft\",db=\"kv\"} 0",
+            "tikv_engine_pending_compaction_bytes{cf=\"write\",db=\"kv\"} 0"
+          ],
+          "background_total": 0.0,
+          "containers": {
+            "sptag-bdc176fc-10m-shared32-r0-direct-pd": {
+              "cpu.max": "200000 100000",
+              "cpu.stat": "usage_usec 662078\nuser_usec 461122\nsystem_usec 200956\nnice_usec 0\ncore_sched.force_idle_usec 0\nnr_periods 143\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0",
+              "id": "ec32403e18dc2f52f71d09551aa2668c946085bac2ce9c5a996906dd77e66494",
+              "image": "pingcap/pd@sha256:2a79836fcfe4948103b9eed9f69cc664208c3e6d5bae5e12d0c01e29c3d1598e",
+              "image_id": "sha256:4996a18bf689914db5820748342710b9a37ed0aaa7816aec4a1e09e5a6b9c401",
+              "io.stat": "259:1 rbytes=483328 wbytes=897024 rios=27 wios=162 dbytes=0 dios=0",
+              "memory.current": "53477376",
+              "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0",
+              "memory.max": "2147483648",
+              "memory.peak": "53477376",
+              "running": true
+            },
+            "sptag-bdc176fc-10m-shared32-r0-direct-tikv": {
+              "cpu.max": "800000 100000",
+              "cpu.stat": "usage_usec 4556246\nuser_usec 3179620\nsystem_usec 1376625\nnice_usec 0\ncore_sched.force_idle_usec 0\nnr_periods 121\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0",
+              "id": "8f37a314bca25bb068cfd5da6dbede502cc9606ff57bb0802f1b9d16ea464e73",
+              "image": "pingcap/tikv@sha256:b6893e84e1914cff9fd262daac479ab24ef07ad99b15fd2b33457d02cb9ee38a",
+              "image_id": "sha256:a55a2a42f390f2e3a1b1c4c7cee637eff8bef8f86d8231d2fcf49d30cedc52f2",
+              "io.stat": "259:1 rbytes=16384 wbytes=233472 rios=2 wios=32 dbytes=0 dios=0",
+              "memory.current": "2574258176",
+              "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0",
+              "memory.max": "12884901888",
+              "memory.peak": "2575499264",
+              "running": true
+            }
+          },
+          "region_count": 5,
+          "stores": {
+            "count": 1,
+            "stores": [
+              {
+                "status": {
+                  "available": "290.4GiB",
+                  "capacity": "879.1GiB",
+                  "last_heartbeat_ts": "2026-11-12T13:01:50.295689722Z",
+                  "leader_count": 5,
+                  "leader_score": 5,
+                  "leader_size": 4,
+                  "leader_weight": 1,
+                  "region_count": 5,
+                  "region_score": 6.721205318280973,
+                  "region_size": 4,
+                  "region_weight": 1,
+                  "slow_score": 1,
+                  "slow_trend": {
+                    "cause_rate": 0,
+                    "cause_value": 250079.16666666666,
+                    "result_rate": 0,
+                    "result_value": 0
+                  },
+                  "start_ts": "2026-11-12T13:01:40Z",
+                  "uptime": "10.295689722s",
+                  "used_size": "9.055GiB"
+                },
+                "store": {
+                  "address": "127.0.0.1:31761",
+                  "deploy_path": "/",
+                  "git_hash": "f5b820a91a6403ba11bba1bbcb3e3cca3e0d88db",
+                  "id": 1,
+                  "last_heartbeat": 1794488510295689722,
+                  "node_state": 1,
+                  "peer_address": "127.0.0.1:31761",
+                  "start_timestamp": 1794488500,
+                  "state_name": "Up",
+                  "status_address": "127.0.0.1:31781",
+                  "version": "9.0.0-beta.2"
+                }
+              }
+            ]
+          },
+          "time": 1794488512.2052732,
+          "topology_sha256": "eb5d8d5e813790864de0add17b554cb63bf4fbfef690b9c55d93e5610cbf0470",
+          "write_bytes": 233472
+        },
+        "stopped": {
+          "final_metrics_may_be_unavailable_after_server_failure": true,
+          "ports_closed": true,
+          "running": false,
+          "time": 1794489927.4238846
+        }
+      },
+      {
+        "end": {
+          "background_metrics": [
+            "tikv_engine_num_immutable_mem_table{cf=\"default\",db=\"kv\"} 0",
+            "tikv_engine_num_immutable_mem_table{cf=\"lock\",db=\"kv\"} 0",
+            "tikv_engine_num_immutable_mem_table{cf=\"raft\",db=\"kv\"} 0",
+            "tikv_engine_num_immutable_mem_table{cf=\"write\",db=\"kv\"} 0",
+            "tikv_engine_num_running_compactions{db=\"kv\"} 0",
+            "tikv_engine_num_running_flushes{db=\"kv\"} 0",
+            "tikv_engine_pending_compaction_bytes{cf=\"default\",db=\"kv\"} 0",
+            "tikv_engine_pending_compaction_bytes{cf=\"lock\",db=\"kv\"} 0",
+            "tikv_engine_pending_compaction_bytes{cf=\"raft\",db=\"kv\"} 0",
+            "tikv_engine_pending_compaction_bytes{cf=\"write\",db=\"kv\"} 0"
+          ],
+          "background_total": 0.0,
+          "containers": {
+            "sptag-bdc176fc-10m-shared32-r0-direct-pd": {
+              "cpu.max": "200000 100000",
+              "cpu.stat": "usage_usec 62072784\nuser_usec 59790064\nsystem_usec 2282720\nnice_usec 0\ncore_sched.force_idle_usec 0\nnr_periods 8672\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0",
+              "id": "ec32403e18dc2f52f71d09551aa2668c946085bac2ce9c5a996906dd77e66494",
+              "image": "pingcap/pd@sha256:2a79836fcfe4948103b9eed9f69cc664208c3e6d5bae5e12d0c01e29c3d1598e",
+              "image_id": "sha256:4996a18bf689914db5820748342710b9a37ed0aaa7816aec4a1e09e5a6b9c401",
+              "io.stat": "259:1 rbytes=1544192 wbytes=5570560 rios=77 wios=1063 dbytes=0 dios=0",
+              "memory.current": "246272000",
+              "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0",
+              "memory.max": "2147483648",
+              "memory.peak": "247349248",
+              "running": true
+            },
+            "sptag-bdc176fc-10m-shared32-r0-direct-tikv": {
+              "cpu.max": "800000 100000",
+              "cpu.stat": "usage_usec 1228582414\nuser_usec 723473131\nsystem_usec 505109282\nnice_usec 0\ncore_sched.force_idle_usec 0\nnr_periods 8618\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0",
+              "id": "8f37a314bca25bb068cfd5da6dbede502cc9606ff57bb0802f1b9d16ea464e73",
+              "image": "pingcap/tikv@sha256:b6893e84e1914cff9fd262daac479ab24ef07ad99b15fd2b33457d02cb9ee38a",
+              "image_id": "sha256:a55a2a42f390f2e3a1b1c4c7cee637eff8bef8f86d8231d2fcf49d30cedc52f2",
+              "io.stat": "259:1 rbytes=24489418752 wbytes=24462520320 rios=389173 wios=4819074 dbytes=0 dios=0",
+              "memory.current": "9032093696",
+              "memory.events": "low 0\nhigh 0\nmax 4167\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0",
+              "memory.max": "12884901888",
+              "memory.peak": "12884901888",
+              "running": true
+            }
+          },
+          "region_count": 248,
+          "stores": {
+            "count": 1,
+            "stores": [
+              {
+                "status": {
+                  "available": "250.7GiB",
+                  "capacity": "879.1GiB",
+                  "last_heartbeat_ts": "2026-11-12T14:17:34.614144597Z",
+                  "leader_count": 248,
+                  "leader_score": 248,
+                  "leader_size": 6175,
+                  "leader_weight": 1,
+                  "region_count": 248,
+                  "region_score": 11036.488214400242,
+                  "region_size": 6175,
+                  "region_weight": 1,
+                  "slow_score": 1,
+                  "slow_trend": {
+                    "cause_rate": 0,
+                    "cause_value": 250037.8177257525,
+                    "result_rate": 0,
+                    "result_value": 3
+                  },
+                  "start_ts": "2026-11-12T14:03:24Z",
+                  "uptime": "14m10.614144597s",
+                  "used_size": "13.03GiB"
+                },
+                "store": {
+                  "address": "127.0.0.1:31761",
+                  "deploy_path": "/",
+                  "git_hash": "f5b820a91a6403ba11bba1bbcb3e3cca3e0d88db",
+                  "id": 1,
+                  "last_heartbeat": 1794493054614144597,
+                  "node_state": 1,
+                  "peer_address": "127.0.0.1:31761",
+                  "start_timestamp": 1794492204,
+                  "state_name": "Up",
+                  "status_address": "127.0.0.1:31781",
+                  "version": "9.0.0-beta.2"
+                }
+              }
+            ]
+          },
+          "time": 1794493055.316756,
+          "topology_sha256": "a36ee21821d41e55a7b4986a8cc6a2c4be4172a8c5f5d68a57ae476a1c06a281",
+          "write_bytes": 24462520320
+        },
+        "purpose": "excluded-failed-generation-retirement",
+        "start": {
+          "background_metrics": [
+            "tikv_engine_num_immutable_mem_table{cf=\"default\",db=\"kv\"} 0",
+            "tikv_engine_num_immutable_mem_table{cf=\"lock\",db=\"kv\"} 0",
+            "tikv_engine_num_immutable_mem_table{cf=\"raft\",db=\"kv\"} 0",
+            "tikv_engine_num_immutable_mem_table{cf=\"write\",db=\"kv\"} 0",
+            "tikv_engine_num_running_compactions{db=\"kv\"} 1",
+            "tikv_engine_num_running_flushes{db=\"kv\"} 0",
+            "tikv_engine_pending_compaction_bytes{cf=\"default\",db=\"kv\"} 3754639146",
+            "tikv_engine_pending_compaction_bytes{cf=\"lock\",db=\"kv\"} 0",
+            "tikv_engine_pending_compaction_bytes{cf=\"raft\",db=\"kv\"} 0",
+            "tikv_engine_pending_compaction_bytes{cf=\"write\",db=\"kv\"} 0"
+          ],
+          "background_total": 3754639147.0,
+          "containers": {
+            "sptag-bdc176fc-10m-shared32-r0-direct-pd": {
+              "cpu.max": "200000 100000",
+              "cpu.stat": "usage_usec 1279132\nuser_usec 987140\nsystem_usec 291991\nnice_usec 0\ncore_sched.force_idle_usec 0\nnr_periods 275\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0",
+              "id": "ec32403e18dc2f52f71d09551aa2668c946085bac2ce9c5a996906dd77e66494",
+              "image": "pingcap/pd@sha256:2a79836fcfe4948103b9eed9f69cc664208c3e6d5bae5e12d0c01e29c3d1598e",
+              "image_id": "sha256:4996a18bf689914db5820748342710b9a37ed0aaa7816aec4a1e09e5a6b9c401",
+              "io.stat": "259:1 rbytes=1486848 wbytes=282624 rios=75 wios=58 dbytes=0 dios=0",
+              "memory.current": "190140416",
+              "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0",
+              "memory.max": "2147483648",
+              "memory.peak": "190439424",
+              "running": true
+            },
+            "sptag-bdc176fc-10m-shared32-r0-direct-tikv": {
+              "cpu.max": "800000 100000",
+              "cpu.stat": "usage_usec 14278870\nuser_usec 8070249\nsystem_usec 6208621\nnice_usec 0\ncore_sched.force_idle_usec 0\nnr_periods 221\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0",
+              "id": "8f37a314bca25bb068cfd5da6dbede502cc9606ff57bb0802f1b9d16ea464e73",
+              "image": "pingcap/tikv@sha256:b6893e84e1914cff9fd262daac479ab24ef07ad99b15fd2b33457d02cb9ee38a",
+              "image_id": "sha256:a55a2a42f390f2e3a1b1c4c7cee637eff8bef8f86d8231d2fcf49d30cedc52f2",
+              "io.stat": "259:1 rbytes=15520657408 wbytes=1279508480 rios=166613 wios=5062 dbytes=0 dios=0",
+              "memory.current": "10241736704",
+              "memory.events": "low 0\nhigh 0\nmax 1646\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0",
+              "memory.max": "12884901888",
+              "memory.peak": "12884901888",
+              "running": true
+            }
+          },
+          "region_count": 248,
+          "stores": {
+            "count": 1,
+            "stores": [
+              {
+                "status": {
+                  "available": "241.7GiB",
+                  "capacity": "879.1GiB",
+                  "last_heartbeat_ts": "2026-11-12T14:03:34.531110269Z",
+                  "leader_count": 248,
+                  "leader_score": 248,
+                  "leader_size": 0,
+                  "leader_weight": 1,
+                  "region_count": 248,
+                  "region_score": 0,
+                  "region_size": 0,
+                  "region_weight": 1,
+                  "slow_score": 1,
+                  "slow_trend": {
+                    "cause_rate": 0,
+                    "cause_value": 250067.7626262626,
+                    "result_rate": 0,
+                    "result_value": 0
+                  },
+                  "start_ts": "2026-11-12T14:03:24Z",
+                  "uptime": "10.531110269s",
+                  "used_size": "20.64GiB"
+                },
+                "store": {
+                  "address": "127.0.0.1:31761",
+                  "deploy_path": "/",
+                  "git_hash": "f5b820a91a6403ba11bba1bbcb3e3cca3e0d88db",
+                  "id": 1,
+                  "last_heartbeat": 1794492214531110269,
+                  "node_state": 1,
+                  "peer_address": "127.0.0.1:31761",
+                  "start_timestamp": 1794492204,
+                  "state_name": "Up",
+                  "status_address": "127.0.0.1:31781",
+                  "version": "9.0.0-beta.2"
+                }
+              }
+            ]
+          },
+          "time": 1794492215.6468294,
+          "topology_sha256": "a36ee21821d41e55a7b4986a8cc6a2c4be4172a8c5f5d68a57ae476a1c06a281",
+          "write_bytes": 1279508480
+        },
+        "stopped": {
+          "final_metrics_may_be_unavailable_after_server_failure": true,
+          "ports_closed": true,
+          "running": false,
+          "time": 1794493076.41585
+        }
+      }
+    ],
+    "region_count_end": 248,
+    "region_count_start": 5,
+    "stopped": {
+      "final_metrics_may_be_unavailable_after_server_failure": true,
+      "ports_closed": true,
+      "running": false,
+      "time": 1794493076.41585
+    }
+  },
+  "shared32-r0-managed": {
+    "containers": {
+      "sptag-bdc176fc-10m-shared32-r0-managed-pd": {
+        "cpu_quota": "200000 100000",
+        "cpu_usage_seconds": 169.120819,
+        "io_usage": {
+          "dbytes": 0,
+          "dios": 0,
+          "rbytes": 393216,
+          "rios": 10,
+          "wbytes": 15564800,
+          "wios": 3033
+        },
+        "lifecycle_count": 1,
+        "memory_end_bytes": 238882816,
+        "memory_events": "high 0\nlow 0\nmax 0\noom 0\noom_group_kill 0\noom_kill 0\nsock_throttled 0",
+        "memory_limit_bytes": 2147483648,
+        "memory_peak_bytes": 240406528,
+        "scope": "Sums of individual server cgroup lifecycles, including excluded import/recovery/Close/retirement/verification; counters are never subtracted across restart resets. Complete per-lifecycle start/end and perphase5s samples retained."
+      },
+      "sptag-bdc176fc-10m-shared32-r0-managed-tikv": {
+        "cpu_quota": "800000 100000",
+        "cpu_usage_seconds": 2737.365766,
+        "io_usage": {
+          "dbytes": 0,
+          "dios": 0,
+          "rbytes": 14180687872,
+          "rios": 874551,
+          "wbytes": 91144265728,
+          "wios": 11725721
+        },
+        "lifecycle_count": 1,
+        "memory_end_bytes": 8867758080,
+        "memory_events": "high 0\nlow 0\nmax 17512\noom 0\noom_group_kill 0\noom_kill 0\nsock_throttled 0",
+        "memory_limit_bytes": 12884901888,
+        "memory_peak_bytes": 12885049344,
+        "scope": "Sums of individual server cgroup lifecycles, including excluded import/recovery/Close/retirement/verification; counters are never subtracted across restart resets. Complete per-lifecycle start/end and perphase5s samples retained."
+      }
+    },
+    "lifecycles": [
+      {
+        "end": {
+          "background_metrics": [
+            "tikv_engine_num_immutable_mem_table{cf=\"default\",db=\"kv\"} 0",
+            "tikv_engine_num_immutable_mem_table{cf=\"lock\",db=\"kv\"} 0",
+            "tikv_engine_num_immutable_mem_table{cf=\"raft\",db=\"kv\"} 0",
+            "tikv_engine_num_immutable_mem_table{cf=\"write\",db=\"kv\"} 0",
+            "tikv_engine_num_running_compactions{db=\"kv\"} 0",
+            "tikv_engine_num_running_flushes{db=\"kv\"} 0",
+            "tikv_engine_pending_compaction_bytes{cf=\"default\",db=\"kv\"} 0",
+            "tikv_engine_pending_compaction_bytes{cf=\"lock\",db=\"kv\"} 0",
+            "tikv_engine_pending_compaction_bytes{cf=\"raft\",db=\"kv\"} 0",
+            "tikv_engine_pending_compaction_bytes{cf=\"write\",db=\"kv\"} 0"
+          ],
+          "background_total": 0.0,
+          "containers": {
+            "sptag-bdc176fc-10m-shared32-r0-managed-pd": {
+              "cpu.max": "200000 100000",
+              "cpu.stat": "usage_usec 169761125\nuser_usec 163008224\nsystem_usec 6752901\nnice_usec 0\ncore_sched.force_idle_usec 0\nnr_periods 22521\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0",
+              "id": "1b71a52d590176f4f0fde4c80aff795fb4df84d142248b031a534c8db7c36e36",
+              "image": "pingcap/pd@sha256:2a79836fcfe4948103b9eed9f69cc664208c3e6d5bae5e12d0c01e29c3d1598e",
+              "image_id": "sha256:4996a18bf689914db5820748342710b9a37ed0aaa7816aec4a1e09e5a6b9c401",
+              "io.stat": "259:1 rbytes=1089536 wbytes=16465920 rios=30 wios=3196 dbytes=0 dios=0",
+              "memory.current": "238882816",
+              "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0",
+              "memory.max": "2147483648",
+              "memory.peak": "240406528",
+              "running": true
+            },
+            "sptag-bdc176fc-10m-shared32-r0-managed-tikv": {
+              "cpu.max": "800000 100000",
+              "cpu.stat": "usage_usec 2741874517\nuser_usec 1652512005\nsystem_usec 1089362511\nnice_usec 0\ncore_sched.force_idle_usec 0\nnr_periods 22498\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0",
+              "id": "bfe2bbc41a2aedc3aac483b746a3491c2fa7687f5652a53b203abe351e735a39",
+              "image": "pingcap/tikv@sha256:b6893e84e1914cff9fd262daac479ab24ef07ad99b15fd2b33457d02cb9ee38a",
+              "image_id": "sha256:a55a2a42f390f2e3a1b1c4c7cee637eff8bef8f86d8231d2fcf49d30cedc52f2",
+              "io.stat": "259:1 rbytes=14180687872 wbytes=91144499200 rios=874551 wios=11725753 dbytes=0 dios=0",
+              "memory.current": "8867758080",
+              "memory.events": "low 0\nhigh 0\nmax 17512\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0",
+              "memory.max": "12884901888",
+              "memory.peak": "12885049344",
+              "running": true
+            }
+          },
+          "region_count": 247,
+          "stores": {
+            "count": 1,
+            "stores": [
+              {
+                "status": {
+                  "available": "141GiB",
+                  "capacity": "879.1GiB",
+                  "last_heartbeat_ts": "2026-11-12T15:36:04.11869775Z",
+                  "leader_count": 247,
+                  "leader_score": 247,
+                  "leader_size": 9802,
+                  "leader_weight": 1,
+                  "region_count": 247,
+                  "region_score": 1969289594.2870746,
+                  "region_size": 9802,
+                  "region_weight": 1,
+                  "slow_score": 1,
+                  "slow_trend": {
+                    "cause_rate": 0,
+                    "cause_value": 250055.96822742475,
+                    "result_rate": 0,
+                    "result_value": 3
+                  },
+                  "start_ts": "2026-11-12T14:58:43Z",
+                  "uptime": "37m21.11869775s",
+                  "used_size": "15.44GiB"
+                },
+                "store": {
+                  "address": "127.0.0.1:31761",
+                  "deploy_path": "/",
+                  "git_hash": "f5b820a91a6403ba11bba1bbcb3e3cca3e0d88db",
+                  "id": 1,
+                  "last_heartbeat": 1794497764118697750,
+                  "node_state": 1,
+                  "peer_address": "127.0.0.1:31761",
+                  "start_timestamp": 1794495523,
+                  "state_name": "Up",
+                  "status_address": "127.0.0.1:31781",
+                  "version": "9.0.0-beta.2"
+                }
+              }
+            ]
+          },
+          "time": 1794497773.779267,
+          "topology_sha256": "d2eca4172a06610537fadf086c3b84709a983e4470a5df7d234fd83fd44d9ef3",
+          "write_bytes": 91144499200
+        },
+        "purpose": "primary-import-and-query",
+        "start": {
+          "background_metrics": [
+            "tikv_engine_num_immutable_mem_table{cf=\"default\",db=\"kv\"} 0",
+            "tikv_engine_num_immutable_mem_table{cf=\"lock\",db=\"kv\"} 0",
+            "tikv_engine_num_immutable_mem_table{cf=\"raft\",db=\"kv\"} 0",
+            "tikv_engine_num_immutable_mem_table{cf=\"write\",db=\"kv\"} 0",
+            "tikv_engine_num_running_compactions{db=\"kv\"} 0",
+            "tikv_engine_num_running_flushes{db=\"kv\"} 0",
+            "tikv_engine_pending_compaction_bytes{cf=\"default\",db=\"kv\"} 0",
+            "tikv_engine_pending_compaction_bytes{cf=\"lock\",db=\"kv\"} 0",
+            "tikv_engine_pending_compaction_bytes{cf=\"raft\",db=\"kv\"} 0",
+            "tikv_engine_pending_compaction_bytes{cf=\"write\",db=\"kv\"} 0"
+          ],
+          "background_total": 0.0,
+          "containers": {
+            "sptag-bdc176fc-10m-shared32-r0-managed-pd": {
+              "cpu.max": "200000 100000",
+              "cpu.stat": "usage_usec 640306\nuser_usec 451878\nsystem_usec 188428\nnice_usec 0\ncore_sched.force_idle_usec 0\nnr_periods 141\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0",
+              "id": "1b71a52d590176f4f0fde4c80aff795fb4df84d142248b031a534c8db7c36e36",
+              "image": "pingcap/pd@sha256:2a79836fcfe4948103b9eed9f69cc664208c3e6d5bae5e12d0c01e29c3d1598e",
+              "image_id": "sha256:4996a18bf689914db5820748342710b9a37ed0aaa7816aec4a1e09e5a6b9c401",
+              "io.stat": "259:1 rbytes=696320 wbytes=901120 rios=20 wios=163 dbytes=0 dios=0",
+              "memory.current": "49520640",
+              "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0",
+              "memory.max": "2147483648",
+              "memory.peak": "49700864",
+              "running": true
+            },
+            "sptag-bdc176fc-10m-shared32-r0-managed-tikv": {
+              "cpu.max": "800000 100000",
+              "cpu.stat": "usage_usec 4508751\nuser_usec 3123757\nsystem_usec 1384993\nnice_usec 0\ncore_sched.force_idle_usec 0\nnr_periods 121\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0",
+              "id": "bfe2bbc41a2aedc3aac483b746a3491c2fa7687f5652a53b203abe351e735a39",
+              "image": "pingcap/tikv@sha256:b6893e84e1914cff9fd262daac479ab24ef07ad99b15fd2b33457d02cb9ee38a",
+              "image_id": "sha256:a55a2a42f390f2e3a1b1c4c7cee637eff8bef8f86d8231d2fcf49d30cedc52f2",
+              "io.stat": "259:1 rbytes=0 wbytes=233472 rios=0 wios=32 dbytes=0 dios=0",
+              "memory.current": "2573688832",
+              "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0",
+              "memory.max": "12884901888",
+              "memory.peak": "2574471168",
+              "running": true
+            }
+          },
+          "region_count": 5,
+          "stores": {
+            "count": 1,
+            "stores": [
+              {
+                "status": {
+                  "available": "164.2GiB",
+                  "capacity": "879.1GiB",
+                  "last_heartbeat_ts": "2026-11-12T14:58:53.8915857Z",
+                  "leader_count": 5,
+                  "leader_score": 5,
+                  "leader_size": 4,
+                  "leader_weight": 1,
+                  "region_count": 5,
+                  "region_score": 663123704.3831776,
+                  "region_size": 4,
+                  "region_weight": 1,
+                  "slow_score": 1,
+                  "slow_trend": {
+                    "cause_rate": 0,
+                    "cause_value": 250067.898989899,
+                    "result_rate": 0,
+                    "result_value": 0
+                  },
+                  "start_ts": "2026-11-12T14:58:43Z",
+                  "uptime": "10.8915857s",
+                  "used_size": "9.055GiB"
+                },
+                "store": {
+                  "address": "127.0.0.1:31761",
+                  "deploy_path": "/",
+                  "git_hash": "f5b820a91a6403ba11bba1bbcb3e3cca3e0d88db",
+                  "id": 1,
+                  "last_heartbeat": 1794495533891585700,
+                  "node_state": 1,
+                  "peer_address": "127.0.0.1:31761",
+                  "start_timestamp": 1794495523,
+                  "state_name": "Up",
+                  "status_address": "127.0.0.1:31781",
+                  "version": "9.0.0-beta.2"
+                }
+              }
+            ]
+          },
+          "time": 1794495535.8317978,
+          "topology_sha256": "eb5d8d5e813790864de0add17b554cb63bf4fbfef690b9c55d93e5610cbf0470",
+          "write_bytes": 233472
+        },
+        "stopped": {
+          "final_metrics_may_be_unavailable_after_server_failure": true,
+          "ports_closed": true,
+          "running": false,
+          "time": 1794497798.9475439
+        }
+      }
+    ],
+    "region_count_end": 247,
+    "region_count_start": 5,
+    "stopped": {
+      "final_metrics_may_be_unavailable_after_server_failure": true,
+      "ports_closed": true,
+      "running": false,
+      "time": 1794497798.9475439
+    }
+  }
+}

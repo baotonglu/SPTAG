@@ -1,0 +1,9 @@
+{
+  "native_base_commit": "62deacc681cc3218fd3eaa377a07d35340850374",
+  "candidate_pr_commit": "7b2d5aa15cd78101d060a44869bf4aa38ef6c714",
+  "sha256": {
+    "nativebench_62deacc6": "e768bc025fb7cbc60df670f44cede7aff52fa5fa93ff2088b6fac34b8f5bb272",
+    "candidate_tenantperf": "5fee0626ee884675f4c249a3c5d70f00f418732182d363f1f726385386784ff1",
+    "candidate_postingbackendperf": "41b6457f0a1e11e0b39569ca51fe706b1937cfefd53b3eefe72ebf8823888dbc"
+  }
+}

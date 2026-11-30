@@ -1,0 +1,75 @@
+{
+  "source_commit": "db43fa34f72b21f9fc03a3294b2ea1559067e7fd",
+  "transport": "in-process TenantIndexManager; no client/server",
+  "fixture": "Existing section22 SIFT1M equal-size 32/128-tenant graphs; private copied nodes; no rebuild",
+  "concurrency": 16,
+  "cpu_allowance": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+  ],
+  "nice": 10,
+  "warmup_seconds": 5,
+  "measurement_seconds": 8,
+  "repeats_per_version_and_case": 3,
+  "mix": "uniform",
+  "resident_slots": "all tenants",
+  "cache_mib": 3072,
+  "order": [
+    "before",
+    "after",
+    "after",
+    "before",
+    "before",
+    "after"
+  ],
+  "query_trace_sha256": "e07100e0e3ba16a9d08b8b169d13ddbced8d076817f2b5d53088c4bfc0819675",
+  "profile_sha256": "13c1cb8dca924dfa5cf9e8d0a6da5728f5ea9161ffc234c62bf3844b46f7fd7a",
+  "accuracy_sha256": {
+    "1m-128-equal-after-accuracy.csv": "8c6617a331a32167f9926796e72c95cf0d4781c67270edc9a055273760094b68",
+    "1m-128-equal-before-accuracy.csv": "8c6617a331a32167f9926796e72c95cf0d4781c67270edc9a055273760094b68",
+    "1m-32-equal-before-accuracy.csv": "1436ba9204de5492e639f51af13949699b28b39592eea062b9be9b9d21d7cc2a",
+    "1m-32-equal-after-accuracy.csv": "1436ba9204de5492e639f51af13949699b28b39592eea062b9be9b9d21d7cc2a"
+  },
+  "accuracy_searches_per_version": 32000,
+  "accuracy_results_per_version": 160000,
+  "baseline_binary_sha256": "a8bdef167ff222b0ca4b4e095fc99eb4a533dc9daba3b0bf2898b641fc5d003e",
+  "after_binary_sha256": "316bc49df3d470a48969caca580c7785347030d1aa6aa36484d003c00bbe5b74",
+  "baseline_core_sha256": "1cbb2f19313c2c9d01e5dba0a4bf484b42cc9dc75a14129647ed6a271152b88d",
+  "after_core_sha256": "e7cd609d23a47c0405f4ec9071465214a8af4f93ed9c0a05ba7ceaa9ca8e9de1",
+  "source_sha256": {
+    "AnnService/inc/Core/Common/WorkerSizeClassPool.h": "f84634d9abb7750b9645a76160d190419bbcd8885aa4951f88ab50460a6b10ed",
+    "AnnService/inc/Core/Common/Heap.h": "e748a1f95c78251d5a85fb89bc96ee29e889d63766c0bc01539446f7fc96269e",
+    "AnnService/inc/Core/Common/WorkSpace.h": "dd6c3ef409235de6c4c171763f777907d2087a2d6e2cd91d54cf2871313fc053",
+    "AnnService/inc/Core/BKT/Index.h": "fb2dc5e76c6b4093944de031e38a54556265c96bd579f98494b99c4e49b6fd0d",
+    "AnnService/inc/Core/KDT/Index.h": "0010f12c6c47551e8f4fd9f7ec702a8e976f78862a7072e9c8d7a8df33c1c7fa",
+    "AnnService/inc/Core/SPANN/IExtraSearcher.h": "0b4c3684f8d4154c1e39e222a5e368a739c1690094f716e390083321edcb7f16",
+    "AnnService/inc/Core/SPANN/Index.h": "ce5ebfcc2f24b14dd56a2e91049271e1129fb8048a1351481e2d472be4b3b0dd",
+    "AnnService/src/Core/SPANN/SPANNIndex.cpp": "f89cb643120640273c0fbb345bdab7324611365ab0453e38a481fadd0da3b77c",
+    "Test/src/MultiTenantTest.cpp": "c96548eb83835b0877701952a13da9f412892324663c0c06f583e95fbd960ce0"
+  },
+  "tests": {
+    "MultiTenant": "31 cases / 2662 assertions passed",
+    "additional_dedup_suite": "One pre-existing failure reproduced with exactly 45901 failed assertions on untouched HEAD headers/original archive and candidate; no unrelated fix"
+  },
+  "limitations": [
+    "Shared nonexclusive VM; three serving repeats, not independent index builds.",
+    "No new ground-truth recall evaluation; all 200 queries per tenant match baseline IDs/distances byte-for-byte.",
+    "QPS/percentiles are measured-phase aggregate CSVs; per-request latency traces were not recorded.",
+    "RSS is process high-water including startup/recovery; not live scratch bytes or an RSS hard limit.",
+    "Phase1 only: head scratch and SPANN deduper; I/O buffers/bindings remain instance-local with the 64-slot limit."
+  ]
+}

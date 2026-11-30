@@ -1,0 +1,8 @@
+{
+  "only": {
+    "queries": 200,
+    "results": 1000,
+    "strict_recall": 1.0,
+    "tolerant_recall": 1.0
+  }
+}

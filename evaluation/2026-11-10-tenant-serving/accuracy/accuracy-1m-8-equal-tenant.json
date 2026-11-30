@@ -1,0 +1,50 @@
+{
+  "tenant-000": {
+    "queries": 200,
+    "results": 1000,
+    "strict_recall": 0.998,
+    "tolerant_recall": 0.998
+  },
+  "tenant-001": {
+    "queries": 200,
+    "results": 1000,
+    "strict_recall": 0.994,
+    "tolerant_recall": 0.994
+  },
+  "tenant-002": {
+    "queries": 200,
+    "results": 1000,
+    "strict_recall": 0.994,
+    "tolerant_recall": 0.994
+  },
+  "tenant-003": {
+    "queries": 200,
+    "results": 1000,
+    "strict_recall": 0.994,
+    "tolerant_recall": 0.994
+  },
+  "tenant-004": {
+    "queries": 200,
+    "results": 1000,
+    "strict_recall": 0.995,
+    "tolerant_recall": 0.995
+  },
+  "tenant-005": {
+    "queries": 200,
+    "results": 1000,
+    "strict_recall": 0.994,
+    "tolerant_recall": 0.994
+  },
+  "tenant-006": {
+    "queries": 200,
+    "results": 1000,
+    "strict_recall": 0.996,
+    "tolerant_recall": 0.996
+  },
+  "tenant-007": {
+    "queries": 200,
+    "results": 1000,
+    "strict_recall": 0.993,
+    "tolerant_recall": 0.993
+  }
+}

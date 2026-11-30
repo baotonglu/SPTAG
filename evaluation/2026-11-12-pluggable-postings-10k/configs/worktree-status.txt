@@ -1,0 +1,42 @@
+ M AnnService/inc/Core/BKT/Index.h
+ M AnnService/inc/Core/Common/Heap.h
+ M AnnService/inc/Core/Common/LocalVersionMap.h
+ M AnnService/inc/Core/Common/WorkSpace.h
+ M AnnService/inc/Core/KDT/Index.h
+ M AnnService/inc/Core/SPANN/ExtraDynamicSearcher.h
+ M AnnService/inc/Core/SPANN/IExtraSearcher.h
+ M AnnService/inc/Core/SPANN/Index.h
+ M AnnService/inc/Core/SPANN/TenantIndexManager.h
+ M AnnService/inc/Helper/DiskIO.h
+ M AnnService/inc/Helper/KeyValueIO.h
+ M AnnService/src/Core/SPANN/SPANNIndex.cpp
+ M AnnService/src/Core/SPANN/SharedRocksDB.cpp
+ M AnnService/src/Core/SPANN/TenantIndexManager.cpp
+ M AnnService/src/Server/ServiceContext.cpp
+ M AnnService/src/TenantTool/main.cpp
+ M Test/CMakeLists.txt
+ M Test/src/MultiTenantTest.cpp
+ M Test/tenant_perf.cpp
+ M docs/MultiTenantDesign.md
+ M evaluation/README.md
+?? AnnService/inc/Core/Common/WorkerSizeClassPool.h
+?? AnnService/inc/Core/SPANN/PostingBackend.h
+?? AnnService/src/Core/SPANN/FilePostingBackend.cpp
+?? AnnService/src/Core/SPANN/TiKVPostingBackend.cpp
+?? Test/posting_backend_perf.cpp
+?? Test/src/PostingBackendTest.cpp
+?? Test/storage_io_perf.cpp
+?? evaluation/2026-11-10-tenant-serving/
+?? evaluation/2026-11-11-bt-comments/
+?? evaluation/2026-11-11-hot70-locks/
+?? evaluation/2026-11-11-matched-query-cache/
+?? evaluation/2026-11-11-pluggable-postings/
+?? evaluation/2026-11-11-private-backends/
+?? evaluation/2026-11-11-private-storage/
+?? evaluation/2026-11-11-storage-io/
+?? evaluation/2026-11-11-worker-buffers/
+?? evaluation/2026-11-11-worker-locality/
+?? evaluation/2026-11-11-worker-root-cause/
+?? evaluation/2026-11-11-worker-size-classes/
+?? evaluation/2026-11-12-pluggable-postings-10k/
+?? week2.md

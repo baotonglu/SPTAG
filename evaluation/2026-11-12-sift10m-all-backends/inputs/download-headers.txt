@@ -1,0 +1,19 @@
+HTTP/1.1 206 Partial Content
+Content-Type: application/octet-stream
+Content-Length: 1280000000
+Connection: keep-alive
+Accept-Ranges: bytes
+Content-Range: bytes 8-1280000007/128000000008
+Date: Thu, 12 Nov 2026 07:12:18 GMT
+Server: AmazonS3
+Last-Modified: Wed, 19 May 2021 08:18:29 GMT
+ETag: "e1cfb075e62ac4a148ea9dfe74d9dc74-8139"
+x-amz-meta-s3cmd-attrs: atime:1621409064/ctime:1621411416/gid:1185200081/gname:matthijs/md5:83933baff22f412342d6756cb535b3a5/mode:33204/mtime:1621411416/uid:1185200081/uname:matthijs
+x-amz-version-id: P78sxNDFNbvmCi4k1Gf7DSaT3R_vp5Un
+x-amz-server-side-encryption: AES256
+x-amz-storage-class: INTELLIGENT_TIERING
+X-Cache: Miss from cloudfront
+Via: 1.1 6670ee9e0650f7e00fb4790cba91ee96.cloudfront.net (CloudFront)
+X-Amz-Cf-Pop: PHX50-P1
+X-Amz-Cf-Id: 7QEB8mt6ddtXDutXQfhEJqyfAg_TJ06J0wi9IdcPr9whglb_lMsohA==
+

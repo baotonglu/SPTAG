@@ -1,0 +1,34 @@
+{
+  "purpose": "Execute all12 frozen1M shared posting adapter settings with full10K warming and measured passes.",
+  "protocol": {
+    "queries": 10000,
+    "threads": 16,
+    "top_k": 5,
+    "passes": ["warmup10000", "measured10000", "warmup10000", "measured10000"],
+    "repetitions": 3,
+    "measured_rounds_per_setting": 6,
+    "statistics": "Both entrypoints use default null internal SearchStats.",
+    "scheduling": "Atomic ascending query IDs; tenant=query_id%tenant_count.",
+    "timer": "high_resolution_clock; thread creation/join inside; integer microseconds/1e6f; QPS=10000/float seconds",
+    "query_latency": "integer microseconds/1000.0f; sorted p50/p95/p99 positions5000/9500/9900",
+    "errors": "Non-success status, invalid/truncated result, exception, wrong query shape or pre-existing output is fatal."
+  },
+  "restore_separation": "Harness gate after complete restore/load, before queries. Require zero compactions/flushes/pending-compaction bytes/immutable memtables, server cgroup write rate<8MiB/s and unchanged full PD region topology (all region IDs/epochs). TiKV needs12 consecutive5s intervals and minimum90s after restore; other backends4 intervals. Then full10K warmup before EACH measured10K. Initial12-job attempt preserved separately and uniformly excluded after its weaker gate missed delayed region splitting and a subsequent warmup failed fatally.",
+  "inputs": "Reuse6 previously imported immutable backend checkpoint images from original published checkpoint16 (1m-1-equal) and checkpoint82 (1m-32-equal). Never original mutable source DB open or prior work recovery baseline.",
+  "namespace_safety": "Each managed clone gets32 fresh random bytes via offline sync-write/readback BEFORE open; direct owners use fresh identities. Retain persisted backend prefix for compatibility.",
+  "truth": "Source NPZs only200 rows; exhaustive matching10K/tenant exact squared-L2 truth generated from frozen tenant vectors, preserving local VID and exact-distance tie convention.",
+  "budgets": "Existing two layers, 4/4/4 search posting budgets and MaxCheck4096; no ANN rebuild.",
+  "client": "CPUs0-15 nice10 OMP8 OPENBLAS1, all backend/work data on dedicated NVMe",
+  "cache": "RocksDB3GiB+default OS cache; new shared FILEIO O_DIRECT/batched Linux-AIO/no application data cache; unoptimized managed TiKV RawKV adapter with3GiB server block cache+OS cache.",
+  "server": "Owned existing PD2CPU/2GiB and TiKV8CPU/12GiB containers; no changed budgets, connection optimizations, host tuning or cache drops.",
+  "limitations": [
+    "End-to-end entrypoints, NOT pure manager overhead: direct result preallocation outside timer versus managed query/result allocation/copy inside API, and differing startup/restore paths.",
+    "1vs32 uses different frozen graphs/search work and cannot isolate manager overhead.",
+    "Shared FILEIO/new managed TiKV adapters are not original private/native backend controls.",
+    "Shared nonexclusive host; allowed caches; observations include memory pressure/throttling/background work.",
+    "Idle topology stability cannot prevent query-load-driven TiKV region splitting. Fatal whole-process attempts and partial output are retained; complete successful-process medians are conditional throughput, not error-free availability.",
+    "Whole-command server accounting includes restore/teardown;5s samples may straddle phases, not exact per-batch server cost.",
+    "Fixed1M all-resident read-only query campaign, not production sustained load, updates, eviction or remote TiKV."
+  ],
+  "verify": "python3 evaluation/2026-11-12-pluggable-postings-10k/analyze.py"
+}

@@ -1,0 +1,5 @@
+{
+  "AnnService/inc/Core/SPANN/ExtraDynamicSearcher.h": "bd59402ca6b28d7676a72c8bb265a1fc29d95519b30a4e7b8522a3d3f5e35efe",
+  "AnnService/inc/Core/SPANN/ExtraRocksDBController.h": "bc102128935b0c2e6b1b3f3263e6076100f18dac5c45c760a07385d00eabcb57",
+  "AnnService/src/Core/SPANN/SPANNIndex.cpp": "530466c55aee6ba6c5d0518de8798599fa973ae8564a29063e5a52b84a3b5216"
+}

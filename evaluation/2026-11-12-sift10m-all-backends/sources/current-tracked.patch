@@ -1,0 +1,1699 @@
+diff --git a/AnnService/inc/Core/BKT/Index.h b/AnnService/inc/Core/BKT/Index.h
+index b8b270a7..5c6416e4 100644
+--- a/AnnService/inc/Core/BKT/Index.h
++++ b/AnnService/inc/Core/BKT/Index.h
+@@ -211,7 +211,8 @@ namespace SPTAG
+             ErrorCode RefineIndex(std::shared_ptr<VectorIndex>& p_newIndex);
+             ErrorCode UseInstanceWorkspaces() override
+             {
+-                m_workSpaceFactory = std::make_unique<COMMON::InstanceThreadLocalWorkSpaceFactory<COMMON::WorkSpace>>();
++                m_workSpaceFactory = std::make_unique<COMMON::WorkerWorkSpaceFactory>(
++                    m_iMaxCheck, m_pGraph.m_iMaxCheckForRefineGraph, m_iHashTableExp);
+                 m_instanceWorkspaces = true;
+                 return ErrorCode::Success;
+             }
+diff --git a/AnnService/inc/Core/Common/Heap.h b/AnnService/inc/Core/Common/Heap.h
+index 826ef376..4e78415b 100644
+--- a/AnnService/inc/Core/Common/Heap.h
++++ b/AnnService/inc/Core/Common/Heap.h
+@@ -19,11 +19,16 @@ namespace SPTAG
+ 
+             void Resize(int size)
+             {
++                if (!m_reuseStorage || size > m_capacity) {
++                    heap.reset(new T[size + 1]);  // heap uses 1-based indexing
++                    m_capacity = size;
++                }
+                 length = size;
+-                heap.reset(new T[length + 1]);  // heap uses 1-based indexing
+                 count = 0;
+                 lastlevel = int(pow(2.0, floor(log2((float)size))));
+             }
++            void EnableStorageReuse() { m_reuseStorage = true; }
++            std::size_t StorageBytes() const { return heap ? sizeof(T) * (m_capacity + 1) : 0; }
+             ~Heap() { heap.reset(); }
+             inline int size() { return count; }
+             inline bool empty() { return count == 0; }
+@@ -87,6 +92,8 @@ namespace SPTAG
+             int length;
+             int count; // Number of element in the heap
+             int lastlevel;
++            int m_capacity = 0;
++            bool m_reuseStorage = false;
+             // Reorganizes the heap (a parent is smaller than its children) starting with a node.
+ 
+             void heapify()
+diff --git a/AnnService/inc/Core/Common/LocalVersionMap.h b/AnnService/inc/Core/Common/LocalVersionMap.h
+index 117c6265..bbaa3a72 100644
+--- a/AnnService/inc/Core/Common/LocalVersionMap.h
++++ b/AnnService/inc/Core/Common/LocalVersionMap.h
+@@ -62,6 +62,14 @@ namespace SPTAG
+                 if (iter == m_label.end()) return 0xfe;
+                 return iter->second; 
+             }
++            using IVersionMap::BatchGetVersions;
++            void BatchGetVersions(const std::vector<SizeType> &ids, std::vector<uint8_t> &versions,
++                                  VersionReadPolicy) override
++            {
++                versions.resize(ids.size());
++                for (size_t i = 0; i < ids.size(); ++i)
++                    versions[i] = ids[i] < 0 ? 0xfe : GetVersion(ids[i]);
++            }
+             void SetVersion(SizeType& key, uint8_t& version) override { 
+                 m_label.insert_or_assign(std::forward<SizeType>(key), std::forward<uint8_t>(version));
+             }
+diff --git a/AnnService/inc/Core/Common/WorkSpace.h b/AnnService/inc/Core/Common/WorkSpace.h
+index eb0a0e13..59ff33f2 100644
+--- a/AnnService/inc/Core/Common/WorkSpace.h
++++ b/AnnService/inc/Core/Common/WorkSpace.h
+@@ -7,10 +7,12 @@
+ #include "inc/Core/SearchResult.h"
+ #include "CommonUtils.h"
+ #include "Heap.h"
++#include "WorkerSizeClassPool.h"
+ 
+ #include <algorithm>
+ #include <atomic>
+ #include <functional>
++#include <limits>
+ #include <mutex>
+ #include <stdarg.h>
+ #include <unordered_map>
+@@ -134,8 +136,11 @@ namespace SPTAG
+ 
+             void ReturnWorkSpace(std::unique_ptr<WorkSpaceType> workspace) override
+             {
+-                if (workspace)
++                if (workspace) {
++                    if constexpr (requires { workspace->ReleaseScratch(); })
++                        workspace->ReleaseScratch();
+                     LocalSlot().workspace = std::move(workspace);
++                }
+             }
+         };
+ 
+@@ -157,6 +162,9 @@ namespace SPTAG
+             // [0~m_poolSize + 1) is the first block.
+             // [m_poolSize + 1, 2*(m_poolSize + 1)) is the second block;
+             std::unique_ptr<SizeType[]> m_hashTable;
++            std::size_t m_capacity = 0;
++            SizeType m_initialSize = 0;
++            bool m_reuseStorage = false;
+ 
+ 
+             inline std::uint64_t hash_func2(std::uint64_t idx, std::uint64_t poolSize, int loop) const
+@@ -175,9 +183,32 @@ namespace SPTAG
+ 
+             ~OptHashPosVector() { m_hashTable.reset(); }
+ 
++            static std::size_t RequiredStorageBytes(SizeType size, int exp)
++            {
++                int bits = 0;
++                while (size > 0) {
++                    ++bits;
++                    size >>= 1;
++                }
++                const int shift = bits + exp + 1;
++                if (shift < 0 || shift >= std::numeric_limits<std::size_t>::digits ||
++                    (std::size_t(1) << shift) > std::numeric_limits<std::size_t>::max() / sizeof(SizeType))
++                    return std::numeric_limits<std::size_t>::max();
++                return (std::size_t(1) << shift) * sizeof(SizeType);
++            }
++
++            void EnableStorageReuse() { m_reuseStorage = true; }
++            std::size_t StorageBytes() const { return m_capacity * sizeof(SizeType); }
++
++            void Prepare(SizeType size, int exp)
++            {
++                if (!m_hashTable || size != m_initialSize || exp != m_exp)
++                    Init(size, exp);
++            }
+ 
+             void Init(SizeType size, int exp)
+             {
++                m_initialSize = size;
+                 int ex = 0;
+                 while (size != 0) {
+                     ex++;
+@@ -186,7 +217,11 @@ namespace SPTAG
+                 m_secondHash = true;
+                 m_exp = exp;
+                 m_poolSize = (((std::uint64_t)1) << (ex + exp)) - 1;
+-                m_hashTable.reset(new SizeType[(m_poolSize + 1) * 2]);
++                const auto count = (m_poolSize + 1) * 2;
++                if (!m_reuseStorage || count > m_capacity) {
++                    m_hashTable.reset(new SizeType[count]);
++                    m_capacity = count;
++                }
+                 clear();
+             }
+ 
+@@ -228,6 +263,7 @@ namespace SPTAG
+                 m_exp++;
+                 m_poolSize = new_poolSize;
+                 m_hashTable.reset(new_hashTable);
++                m_capacity = (m_poolSize + 1) * 2;
+             }
+ 
+             inline int _CheckAndSet(SizeType *hashTable, std::uint64_t poolSize, bool isFirstTable, SizeType idx)
+@@ -268,15 +304,21 @@ namespace SPTAG
+             std::unique_ptr<float[]> m_data;
+             int m_length;
+             int m_count;
++            bool m_reuseStorage = false;
+             
+         public:
+             DistPriorityQueue(): m_size(0), m_length(0), m_count(0) {}
+ 
+             ~DistPriorityQueue() { m_data.reset(); }
+ 
++            void EnableStorageReuse() { m_reuseStorage = true; }
++            std::size_t StorageBytes() const { return m_data ? sizeof(float) * (m_size + 1) : 0; }
++
+             void Resize(int size_) {
+-                m_size = size_;
+-                m_data.reset(new float[size_ + 1]);
++                if (!m_reuseStorage || size_ > m_size) {
++                    m_size = size_;
++                    m_data.reset(new float[size_ + 1]);
++                }
+                 
+                 m_data[1] = MaxDist;
+                 m_length = 1;
+@@ -343,6 +385,8 @@ namespace SPTAG
+ 
+             void Initialize(int maxCheck, int hashExp)
+             {
++                m_initialMaxCheck = maxCheck;
++                m_initialHashExp = hashExp;
+                 nodeCheckStatus.Init(maxCheck, hashExp);
+                 m_SPTQueue.Resize(maxCheck * 10);
+                 m_NGQueue.Resize(maxCheck * 30);
+@@ -419,6 +463,70 @@ namespace SPTAG
+ 
+             DistPriorityQueue m_Results;
+             std::function<bool(const ByteArray&)> m_filterFunc;
++
++            void PrepareScratch(int maxCheck, int hashExp)
++            {
++                nodeCheckStatus.EnableStorageReuse();
++                m_SPTQueue.EnableStorageReuse();
++                m_NGQueue.EnableStorageReuse();
++                m_currBSPTQueue.EnableStorageReuse();
++                m_nextBSPTQueue.EnableStorageReuse();
++                m_Results.EnableStorageReuse();
++                if (maxCheck != m_initialMaxCheck || hashExp != m_initialHashExp) {
++                    Initialize(maxCheck, hashExp);
++                } else {
++                    nodeCheckStatus.Prepare(maxCheck, hashExp);
++                    // A previous borrower may have requested a larger search budget.
++                    m_SPTQueue.Resize(maxCheck * 10);
++                    m_NGQueue.Resize(maxCheck * 30);
++                    m_Results.Resize(maxCheck / 16);
++                }
++            }
++
++            std::size_t ScratchBytes() const
++            {
++                return nodeCheckStatus.StorageBytes() + m_SPTQueue.StorageBytes() + m_NGQueue.StorageBytes() +
++                    m_currBSPTQueue.StorageBytes() + m_nextBSPTQueue.StorageBytes() + m_Results.StorageBytes();
++            }
++
++        private:
++            int m_initialMaxCheck = 0;
++            int m_initialHashExp = 0;
++        };
++
++        class WorkerWorkSpaceFactory : public IWorkSpaceFactory<WorkSpace>
++        {
++            const int &m_maxCheck;
++            const int &m_refineCheck;
++            const int &m_hashExp;
++
++        public:
++            WorkerWorkSpaceFactory(const int &maxCheck, const int &refineCheck, const int &hashExp)
++                : m_maxCheck(maxCheck), m_refineCheck(refineCheck), m_hashExp(hashExp) {}
++
++            std::unique_ptr<WorkSpace> GetWorkSpace() override
++            {
++                const int maxCheck = std::max(m_maxCheck, m_refineCheck);
++                const auto hashBytes = OptHashPosVector::RequiredStorageBytes(maxCheck, m_hashExp);
++                const auto heapBytes = sizeof(NodeDistPair) * (std::size_t(maxCheck) * 40 + 2) +
++                    sizeof(float) * (maxCheck / 16 + 1);
++                const auto bytes = hashBytes > std::numeric_limits<std::size_t>::max() - heapBytes
++                    ? std::numeric_limits<std::size_t>::max() : hashBytes + heapBytes;
++                auto workspace = WorkerSizeClassPool<WorkSpace>::Rent(bytes);
++                if (!workspace)
++                    workspace = std::make_unique<WorkSpace>();
++                workspace->PrepareScratch(maxCheck, m_hashExp);
++                return workspace;
++            }
++
++            void ReturnWorkSpace(std::unique_ptr<WorkSpace> workspace) override
++            {
++                if (!workspace)
++                    return;
++                workspace->m_filterFunc = nullptr;
++                const auto bytes = workspace->ScratchBytes();
++                WorkerSizeClassPool<WorkSpace>::Return(std::move(workspace), bytes);
++            }
+         };
+     }
+ }
+diff --git a/AnnService/inc/Core/KDT/Index.h b/AnnService/inc/Core/KDT/Index.h
+index 53b92cd6..03899456 100644
+--- a/AnnService/inc/Core/KDT/Index.h
++++ b/AnnService/inc/Core/KDT/Index.h
+@@ -189,7 +189,8 @@ namespace SPTAG
+             ErrorCode RefineIndex(std::shared_ptr<VectorIndex>& p_newIndex);
+             ErrorCode UseInstanceWorkspaces() override
+             {
+-                m_workSpaceFactory = std::make_unique<COMMON::InstanceThreadLocalWorkSpaceFactory<COMMON::WorkSpace>>();
++                m_workSpaceFactory = std::make_unique<COMMON::WorkerWorkSpaceFactory>(
++                    m_iMaxCheck, m_pGraph.m_iMaxCheckForRefineGraph, m_iHashTableExp);
+                 m_instanceWorkspaces = true;
+                 return ErrorCode::Success;
+             }
+diff --git a/AnnService/inc/Core/SPANN/ExtraDynamicSearcher.h b/AnnService/inc/Core/SPANN/ExtraDynamicSearcher.h
+index f84ae5ab..c5d29e53 100644
+--- a/AnnService/inc/Core/SPANN/ExtraDynamicSearcher.h
++++ b/AnnService/inc/Core/SPANN/ExtraDynamicSearcher.h
+@@ -2003,7 +2003,7 @@ namespace SPTAG::SPANN {
+             readLatency += ((double)std::chrono::duration_cast<std::chrono::microseconds>(readEnd - readStart).count());
+ 
+             const auto postingListCount = static_cast<uint32_t>(p_exWorkSpace->m_postingIDs.size());
+-            bool isTiKV = (m_opt->m_storage == Storage::TIKVIO);
++            bool isTiKV = (m_opt->m_storage == Storage::TIKVIO && m_opt->m_distributedVersionMap);
+             bool checkVersionMapInSearch = ShouldCheckVersionMapInSearch(p_checkVersionMap);
+             for (uint32_t pi = 0; pi < postingListCount; ++pi) {
+                 auto curPostingID = p_exWorkSpace->m_postingIDs[pi];
+@@ -2138,7 +2138,7 @@ namespace SPTAG::SPANN {
+             }
+ 
+             const auto postingListCount = static_cast<uint32_t>(p_exWorkSpace->m_postingIDs.size());
+-            const bool isTiKV = (m_opt->m_storage == Storage::TIKVIO);
++            const bool isTiKV = (m_opt->m_storage == Storage::TIKVIO && m_opt->m_distributedVersionMap);
+             const bool checkVersionMapInSearch = ShouldCheckVersionMapInSearch(p_checkVersionMap);
+             const std::size_t resultStart = p_results.size();
+             std::vector<SizeType> candidateVIDs;
+diff --git a/AnnService/inc/Core/SPANN/IExtraSearcher.h b/AnnService/inc/Core/SPANN/IExtraSearcher.h
+index 046ba24a..137f705b 100644
+--- a/AnnService/inc/Core/SPANN/IExtraSearcher.h
++++ b/AnnService/inc/Core/SPANN/IExtraSearcher.h
+@@ -437,11 +437,12 @@ namespace SPTAG {
+             }
+ 
+             ExtraWorkSpace(ExtraWorkSpace& other) {
+-                Initialize(other.m_deduper.MaxCheck(), other.m_deduper.HashTableExponent(), (int)other.m_pageBuffers.size(), (int)(other.m_pageBuffers[0].GetPageSize()), other.m_blockIO, other.m_enableDataCompression);
++                Initialize(other.Deduper().MaxCheck(), other.Deduper().HashTableExponent(), (int)other.m_pageBuffers.size(), (int)(other.m_pageBuffers[0].GetPageSize()), other.m_blockIO, other.m_enableDataCompression);
+             }
+ 
+             void Initialize(int p_maxCheck, int p_hashExp, int p_internalResultNum, int p_maxPages, bool p_blockIO, bool enableDataCompression) {
+-                m_deduper.Init(p_maxCheck, p_hashExp);
++                if (!m_workerDeduper)
++                    m_deduper.Init(p_maxCheck, p_hashExp);
+                 Clear(p_internalResultNum, p_maxPages, p_blockIO, enableDataCompression);
+                 m_relaxedMono = false;
+                 m_versionReadPolicy = COMMON::VersionReadPolicy::UseCache;
+@@ -458,6 +459,11 @@ namespace SPTAG {
+             }
+ 
+             void Clear(int p_internalResultNum, int p_maxPages, bool p_blockIO, bool enableDataCompression) {
++                if (m_reuseBuffers) {
++                    ClearWorkerBuffers(p_internalResultNum, p_maxPages, p_blockIO, enableDataCompression);
++                    m_versionReadPolicy = COMMON::VersionReadPolicy::UseCache;
++                    return;
++                }
+                 if (p_internalResultNum > m_pageBuffers.size() || p_maxPages > m_pageBuffers[0].GetPageSize()) {
+                     m_postingIDs.reserve(p_internalResultNum);
+                     m_pageBuffers.resize(p_internalResultNum);
+@@ -517,12 +523,43 @@ namespace SPTAG {
+             std::vector<SizeType> m_postingIDs;
+ 
+             COMMON::OptHashPosVector m_deduper;
++            std::unique_ptr<COMMON::OptHashPosVector> m_workerDeduper;
++
++            void EnableWorkerBuffers() { m_reuseBuffers = true; }
++
++            void UseWorkerScratch(int maxCheck, int hashExp)
++            {
++                if (!m_workerDeduper) {
++                    m_workerDeduper = COMMON::WorkerSizeClassPool<COMMON::OptHashPosVector>::Rent(
++                        COMMON::OptHashPosVector::RequiredStorageBytes(maxCheck, hashExp));
++                    if (!m_workerDeduper)
++                        m_workerDeduper = std::make_unique<COMMON::OptHashPosVector>();
++                    m_workerDeduper->EnableStorageReuse();
++                }
++                m_workerDeduper->Prepare(maxCheck, hashExp);
++            }
++
++            void ReleaseScratch()
++            {
++                ReleaseWorkerBuffers();
++                if (m_workerDeduper) {
++                    const auto bytes = m_workerDeduper->StorageBytes();
++                    COMMON::WorkerSizeClassPool<COMMON::OptHashPosVector>::Return(std::move(m_workerDeduper), bytes);
++                }
++            }
+ 
+             COMMON::OptHashPosVector* m_deduperOverride = nullptr;
+ 
+             COMMON::OptHashPosVector& Deduper()
+             {
+-                return (m_deduperOverride == nullptr) ? m_deduper : *m_deduperOverride;
++                return (m_deduperOverride != nullptr) ? *m_deduperOverride :
++                    (m_workerDeduper ? *m_workerDeduper : m_deduper);
++            }
++
++            const COMMON::OptHashPosVector& Deduper() const
++            {
++                return (m_deduperOverride != nullptr) ? *m_deduperOverride :
++                    (m_workerDeduper ? *m_workerDeduper : m_deduper);
+             }
+ 
+             Helper::RequestQueue m_processIocp;
+@@ -615,6 +652,126 @@ namespace SPTAG {
+             std::function<bool(const ByteArray&)> m_filterFunc;
+ 
+             std::function<void()> m_callback;
++
++        private:
++            struct WorkerPageBuffers
++            {
++                std::vector<Helper::PageBuffer<std::uint8_t>> buffers;
++
++                std::size_t StorageBytes() const
++                {
++                    std::size_t bytes = 0;
++                    for (const auto &buffer : buffers)
++                        bytes += buffer.GetPageSize();
++                    return bytes;
++                }
++            };
++
++            struct WorkerDecompressionBuffer
++            {
++                Helper::PageBuffer<std::uint8_t> buffer;
++            };
++
++            bool m_reuseBuffers = false;
++            std::unique_ptr<WorkerPageBuffers> m_workerPages;
++            std::unique_ptr<WorkerDecompressionBuffer> m_workerDecompression;
++
++            void ClearWorkerBuffers(int count, int bytes, bool blockIO, bool compression)
++            {
++                if (!m_workerPages) {
++                    m_workerPages = COMMON::WorkerSizeClassPool<WorkerPageBuffers>::Rent(std::size_t(count) * bytes);
++                    if (!m_workerPages)
++                        m_workerPages = std::make_unique<WorkerPageBuffers>();
++                    m_pageBuffers.clear();
++                    m_pageBuffers.swap(m_workerPages->buffers);
++                }
++                m_postingIDs.reserve(count);
++                m_pageBuffers.resize(count);
++                for (auto &buffer : m_pageBuffers) {
++                    buffer.ReservePageBuffer(bytes);
++                    buffer.SetAvailableSize(0);
++                }
++
++                const int status = m_diskRequests.empty() ? 0 : m_diskRequests.front().m_status;
++                const int pages = blockIO ? (bytes >> PageSizeEx) : 1;
++                m_diskRequests.resize(std::size_t(count) * pages);
++                for (int pi = 0; pi < count; ++pi) {
++                    for (int pg = 0; pg < pages; ++pg) {
++                        auto &request = m_diskRequests[std::size_t(pi) * pages + pg];
++                        request.m_buffer = reinterpret_cast<char *>(m_pageBuffers[pi].GetBuffer()) +
++                            (blockIO ? (std::size_t(pg) << PageSizeEx) : 0);
++                        request.m_status = status;
++                        request.m_extension = &m_processIocp;
++                        request.m_callback = nullptr;
++                        request.m_payload = nullptr;
++                        request.m_ctrl = nullptr;
++                        request.m_offset = 0;
++                        request.m_readSize = 0;
++                        request.m_success = false;
++#ifdef _MSC_VER
++                        memset(&(request.myres.m_col), 0, sizeof(OVERLAPPED));
++                        request.myres.m_col.m_data = &request;
++#else
++                        memset(&(request.myiocb), 0, sizeof(struct iocb));
++                        request.myiocb.aio_buf = reinterpret_cast<uint64_t>(request.m_buffer);
++                        request.myiocb.aio_data = reinterpret_cast<uintptr_t>(&request);
++#endif
++                    }
++                }
++                m_blockIO = blockIO;
++                m_enableDataCompression = compression;
++                if (compression) {
++                    if (!m_workerDecompression) {
++                        m_workerDecompression = COMMON::WorkerSizeClassPool<WorkerDecompressionBuffer>::Rent(bytes);
++                        if (!m_workerDecompression)
++                            m_workerDecompression = std::make_unique<WorkerDecompressionBuffer>();
++                        m_decompressBuffer = {};
++                        std::swap(m_decompressBuffer, m_workerDecompression->buffer);
++                    }
++                    m_decompressBuffer.ReservePageBuffer(bytes);
++                    m_decompressBuffer.SetAvailableSize(0);
++                }
++            }
++
++            void ReleaseWorkerBuffers()
++            {
++                if (!m_workerPages && !m_workerDecompression)
++                    return;
++                // Only audited synchronous stores enable this path; all callbacks have completed.
++                for (auto &request : m_diskRequests) {
++                    request.m_buffer = nullptr;
++                    request.m_callback = nullptr;
++                    request.m_payload = nullptr;
++                    request.m_ctrl = nullptr;
++                    request.m_readSize = 0;
++#ifndef _MSC_VER
++                    request.myiocb.aio_buf = 0;
++                    request.myiocb.aio_data = 0;
++#endif
++                }
++                Helper::AsyncReadRequest *completed;
++                while (m_processIocp.try_pop(completed)) {}
++                if (m_workerPages) {
++                    m_pageBuffers.swap(m_workerPages->buffers);
++                    bool unique = true;
++                    for (const auto &buffer : m_workerPages->buffers)
++                        unique = unique && buffer.IsUnique();
++                    const auto bytes = m_workerPages->StorageBytes();
++                    if (unique)
++                        COMMON::WorkerSizeClassPool<WorkerPageBuffers>::Return(std::move(m_workerPages), bytes);
++                    else
++                        m_workerPages.reset();
++                }
++                if (m_workerDecompression) {
++                    std::swap(m_workerDecompression->buffer, m_decompressBuffer);
++                    const auto bytes = m_workerDecompression->buffer.GetPageSize();
++                    if (m_workerDecompression->buffer.IsUnique())
++                        COMMON::WorkerSizeClassPool<WorkerDecompressionBuffer>::Return(
++                            std::move(m_workerDecompression), bytes);
++                    else
++                        m_workerDecompression.reset();
++                }
++            }
+         };
+ 
+         class IExtraSearcher
+diff --git a/AnnService/inc/Core/SPANN/Index.h b/AnnService/inc/Core/SPANN/Index.h
+index 22a5de5d..9048f78c 100644
+--- a/AnnService/inc/Core/SPANN/Index.h
++++ b/AnnService/inc/Core/SPANN/Index.h
+@@ -117,10 +117,13 @@ namespace SPTAG
+                     return ErrorCode::Fail;
+                 }
+                 m_options.m_postingStore = std::move(store);
+-                m_options.m_storage = Storage::ROCKSDBIO;
++                const auto storage = m_options.m_postingStore->GetStorageType();
++                m_options.m_storage = storage == Storage::Undefined ? Storage::ROCKSDBIO : storage;
+                 m_options.m_shareDB = true;
+                 m_options.m_enableWAL = false;
+                 m_options.m_recovery = false;
++                m_options.m_distributedVersionMap = false;
++                m_options.m_useMultiChunkPosting = false;
+                 m_options.m_update = true;
+                 m_options.m_asyncMergeInSearch = false;
+                 m_options.m_asyncAppendQueueSize = 0;
+@@ -172,8 +175,14 @@ namespace SPTAG
+             {
+                 // STATIC reads whole postings; dynamic storage addresses individual pages.
+                 const bool blockIO = m_options.m_storage != Storage::STATIC;
++                if (m_options.m_postingStore)
++                    p_exWorkSpace->UseWorkerScratch(m_options.m_maxCheck, m_options.m_hashExp);
++                const bool reuseBuffers = m_options.m_postingStore &&
++                    m_options.m_postingStore->CompletesRequestsBeforeReturn();
++                if (reuseBuffers)
++                    p_exWorkSpace->EnableWorkerBuffers();
+                 if (clear) {
+-                    p_exWorkSpace->Clear(m_options.m_searchInternalResultNum, (max(m_options.m_postingPageLimit, m_options.m_searchPostingPageLimit) + m_options.m_bufferLength) << PageSizeEx, blockIO, m_options.m_enableDataCompression);
++                    p_exWorkSpace->Clear(reuseBuffers ? max(m_options.m_searchInternalResultNum, m_options.m_reassignK) : m_options.m_searchInternalResultNum, (max(m_options.m_postingPageLimit, m_options.m_searchPostingPageLimit) + m_options.m_bufferLength) << PageSizeEx, blockIO, m_options.m_enableDataCompression);
+                 }
+                 else {
+                     p_exWorkSpace->Initialize(m_options.m_maxCheck, m_options.m_hashExp, max(m_options.m_searchInternalResultNum, m_options.m_reassignK), (max(m_options.m_postingPageLimit, m_options.m_searchPostingPageLimit) + m_options.m_bufferLength) << PageSizeEx, blockIO, m_options.m_enableDataCompression);
+diff --git a/AnnService/inc/Core/SPANN/TenantIndexManager.h b/AnnService/inc/Core/SPANN/TenantIndexManager.h
+index 4a0be6c5..6ade9256 100644
+--- a/AnnService/inc/Core/SPANN/TenantIndexManager.h
++++ b/AnnService/inc/Core/SPANN/TenantIndexManager.h
+@@ -5,6 +5,7 @@
+ 
+ #ifdef ROCKSDB
+ #include "ReadEpoch.h"
++#include "inc/Core/SPANN/PostingBackend.h"
+ #include "inc/Core/SPANN/SharedRocksDB.h"
+ #include "inc/Core/VectorIndex.h"
+ #include <atomic>
+@@ -28,6 +29,9 @@ class TenantIndexManager
+         size_t cacheBytes = 3ULL << 30;
+         size_t maxResidentTenants = 8;
+         uint64_t maxResidentBytes = 0;
++        PostingBackendOptions posting;
++        // Optional deterministic failure hook for recovery tests; throwing fences the node.
++        std::function<void(const char *)> checkpointHook;
+     };
+ 
+     enum class Residency
+@@ -149,6 +153,8 @@ class TenantIndexManager
+     std::shared_ptr<rocksdb::Cache> m_cache;
+     std::shared_ptr<SharedRocksDB> m_state;
+     std::shared_ptr<SharedRocksDB> m_recovery;
++    std::shared_ptr<PostingBackend> m_postings;
++    std::string m_nodeIdentity;
+     TenantDirectory m_tenants;
+     mutable ReadEpoch m_readers;
+     std::unique_ptr<TenantDirectory> m_directoryOwner;
+diff --git a/AnnService/inc/Helper/DiskIO.h b/AnnService/inc/Helper/DiskIO.h
+index 3267afb1..538ab61d 100644
+--- a/AnnService/inc/Helper/DiskIO.h
++++ b/AnnService/inc/Helper/DiskIO.h
+@@ -94,7 +94,7 @@ namespace SPTAG
+                 return m_pageBuffer.get();
+             }
+ 
+-            std::size_t GetPageSize()
++            std::size_t GetPageSize() const
+             {
+                 return m_pageBufferSize;
+             }
+@@ -104,11 +104,16 @@ namespace SPTAG
+                 m_availableSize = p_size;
+             }
+ 
+-            std::size_t GetAvailableSize()
++            std::size_t GetAvailableSize() const
+             {
+                 return m_availableSize;
+             }
+ 
++            bool IsUnique() const
++            {
++                return m_pageBuffer.use_count() <= 1;
++            }
++
+         private:
+             std::shared_ptr<T> m_pageBuffer;
+ 
+diff --git a/AnnService/inc/Helper/KeyValueIO.h b/AnnService/inc/Helper/KeyValueIO.h
+index 2f4c5d13..ef3b9594 100644
+--- a/AnnService/inc/Helper/KeyValueIO.h
++++ b/AnnService/inc/Helper/KeyValueIO.h
+@@ -16,6 +16,11 @@ namespace SPTAG
+ 
+             virtual ~KeyValueIO() {}
+ 
++            virtual Storage GetStorageType() const { return Storage::Undefined; }
++
++            // Includes failure/exception paths: no operation may retain caller buffers or requests.
++            virtual bool CompletesRequestsBeforeReturn() const { return false; }
++
+             virtual void ShutDown() = 0;
+ 
+             virtual ErrorCode Get(const std::string& key, std::string* value, const std::chrono::microseconds& timeout, std::vector<Helper::AsyncReadRequest>* reqs) { return ErrorCode::Undefined; }
+diff --git a/AnnService/src/Core/SPANN/SPANNIndex.cpp b/AnnService/src/Core/SPANN/SPANNIndex.cpp
+index 4379e07c..14ba675b 100644
+--- a/AnnService/src/Core/SPANN/SPANNIndex.cpp
++++ b/AnnService/src/Core/SPANN/SPANNIndex.cpp
+@@ -634,7 +634,7 @@ std::shared_ptr<ResultIterator> Index<T>::GetIterator(const void *p_target, bool
+     extraWorkspace->m_versionReadPolicy = COMMON::VersionReadPolicy::BypassCacheNoFill;
+     extraWorkspace->m_relaxedMono = false;
+     extraWorkspace->m_loadedPostingNum = 0;
+-    extraWorkspace->m_deduper.clear();
++    extraWorkspace->Deduper().clear();
+     extraWorkspace->m_postingIDs.clear();
+     extraWorkspace->ResetIteratorState(static_cast<int>(m_extraSearchers.size()), m_options.m_maxCheck, m_options.m_hashExp);
+     std::shared_ptr<ResultIterator> resultIterator = std::make_shared<SPANNResultIterator<T>>(
+@@ -770,7 +770,7 @@ ErrorCode Index<T>::SearchDiskIndex(QueryResult &p_query, SearchStats *p_stats,
+         const bool isTargetLayer = (layer == p_tolayer);
+ 
+         auto setupStart = std::chrono::high_resolution_clock::now();
+-        p_exWorkSpace->m_deduper.clear();
++        p_exWorkSpace->Deduper().clear();
+         p_exWorkSpace->m_postingIDs.clear();
+ 
+         if (layer < m_extraSearchers.size() - 1 && needInternalSort) localResults.SortResult();
+@@ -806,7 +806,7 @@ ErrorCode Index<T>::SearchDiskIndex(QueryResult &p_query, SearchStats *p_stats,
+         {
+             auto res = &remainResults[i];
+             if (res->VID == -1) break;
+-            if (p_exWorkSpace->m_deduper.CheckAndSet(res->VID)) continue;
++            if (p_exWorkSpace->Deduper().CheckAndSet(res->VID)) continue;
+             localResults.AddPoint(res->VID, res->Dist, res->Vec);
+         }
+     }
+@@ -901,7 +901,7 @@ ErrorCode Index<T>::DebugSearchDiskIndex(QueryResult &p_query, int p_subInternal
+     {
+         InitWorkSpace(workSpace.get(), true);
+     }
+-    workSpace->m_deduper.clear();
++    workSpace->Deduper().clear();
+ 
+     int partitions = (p_internalResultNum + p_subInternalResultNum - 1) / p_subInternalResultNum;
+     float limitDist = p_query.GetResult(0)->Dist * m_options.m_maxDistRatio;
+@@ -1919,7 +1919,7 @@ ErrorCode Index<T>::InsertAt(const void *data, SizeType count, DimensionType dim
+     {
+         InitWorkSpace(workspace.get(), true);
+     }
+-    workspace->m_deduper.clear();
++    workspace->Deduper().clear();
+     workspace->m_postingIDs.clear();
+     auto status = m_extraSearchers[0]->AddIndex(workspace.get(), vectors, first);
+     m_workSpaceFactory->ReturnWorkSpace(std::move(workspace));
+@@ -2058,7 +2058,7 @@ ErrorCode Index<T>::AddIndex(const void *p_data, SizeType p_vectorNum, Dimension
+     {
+         InitWorkSpace(workSpace.get(), true);
+     }
+-    workSpace->m_deduper.clear();
++    workSpace->Deduper().clear();
+     workSpace->m_postingIDs.clear();
+     return m_extraSearchers[0]->AddIndex(workSpace.get(), vectorSet, begin);
+ }
+diff --git a/AnnService/src/Core/SPANN/SharedRocksDB.cpp b/AnnService/src/Core/SPANN/SharedRocksDB.cpp
+index 2386a71e..c571085a 100644
+--- a/AnnService/src/Core/SPANN/SharedRocksDB.cpp
++++ b/AnnService/src/Core/SPANN/SharedRocksDB.cpp
+@@ -58,6 +58,14 @@ class PostingStore : public Helper::KeyValueIO
+     {
+         return m_engine != nullptr;
+     }
++    bool CompletesRequestsBeforeReturn() const override
++    {
++        return true;
++    }
++    Storage GetStorageType() const override
++    {
++        return Storage::ROCKSDBIO;
++    }
+     ErrorCode Get(SizeType key, std::string *value, const std::chrono::microseconds &,
+                   std::vector<Helper::AsyncReadRequest> *) override
+     {
+diff --git a/AnnService/src/Core/SPANN/TenantIndexManager.cpp b/AnnService/src/Core/SPANN/TenantIndexManager.cpp
+index 4802f4fd..eda5e30e 100644
+--- a/AnnService/src/Core/SPANN/TenantIndexManager.cpp
++++ b/AnnService/src/Core/SPANN/TenantIndexManager.cpp
+@@ -6,6 +6,7 @@
+ #ifdef ROCKSDB
+ #include <fstream>
+ #include <map>
++#include <random>
+ #include <set>
+ 
+ namespace SPTAG::SPANN
+@@ -72,6 +73,43 @@ class Reader
+     size_t m_pos = 0;
+ };
+ 
++std::string BackendConfiguration(const PostingBackendOptions &options)
++{
++    std::string result;
++    Number(result, 1);
++    Number(result, static_cast<uint64_t>(options.storage));
++    if (options.storage == Storage::TIKVIO)
++    {
++        String(result, options.tikvPDAddresses);
++        String(result, options.tikvKeyPrefix);
++    }
++    return result;
++}
++
++class RocksPostingBackend final : public PostingBackend
++{
++  public:
++    explicit RocksPostingBackend(std::shared_ptr<SharedRocksDB> state) : m_state(std::move(state))
++    {
++    }
++    std::shared_ptr<Helper::KeyValueIO> View(const std::string &tenant, uint64_t index) override
++    {
++        return m_state->PostingView(tenant, index);
++    }
++    ErrorCode Checkpoint(const std::string &) override
++    {
++        return ErrorCode::Success;
++    }
++    ErrorCode DeleteIndex(const std::string &tenant, uint64_t index) override
++    {
++        auto prefix = SharedRocksDB::Namespace(tenant, index);
++        return m_state->DeleteRange("postings", prefix, SharedRocksDB::PrefixEnd(prefix));
++    }
++
++  private:
++    std::shared_ptr<SharedRocksDB> m_state;
++};
++
+ std::string FileKey(const std::string &prefix, const std::string &file, std::uint64_t chunk)
+ {
+     std::string key = prefix;
+@@ -130,8 +168,16 @@ ErrorCode TenantIndexManager::Open(const std::string &root, const Limits &limits
+                                    std::unique_ptr<TenantIndexManager> &result)
+ {
+     result.reset();
++#ifndef TIKV
++    if (limits.posting.storage == Storage::TIKVIO)
++        return Failure("TiKV postings require a build with both ROCKSDB and TIKV", ErrorCode::FailedParseValue);
++#endif
+     if (root.empty() || !limits.maxTenants || limits.maxVectorsPerTenant < 64 || limits.maxDimension <= 0 ||
+-        limits.maxResults <= 0 || !limits.cacheBytes || !limits.maxResidentTenants)
++        limits.maxResults <= 0 || !limits.cacheBytes || !limits.maxResidentTenants ||
++        (limits.posting.storage != Storage::ROCKSDBIO && limits.posting.storage != Storage::FILEIO &&
++         limits.posting.storage != Storage::TIKVIO) ||
++        (limits.posting.storage == Storage::TIKVIO &&
++         (limits.posting.tikvPDAddresses.empty() || limits.posting.tikvKeyPrefix.empty())))
+         return Failure("Invalid node limits", ErrorCode::FailedParseValue);
+     auto manager = std::unique_ptr<TenantIndexManager>(new TenantIndexManager(root, limits));
+     auto status = manager->Initialize();
+@@ -183,12 +229,41 @@ ErrorCode TenantIndexManager::Initialize()
+     status = m_recovery->Get("recovery_meta", "format", format);
+     if (status == ErrorCode::Key_NotFound)
+     {
+-        status = m_recovery->Put("recovery_meta", "format", "SPTAG-Tenant-2");
++        status = m_recovery->Put("recovery_meta", "format", "SPTAG-Tenant-3");
+     }
+-    else if (status == ErrorCode::Success && format != "SPTAG-Tenant-2")
++    else if (status == ErrorCode::Success && format != "SPTAG-Tenant-2" && format != "SPTAG-Tenant-3")
+         return Failure("Unsupported node format", ErrorCode::FailedParseValue);
++    if (format == "SPTAG-Tenant-2" && m_limits.posting.storage != Storage::ROCKSDBIO)
++        return Failure("Legacy node format supports only RocksDB postings", ErrorCode::FailedParseValue);
+     if (status != ErrorCode::Success)
+         return status;
++    const auto backend = BackendConfiguration(m_limits.posting);
++    std::string storedBackend;
++    status = m_recovery->Get("recovery_meta", "posting_backend", storedBackend);
++    if (status == ErrorCode::Key_NotFound)
++    {
++        std::string current;
++        const auto currentStatus = m_recovery->Get("recovery_meta", "current", current);
++        if (currentStatus != ErrorCode::Success && currentStatus != ErrorCode::Key_NotFound)
++            return currentStatus;
++        if (currentStatus == ErrorCode::Success && m_limits.posting.storage != Storage::ROCKSDBIO)
++            return Failure("Legacy RocksDB node requires explicit offline backend migration");
++        status = m_recovery->Put("recovery_meta", "posting_backend", backend);
++    }
++    else if (status == ErrorCode::Success && storedBackend != backend)
++        return Failure("Posting backend configuration does not match the node", ErrorCode::FailedParseValue);
++    if (status != ErrorCode::Success)
++        return status;
++    status = m_recovery->Get("recovery_meta", "node_identity", m_nodeIdentity);
++    if (status == ErrorCode::Key_NotFound)
++    {
++        std::random_device random;
++        for (int i = 0; i < 4; ++i)
++            m_nodeIdentity += SharedRocksDB::EncodeNumber(random());
++        status = m_recovery->Put("recovery_meta", "node_identity", m_nodeIdentity);
++    }
++    if (status != ErrorCode::Success || m_nodeIdentity.size() != 32)
++        return status == ErrorCode::Success ? Failure("Invalid node identity") : status;
+     std::uint64_t workID;
+     if ((status = AllocateID(workID)) != ErrorCode::Success)
+         return status;
+@@ -222,6 +297,26 @@ ErrorCode TenantIndexManager::Initialize()
+             return Failure(error.message().c_str(), ErrorCode::DiskIOFail);
+     }
+     status = SharedRocksDB::Open(m_work + "/state", StateFamilies, m_state, fresh, m_cache);
++    if (status != ErrorCode::Success)
++        return status;
++    if (!fresh)
++    {
++        std::string checkpointBackend;
++        status = m_state->Get("checkpoint_meta", "posting_backend", checkpointBackend);
++        if (status == ErrorCode::Key_NotFound && m_limits.posting.storage == Storage::ROCKSDBIO)
++            status = ErrorCode::Success; // Legacy checkpoints contain only the RocksDB posting CF.
++        else if (status == ErrorCode::Success && checkpointBackend != backend)
++            return Failure("Posting checkpoint does not match its published backend");
++        if (status != ErrorCode::Success)
++            return status;
++    }
++    if (m_limits.posting.storage == Storage::ROCKSDBIO)
++        m_postings = std::make_shared<RocksPostingBackend>(m_state);
++    else if (m_limits.posting.storage == Storage::FILEIO)
++        status = OpenFilePostingBackend(m_work + "/postings", fresh ? "" : m_work + "/state/posting-store", m_postings);
++    else
++        status = OpenTiKVPostingBackend(m_limits.posting, m_nodeIdentity, workID,
++                                        fresh ? "" : m_work + "/state/posting-store", m_postings);
+     if (status != ErrorCode::Success)
+         return status;
+     if (fresh)
+@@ -463,7 +558,7 @@ ErrorCode TenantIndexManager::Create(const std::string &name, VectorValueType ty
+         if (status != ErrorCode::Success)
+             return Poison(status);
+     }
+-    status = tenant->index->SetPostingStore(m_state->PostingView(name, tenant->id));
++    status = tenant->index->SetPostingStore(m_postings->View(name, tenant->id));
+     if (status != ErrorCode::Success)
+         return Poison(status);
+     auto seed = ByteArray::Alloc(vectors.Length());
+@@ -783,7 +878,7 @@ ErrorCode TenantIndexManager::Load(Tenant &tenant)
+                 return Failure("Snapshot write failed", ErrorCode::DiskIOFail);
+         }
+     }
+-    auto status = VectorIndex::LoadIndex(Directory(tenant), tenant.index, m_state->PostingView(tenant.name, tenant.id));
++    auto status = VectorIndex::LoadIndex(Directory(tenant), tenant.index, m_postings->View(tenant.name, tenant.id));
+     if (status != ErrorCode::Success)
+     {
+         tenant.index.reset();
+@@ -802,7 +897,13 @@ ErrorCode TenantIndexManager::Load(Tenant &tenant)
+ }
+ 
+ ErrorCode TenantIndexManager::CheckpointLocked()
++try
+ {
++    const auto hook = [&](const char *stage) {
++        if (m_limits.checkpointHook)
++            m_limits.checkpointHook(stage);
++    };
++    hook("before_snapshots");
+     for (auto &entry : m_tenants)
+     {
+         auto status = Save(*entry.second);
+@@ -811,6 +912,9 @@ ErrorCode TenantIndexManager::CheckpointLocked()
+     }
+     const auto catalog = SerializeCatalog();
+     auto status = m_state->Put("checkpoint_meta", "catalog", catalog);
++    if (status != ErrorCode::Success)
++        return status;
++    status = m_state->Put("checkpoint_meta", "posting_backend", BackendConfiguration(m_limits.posting));
+     if (status != ErrorCode::Success)
+         return status;
+     std::uint64_t id;
+@@ -828,12 +932,17 @@ ErrorCode TenantIndexManager::CheckpointLocked()
+         return status;
+     if ((status = m_state->Checkpoint(path)) != ErrorCode::Success)
+         return status;
++    hook("after_state_snapshot");
++    if ((status = m_postings->Checkpoint(path + "/posting-store")) != ErrorCode::Success)
++        return status;
++    hook("after_posting_snapshot");
+     status = m_recovery->Write(
+         {{"recovery_meta", "current", SharedRocksDB::EncodeNumber(id)}, {"catalog", "tenants", catalog}});
+     if (status != ErrorCode::Success)
+         return status;
+     if ((status = m_recovery->FlushWAL()) != ErrorCode::Success)
+         return status;
++    hook("after_publish");
+     for (const auto &entry : m_tenants)
+     {
+         auto prefix = SharedRocksDB::Namespace(entry.first, entry.second->id);
+@@ -842,8 +951,13 @@ ErrorCode TenantIndexManager::CheckpointLocked()
+         if (status != ErrorCode::Success)
+             return status;
+     }
++    hook("after_log_cleanup");
+     return CollectGarbage();
+ }
++catch (...)
++{
++    return Failure("Checkpoint preparation or publication threw an exception");
++}
+ 
+ ErrorCode TenantIndexManager::CollectGarbage()
+ {
+@@ -878,6 +992,8 @@ ErrorCode TenantIndexManager::CollectGarbage()
+             return Failure("Invalid artifact registry");
+         if ((kind == "work" && id == m_workID) || (kind == "checkpoint" && id == checkpoint))
+             return ErrorCode::Success;
++        if (kind == "work" && (status = m_postings->RemoveWork(id)) != ErrorCode::Success)
++            return status;
+         auto path = std::filesystem::path(m_root) / (kind + "-" + std::to_string(id));
+         std::error_code error;
+         if (std::filesystem::is_symlink(path, error))
+@@ -1157,6 +1273,7 @@ ErrorCode TenantIndexManager::DeleteTenant(const std::string &name)
+     if (it->second->index && (status = it->second->index->DrainUpdates()) != ErrorCode::Success)
+         return Poison(status);
+     const auto prefix = SharedRocksDB::Namespace(name, it->second->id);
++    const auto indexID = it->second->id;
+     const auto directory = Directory(*it->second);
+     {
+         std::lock_guard<std::mutex> cache(m_cacheMutex);
+@@ -1167,7 +1284,7 @@ ErrorCode TenantIndexManager::DeleteTenant(const std::string &name)
+         }
+     }
+     m_tenants.erase(it);
+-    if ((status = m_state->DeleteRange("postings", prefix, SharedRocksDB::PrefixEnd(prefix))) != ErrorCode::Success)
++    if ((status = m_postings->DeleteIndex(name, indexID)) != ErrorCode::Success)
+         return Poison(status);
+     if ((status = m_state->DeleteRange("head_snapshots", prefix, SharedRocksDB::PrefixEnd(prefix))) !=
+         ErrorCode::Success)
+@@ -1242,6 +1359,7 @@ ErrorCode TenantIndexManager::Close()
+     m_tenants.clear();
+     m_residentCount = 0;
+     m_residentBytes = 0;
++    m_postings.reset();
+     m_state.reset();
+     m_recovery.reset();
+     return status;
+diff --git a/AnnService/src/Server/ServiceContext.cpp b/AnnService/src/Server/ServiceContext.cpp
+index 05284d43..c6eb047f 100644
+--- a/AnnService/src/Server/ServiceContext.cpp
++++ b/AnnService/src/Server/ServiceContext.cpp
+@@ -45,6 +45,16 @@ ServiceContext::ServiceContext(const std::string &p_configFilePath) : m_initiali
+         limits.maxResidentTenants =
+             iniReader.GetParameter("MultiTenant", "MaxResidentTenants", limits.maxResidentTenants);
+         limits.maxResidentBytes = iniReader.GetParameter("MultiTenant", "MaxResidentBytes", limits.maxResidentBytes);
++        const auto storage = iniReader.GetParameter("MultiTenant", "Storage", std::string("ROCKSDBIO"));
++        if (!Helper::Convert::ConvertStringTo<Storage>(storage.c_str(), limits.posting.storage))
++        {
++            SPTAGLIB_LOG(Helper::LogLevel::LL_Error, "Invalid MultiTenant.Storage\n");
++            return;
++        }
++        limits.posting.tikvPDAddresses =
++            iniReader.GetParameter("MultiTenant", "TiKVPDAddresses", limits.posting.tikvPDAddresses);
++        limits.posting.tikvKeyPrefix =
++            iniReader.GetParameter("MultiTenant", "TiKVKeyPrefix", limits.posting.tikvKeyPrefix);
+         m_initialized = SPANN::TenantIndexManager::Open(tenantRoot, limits, m_tenantManager) == ErrorCode::Success;
+ #else
+         SPTAGLIB_LOG(Helper::LogLevel::LL_Error, "MultiTenant.Root requires a ROCKSDB build\n");
+diff --git a/AnnService/src/TenantTool/main.cpp b/AnnService/src/TenantTool/main.cpp
+index 7117a434..f1f8f6d3 100644
+--- a/AnnService/src/TenantTool/main.cpp
++++ b/AnnService/src/TenantTool/main.cpp
+@@ -2,6 +2,7 @@
+ // Licensed under the MIT License.
+ 
+ #include "inc/Core/SPANN/TenantIndexManager.h"
++#include <cstdlib>
+ #include <fstream>
+ #include <iostream>
+ 
+@@ -40,6 +41,8 @@ int main(int argc, char **argv)
+                   << "tenanttool ROOT delete-vector TENANT VID\n"
+                   << "tenanttool ROOT delete-tenant TENANT\n"
+                   << "tenanttool ROOT list|stats|checkpoint\n"
++                  << "Backend environment: SPTAG_POSTING_STORAGE=ROCKSDBIO|FILEIO|TIKVIO,\n"
++                  << "SPTAG_TIKV_PD=host:port, SPTAG_TIKV_PREFIX=owned-prefix\n"
+                   << "Binary input: int32 count, int32 dimension, packed vectors. Query count must be 1.\n";
+         return 2;
+     }
+@@ -54,7 +57,18 @@ int main(int argc, char **argv)
+         return 2;
+     }
+     std::unique_ptr<SPANN::TenantIndexManager> node;
+-    auto status = SPANN::TenantIndexManager::Open(argv[1], {}, node);
++    SPANN::TenantIndexManager::Limits limits;
++    if (const char *storage = std::getenv("SPTAG_POSTING_STORAGE"))
++        if (!Helper::Convert::ConvertStringTo<Storage>(storage, limits.posting.storage))
++        {
++            std::cerr << "Invalid SPTAG_POSTING_STORAGE\n";
++            return 2;
++        }
++    if (const char *pd = std::getenv("SPTAG_TIKV_PD"))
++        limits.posting.tikvPDAddresses = pd;
++    if (const char *prefix = std::getenv("SPTAG_TIKV_PREFIX"))
++        limits.posting.tikvKeyPrefix = prefix;
++    auto status = SPANN::TenantIndexManager::Open(argv[1], limits, node);
+     if (status != ErrorCode::Success)
+         return 1;
+     ByteArray vectors;
+diff --git a/Test/CMakeLists.txt b/Test/CMakeLists.txt
+index 60ed47c1..26fc2649 100644
+--- a/Test/CMakeLists.txt
++++ b/Test/CMakeLists.txt
+@@ -40,6 +40,12 @@ if (NOT LIBRARYONLY)
+         add_executable(tenantperf tenant_perf.cpp)
+         target_compile_definitions(tenantperf PRIVATE TENANT_BENCH_CURRENT)
+         target_link_libraries(tenantperf SPTAGLibStatic ${Boost_LIBRARIES})
++        add_executable(postingbackendperf posting_backend_perf.cpp)
++        target_link_libraries(postingbackendperf SPTAGLibStatic ${Boost_LIBRARIES})
++        if (NOT WIN32)
++            add_executable(storageioperf storage_io_perf.cpp)
++            target_link_libraries(storageioperf SPTAGLibStatic ${Boost_LIBRARIES})
++        endif()
+         set(TENANT_SERVER_SOURCES
+             ${PROJECT_SOURCE_DIR}/AnnService/src/Server/ServiceContext.cpp
+             ${PROJECT_SOURCE_DIR}/AnnService/src/Server/ServiceSettings.cpp
+@@ -48,9 +54,13 @@ if (NOT LIBRARYONLY)
+             ${PROJECT_SOURCE_DIR}/AnnService/src/Server/QueryParser.cpp
+             ${PROJECT_SOURCE_DIR}/AnnService/src/Socket/RemoteSearchQuery.cpp)
+         target_sources(SPTAGTest PRIVATE ${TENANT_SERVER_SOURCES})
+-        add_executable(SPTAGTenantTest src/main.cpp src/MultiTenantTest.cpp ${TENANT_SERVER_SOURCES})
++        add_executable(SPTAGTenantTest src/main.cpp src/MultiTenantTest.cpp src/PostingBackendTest.cpp ${TENANT_SERVER_SOURCES})
+         target_link_libraries(SPTAGTenantTest SPTAGLibStatic ${Boost_LIBRARIES})
++        if (TIKV)
++            target_link_libraries(SPTAGTenantTest absl::synchronization)
++        endif()
+         add_test(NAME MultiTenant COMMAND SPTAGTenantTest --run_test=MultiTenant)
++        add_test(NAME PostingBackends COMMAND SPTAGTenantTest --run_test=PostingBackends)
+     endif()
+ 
+     install(TARGETS SPTAGTest
+diff --git a/Test/src/MultiTenantTest.cpp b/Test/src/MultiTenantTest.cpp
+index 01251627..a1d09012 100644
+--- a/Test/src/MultiTenantTest.cpp
++++ b/Test/src/MultiTenantTest.cpp
+@@ -4,6 +4,8 @@
+ #ifdef ROCKSDB
+ #include "inc/Core/Common/WorkSpace.h"
+ #include "inc/Core/SPANN/ExtraRocksDBController.h"
++#include "inc/Core/SPANN/IExtraSearcher.h"
++#include "inc/Core/SPANN/Index.h"
+ #include "inc/Core/SPANN/TenantIndexManager.h"
+ #include "inc/Helper/SimpleIniReader.h"
+ #include "inc/Helper/ThreadPool.h"
+@@ -15,6 +17,7 @@
+ #include <future>
+ #include <map>
+ #include <set>
++#include <zstd.h>
+ #ifndef _MSC_VER
+ #include <sys/wait.h>
+ #endif
+@@ -203,6 +206,357 @@ BOOST_AUTO_TEST_CASE(InstanceWorkspacesAreIsolatedAndReclaimed)
+     worker.join();
+ }
+ 
++BOOST_AUTO_TEST_CASE(WorkerHeadScratchReusesStorageAcrossConfigurations)
++{
++    std::thread worker([] {
++        int small = 256, large = 300, exponent = 2;
++        COMMON::WorkerWorkSpaceFactory first(small, small, exponent), second(large, large, exponent);
++        auto workspace = first.GetWorkSpace();
++        auto *identity = workspace.get();
++        workspace->Reset(small, 10);
++        BOOST_CHECK(!workspace->CheckAndSet(42));
++        BOOST_CHECK(workspace->CheckAndSet(42));
++        auto capture = std::make_shared<int>(1);
++        std::weak_ptr<int> weak = capture;
++        workspace->m_filterFunc = [capture](const ByteArray &) { return true; };
++        capture.reset();
++        first.ReturnWorkSpace(std::move(workspace));
++        BOOST_CHECK(weak.expired());
++
++        workspace = second.GetWorkSpace();
++        BOOST_CHECK_EQUAL(workspace.get(), identity);
++        workspace->Reset(large, 10);
++        BOOST_CHECK(!workspace->CheckAndSet(42));
++        for (int i = 0; i < large * 10 + 5; ++i)
++            workspace->m_SPTQueue.insert(NodeDistPair(i, float(i)));
++        BOOST_CHECK_EQUAL(workspace->m_SPTQueue.size(), large * 10);
++        auto nested = second.GetWorkSpace();
++        BOOST_CHECK_NE(nested.get(), workspace.get());
++        nested->Reset(large, 10);
++        BOOST_CHECK(!nested->CheckAndSet(42));
++        BOOST_CHECK(workspace->CheckAndSet(42));
++        nested.reset();
++        second.ReturnWorkSpace(std::move(workspace));
++
++        workspace = first.GetWorkSpace();
++        BOOST_CHECK_EQUAL(workspace.get(), identity);
++        workspace->Reset(small, 10);
++        for (int i = 0; i < small * 10 + 5; ++i)
++            workspace->m_SPTQueue.insert(NodeDistPair(i, float(i)));
++        BOOST_CHECK_EQUAL(workspace->m_SPTQueue.size(), small * 10);
++        first.ReturnWorkSpace(std::move(workspace));
++    });
++    worker.join();
++}
++
++BOOST_AUTO_TEST_CASE(WorkerDeduperReusePreservesInstanceIOAndIteratorState)
++{
++    std::thread worker([] {
++        COMMON::InstanceThreadLocalWorkSpaceFactory<ExtraWorkSpace> factory;
++        auto workspace = std::make_unique<ExtraWorkSpace>();
++        workspace->UseWorkerScratch(128, 2);
++        workspace->Initialize(128, 2, 1, 4096, true, false);
++        auto *identity = &workspace->Deduper();
++        auto *buffer = workspace->m_pageBuffers[0].GetBuffer();
++        workspace->m_diskRequests[0].m_status = 17;
++        int callbacks = 0;
++        workspace->m_callback = [&] { ++callbacks; };
++        BOOST_CHECK(!workspace->Deduper().CheckAndSet(42));
++        factory.ReturnWorkSpace(std::move(workspace));
++        BOOST_CHECK_EQUAL(callbacks, 0);
++
++        ExtraWorkSpace other;
++        other.UseWorkerScratch(256, 1);
++        BOOST_CHECK_EQUAL(&other.Deduper(), identity);
++        BOOST_CHECK_EQUAL(other.Deduper().HashTableExponent(), 1);
++        BOOST_CHECK(!other.Deduper().CheckAndSet(42));
++
++        workspace = factory.GetWorkSpace();
++        workspace->UseWorkerScratch(128, 2);
++        BOOST_CHECK_NE(&workspace->Deduper(), &other.Deduper());
++        BOOST_CHECK_EQUAL(workspace->m_pageBuffers[0].GetBuffer(), buffer);
++        BOOST_CHECK_EQUAL(workspace->m_diskRequests[0].m_status, 17);
++        BOOST_CHECK_EQUAL(callbacks, 0);
++        workspace->Deduper().clear();
++        BOOST_CHECK(!workspace->Deduper().CheckAndSet(42));
++
++        ExtraWorkSpace::IteratorLayerState layer;
++        layer.Reset(128, 2);
++        workspace->m_deduperOverride = layer.m_deduper.get();
++        BOOST_CHECK(!workspace->Deduper().CheckAndSet(42));
++        BOOST_CHECK(workspace->Deduper().CheckAndSet(42));
++        other.Deduper().clear();
++        BOOST_CHECK(workspace->Deduper().CheckAndSet(42));
++        workspace->m_deduperOverride = nullptr;
++        BOOST_CHECK(workspace->Deduper().CheckAndSet(42));
++        other.ReleaseScratch();
++        workspace.reset();
++        BOOST_CHECK_EQUAL(callbacks, 1);
++
++        ExtraWorkSpace larger, smaller;
++        larger.UseWorkerScratch(64, 2);
++        identity = &larger.Deduper();
++        const auto capacity = larger.Deduper().StorageBytes();
++        for (int id = 0; id < 32; ++id)
++            BOOST_CHECK(!larger.Deduper().CheckAndSet(id));
++        larger.ReleaseScratch();
++        smaller.UseWorkerScratch(16, 2);
++        BOOST_CHECK_EQUAL(&smaller.Deduper(), identity);
++        BOOST_CHECK_EQUAL(smaller.Deduper().StorageBytes(), capacity);
++        BOOST_CHECK(!smaller.Deduper().CheckAndSet(7));
++        smaller.ReleaseScratch();
++        larger.UseWorkerScratch(64, 2);
++        BOOST_CHECK_EQUAL(&larger.Deduper(), identity);
++        for (int id = 0; id < 32; ++id)
++            BOOST_CHECK(!larger.Deduper().CheckAndSet(id));
++        larger.Deduper().DoubleSize();
++        const auto expanded = larger.Deduper().StorageBytes();
++        larger.UseWorkerScratch(64, 2);
++        BOOST_CHECK_EQUAL(larger.Deduper().HashTableExponent(), 2);
++        BOOST_CHECK_EQUAL(larger.Deduper().StorageBytes(), expanded);
++        BOOST_CHECK(!larger.Deduper().CheckAndSet(7));
++    });
++    worker.join();
++}
++
++BOOST_AUTO_TEST_CASE(WorkerScratchPoolsAreThreadLocalAndBounded)
++{
++    std::promise<void> cached, release;
++    auto done = release.get_future();
++    COMMON::WorkSpace *identity = nullptr;
++    int budget = 256, exponent = 2;
++    std::thread first([&] {
++        COMMON::WorkerWorkSpaceFactory factory(budget, budget, exponent);
++        auto workspace = factory.GetWorkSpace();
++        identity = workspace.get();
++        factory.ReturnWorkSpace(std::move(workspace));
++        cached.set_value();
++        done.wait();
++        workspace = factory.GetWorkSpace();
++        BOOST_CHECK_EQUAL(workspace.get(), identity);
++    });
++    cached.get_future().wait();
++    std::thread second([&] {
++        COMMON::WorkerWorkSpaceFactory factory(budget, budget, exponent);
++        auto workspace = factory.GetWorkSpace();
++        BOOST_CHECK_NE(workspace.get(), identity);
++        factory.ReturnWorkSpace(std::move(workspace));
++
++        using Pool = COMMON::WorkerSizeClassPool<CountedWorkspace>;
++        Pool::Return(std::make_unique<CountedWorkspace>(1), 4096);
++        auto held = Pool::Rent(4096);
++        BOOST_REQUIRE(held);
++        BOOST_CHECK(!Pool::Rent(4096));
++        Pool::Return(std::make_unique<CountedWorkspace>(2), 4096);
++        Pool::Return(std::make_unique<CountedWorkspace>(3), 4096);
++        BOOST_CHECK_EQUAL(CountedWorkspace::alive.load(), 2);
++        Pool::Return(std::make_unique<CountedWorkspace>(4), std::size_t(1) << 30);
++        BOOST_CHECK_EQUAL(CountedWorkspace::alive.load(), 2);
++        BOOST_CHECK(!Pool::Rent(std::size_t(1) << 30));
++    });
++    second.join();
++    release.set_value();
++    first.join();
++    BOOST_CHECK_EQUAL(CountedWorkspace::alive.load(), 0);
++}
++
++BOOST_AUTO_TEST_CASE(WorkerBuffersRebindAcrossConfigurationsWithoutMovingIOOwnership)
++{
++    std::thread worker([] {
++        COMMON::InstanceThreadLocalWorkSpaceFactory<ExtraWorkSpace> factory;
++        auto first = std::make_unique<ExtraWorkSpace>();
++        first->EnableWorkerBuffers();
++        first->Initialize(128, 2, 1, 8192, false, true);
++        auto *page = first->m_pageBuffers[0].GetBuffer();
++        auto *decompression = first->m_decompressBuffer.GetBuffer();
++        BOOST_CHECK_EQUAL(reinterpret_cast<std::uintptr_t>(page) % PageSize, 0);
++        BOOST_CHECK_EQUAL(reinterpret_cast<std::uintptr_t>(decompression) % PageSize, 0);
++        const std::string firstData(5000, 'a');
++        std::string compressed(ZSTD_compressBound(firstData.size()), '\0');
++        auto compressedSize = ZSTD_compress(compressed.data(), compressed.size(),
++                                            firstData.data(), firstData.size(), 1);
++        BOOST_REQUIRE(!ZSTD_isError(compressedSize));
++        compressed.resize(compressedSize);
++        BOOST_CHECK_EQUAL(ZSTD_decompress(decompression, 8192, compressed.data(), compressed.size()),
++                          firstData.size());
++        BOOST_CHECK_EQUAL(std::string(reinterpret_cast<char *>(decompression), firstData.size()), firstData);
++        first->m_pageBuffers[0].SetAvailableSize(123);
++        first->m_decompressBuffer.SetAvailableSize(456);
++        first->m_diskRequests[0].m_status = 17;
++        int callbacks = 0;
++        first->m_callback = [&] { ++callbacks; };
++        auto capture = std::make_shared<int>(1);
++        std::weak_ptr<int> weak = capture;
++        first->m_diskRequests[0].m_callback = [capture](bool) {};
++        capture.reset();
++        first->m_processIocp.push(&first->m_diskRequests[0]);
++        factory.ReturnWorkSpace(std::move(first));
++        BOOST_CHECK_EQUAL(callbacks, 0);
++        BOOST_CHECK(weak.expired());
++
++        ExtraWorkSpace second;
++        second.EnableWorkerBuffers();
++        second.Initialize(128, 2, 1, 8192, true, true);
++        BOOST_CHECK_EQUAL(second.m_pageBuffers[0].GetBuffer(), page);
++        BOOST_CHECK_EQUAL(second.m_decompressBuffer.GetBuffer(), decompression);
++        BOOST_CHECK_EQUAL(second.m_pageBuffers[0].GetAvailableSize(), 0);
++        BOOST_CHECK_EQUAL(second.m_decompressBuffer.GetAvailableSize(), 0);
++        const std::string secondData(6000, 'b');
++        compressed.resize(ZSTD_compressBound(secondData.size()));
++        compressedSize = ZSTD_compress(compressed.data(), compressed.size(),
++                                      secondData.data(), secondData.size(), 1);
++        BOOST_REQUIRE(!ZSTD_isError(compressedSize));
++        compressed.resize(compressedSize);
++        BOOST_CHECK_EQUAL(ZSTD_decompress(second.m_decompressBuffer.GetBuffer(),
++                                         second.m_decompressBuffer.GetPageSize(),
++                                         compressed.data(), compressed.size()),
++                          secondData.size());
++        BOOST_CHECK_EQUAL(std::string(reinterpret_cast<char *>(second.m_decompressBuffer.GetBuffer()),
++                                     secondData.size()), secondData);
++        BOOST_REQUIRE_EQUAL(second.m_diskRequests.size(), 2);
++        for (auto &request : second.m_diskRequests)
++            request.m_status = 23;
++        second.Clear(2, 8192, true, true);
++        BOOST_REQUIRE_EQUAL(second.m_diskRequests.size(), 4);
++        for (size_t i = 0; i < second.m_diskRequests.size(); ++i)
++        {
++            auto &request = second.m_diskRequests[i];
++            BOOST_CHECK_EQUAL(request.m_status, 23);
++            BOOST_CHECK_EQUAL(request.m_extension, &second.m_processIocp);
++            BOOST_CHECK_EQUAL(request.m_buffer,
++                              reinterpret_cast<char *>(second.m_pageBuffers[i / 2].GetBuffer()) +
++                                  (i % 2) * PageSize);
++#ifndef _MSC_VER
++            BOOST_CHECK_EQUAL(request.myiocb.aio_buf, reinterpret_cast<std::uintptr_t>(request.m_buffer));
++            BOOST_CHECK_EQUAL(request.myiocb.aio_data, reinterpret_cast<std::uintptr_t>(&request));
++#endif
++        }
++        second.ReleaseScratch();
++        BOOST_CHECK(second.m_pageBuffers.empty());
++        BOOST_CHECK_EQUAL(second.m_decompressBuffer.GetPageSize(), 0);
++        for (auto &request : second.m_diskRequests)
++            BOOST_CHECK(request.m_buffer == nullptr);
++
++        first = factory.GetWorkSpace();
++        BOOST_REQUIRE(first);
++        Helper::AsyncReadRequest *completed = nullptr;
++        BOOST_CHECK(!first->m_processIocp.try_pop(completed));
++        first->Clear(2, 8192, false, false);
++        BOOST_CHECK(!first->m_enableDataCompression);
++        BOOST_CHECK_EQUAL(first->m_pageBuffers[0].GetBuffer(), page);
++        BOOST_REQUIRE_EQUAL(first->m_diskRequests.size(), 2);
++        for (size_t i = 0; i < first->m_diskRequests.size(); ++i)
++        {
++            BOOST_CHECK_EQUAL(first->m_diskRequests[i].m_status, 17);
++            BOOST_CHECK_EQUAL(first->m_diskRequests[i].m_extension, &first->m_processIocp);
++            BOOST_CHECK_EQUAL(first->m_diskRequests[i].m_buffer,
++                              reinterpret_cast<char *>(first->m_pageBuffers[i].GetBuffer()));
++        }
++        first.reset();
++        BOOST_CHECK_EQUAL(callbacks, 1);
++    });
++    worker.join();
++}
++
++BOOST_AUTO_TEST_CASE(WorkerBufferLeasesProtectNestedQueriesAndOwningAliases)
++{
++    std::thread worker([] {
++        ExtraWorkSpace held, nested, reused;
++        for (auto *workspace : {&held, &nested, &reused})
++            workspace->EnableWorkerBuffers();
++        held.Initialize(128, 2, 1, 4096, false, true);
++        auto *heldPage = held.m_pageBuffers[0].GetBuffer();
++        heldPage[0] = 17;
++        held.m_loadedPostingNum = 1;
++        held.m_offset = 7;
++        nested.Initialize(128, 2, 1, 4096, false, true);
++        auto *nestedPage = nested.m_pageBuffers[0].GetBuffer();
++        BOOST_CHECK_NE(nestedPage, heldPage);
++        BOOST_CHECK_NE(nested.m_decompressBuffer.GetBuffer(), held.m_decompressBuffer.GetBuffer());
++        nested.ReleaseScratch();
++        reused.Initialize(128, 2, 1, 4096, false, true);
++        BOOST_CHECK_EQUAL(reused.m_pageBuffers[0].GetBuffer(), nestedPage);
++        BOOST_CHECK_EQUAL(heldPage[0], 17);
++        BOOST_CHECK_EQUAL(held.m_loadedPostingNum, 1);
++        BOOST_CHECK_EQUAL(held.m_offset, 7);
++        reused.ReleaseScratch();
++
++        // A shared owning view must not become another tenant's mutable scratch.
++        auto pageAlias = held.m_pageBuffers[0];
++        auto decompressionAlias = held.m_decompressBuffer;
++        auto *heldDecompression = decompressionAlias.GetBuffer();
++        heldDecompression[0] = 29;
++        held.ReleaseScratch();
++        reused.Clear(1, 4096, false, true);
++        BOOST_CHECK_NE(reused.m_pageBuffers[0].GetBuffer(), heldPage);
++        BOOST_CHECK_NE(reused.m_decompressBuffer.GetBuffer(), heldDecompression);
++        reused.m_pageBuffers[0].GetBuffer()[0] = 43;
++        reused.m_decompressBuffer.GetBuffer()[0] = 47;
++        BOOST_CHECK_EQUAL(pageAlias.GetBuffer()[0], 17);
++        BOOST_CHECK_EQUAL(decompressionAlias.GetBuffer()[0], 29);
++        reused.ReleaseScratch();
++
++        // RocksDB can grow a posting beyond the configured page budget.
++        ExtraWorkSpace grown, differentlySized;
++        grown.EnableWorkerBuffers();
++        differentlySized.EnableWorkerBuffers();
++        grown.Initialize(128, 2, 1, 4096, false, false);
++        grown.m_pageBuffers[0].ReservePageBuffer(12288);
++        auto *grownPage = grown.m_pageBuffers[0].GetBuffer();
++        grown.ReleaseScratch();
++        differentlySized.Initialize(128, 2, 1, 12288, true, false);
++        BOOST_CHECK_EQUAL(differentlySized.m_pageBuffers[0].GetBuffer(), grownPage);
++        BOOST_REQUIRE_EQUAL(differentlySized.m_diskRequests.size(), 3);
++        BOOST_CHECK_EQUAL(differentlySized.m_diskRequests[2].m_buffer,
++                          reinterpret_cast<char *>(grownPage) + 2 * PageSize);
++        differentlySized.ReleaseScratch();
++    });
++    worker.join();
++}
++
++BOOST_AUTO_TEST_CASE(WorkerBuffersRequireBackendCompletionGuarantee)
++{
++    std::thread worker([] {
++        TemporaryNode legacyTemporary;
++        SPANN::Index<float> legacy;
++        RequireSuccess(legacy.SetPostingStore(std::make_shared<RocksDBIO>(legacyTemporary.root.c_str(), false)));
++        ExtraWorkSpace pending, other;
++        legacy.InitWorkSpace(&pending, true);
++        auto *page = pending.m_pageBuffers[0].GetBuffer();
++        pending.m_diskRequests[0].m_callback = [page](bool) { page[0] = 31; };
++        pending.ReleaseScratch();
++        BOOST_REQUIRE(!pending.m_pageBuffers.empty());
++        BOOST_CHECK_EQUAL(pending.m_pageBuffers[0].GetBuffer(), page);
++        other.EnableWorkerBuffers();
++        other.Initialize(128, 2, 1, 4096, false, false);
++        BOOST_CHECK_NE(other.m_pageBuffers[0].GetBuffer(), page);
++        pending.m_diskRequests[0].m_callback(true);
++        BOOST_CHECK_EQUAL(page[0], 31);
++
++        TemporaryNode temporary;
++        std::shared_ptr<SharedRocksDB> engine;
++        RequireSuccess(SharedRocksDB::Open(temporary.root, {"postings"}, engine, true, nullptr));
++        auto store = engine->PostingView("tenant", 0);
++        SPANN::Index<float> managed;
++        RequireSuccess(managed.SetPostingStore(store));
++        ExtraWorkSpace synchronous;
++        managed.InitWorkSpace(&synchronous, true);
++        RequireSuccess(store->Put(1, std::string(50000, 'x'), std::chrono::microseconds(0), nullptr));
++        RequireSuccess(store->MultiGet({1}, synchronous.m_pageBuffers, std::chrono::microseconds(0),
++                                      &synchronous.m_diskRequests));
++        BOOST_CHECK_EQUAL(synchronous.m_pageBuffers[0].GetAvailableSize(), 50000);
++        synchronous.ReleaseScratch();
++        BOOST_CHECK(synchronous.m_pageBuffers.empty());
++        managed.InitWorkSpace(&synchronous, true);
++        BOOST_CHECK_EQUAL(synchronous.m_pageBuffers[0].GetAvailableSize(), 0);
++        BOOST_CHECK(store->MultiGet({-1}, synchronous.m_pageBuffers, std::chrono::microseconds(0),
++                                   &synchronous.m_diskRequests) != ErrorCode::Success);
++        synchronous.ReleaseScratch();
++        BOOST_CHECK(synchronous.m_pageBuffers.empty());
++    });
++    worker.join();
++}
++
+ BOOST_AUTO_TEST_CASE(EpochWaitsForOldReadersButNotNewOnes)
+ {
+     ReadEpoch epoch;
+diff --git a/Test/tenant_perf.cpp b/Test/tenant_perf.cpp
+index 4c52c69e..8afc97f9 100644
+--- a/Test/tenant_perf.cpp
++++ b/Test/tenant_perf.cpp
+@@ -5,9 +5,15 @@
+ #include "inc/Core/VectorIndex.h"
+ #include "inc/Core/SPANN/Index.h"
+ #include "inc/Helper/SimpleIniReader.h"
++#ifdef TENANT_BENCH_CLIENT
++#include "inc/ClientInterface.h"
++#endif
+ #ifdef TENANT_BENCH_CURRENT
+ #include "inc/Core/SPANN/ExtraRocksDBController.h"
+ #include "inc/Core/SPANN/TenantIndexManager.h"
++#include <rocksdb/iostats_context.h>
++#include <rocksdb/perf_context.h>
++#include <rocksdb/perf_level.h>
+ #endif
+ #include <algorithm>
+ #include <array>
+@@ -21,7 +27,9 @@
+ #include <iostream>
+ #include <map>
+ #include <mutex>
++#include <numeric>
+ #include <random>
++#include <sstream>
+ #include <sys/resource.h>
+ #include <thread>
+ 
+@@ -67,6 +75,10 @@ SPANN::TenantIndexManager::Limits BenchmarkLimits(int slots)
+     SPANN::TenantIndexManager::Limits limits;
+     limits.maxTenants = 128;
+     limits.maxResidentTenants = slots;
++    auto maxVectors = EnvironmentNumber("TENANT_PERF_MAX_VECTORS", limits.maxVectorsPerTenant);
++    if (maxVectors < 64 || maxVectors > uint64_t(MaxSize))
++        throw std::runtime_error("Vector capacity must be between 64 and MaxSize");
++    limits.maxVectorsPerTenant = SizeType(maxVectors);
+     auto cacheMiB = EnvironmentNumber("TENANT_PERF_CACHE_MIB", limits.cacheBytes >> 20);
+     if (cacheMiB < 1 || cacheMiB > 4096)
+         throw std::runtime_error("Cache budget must be between 1 and 4096 MiB");
+@@ -104,6 +116,9 @@ struct Vectors
+ struct Engine
+ {
+     std::shared_ptr<VectorIndex> index;
++#ifdef TENANT_BENCH_CLIENT
++    std::unique_ptr<AnnClient> client;
++#endif
+ #ifdef TENANT_BENCH_CURRENT
+     std::shared_ptr<SPANN::SharedRocksDB> directState, directRecovery;
+     std::map<std::string, std::shared_ptr<VectorIndex>> directIndexes;
+@@ -111,6 +126,22 @@ struct Engine
+ #endif
+     void Open(const std::string &mode, const std::string &root, int slots)
+     {
++#ifdef TENANT_BENCH_CLIENT
++        if (mode == "client")
++        {
++            const auto separator = root.rfind(':');
++            if (separator == std::string::npos)
++                throw std::runtime_error("Client endpoint must be HOST:PORT");
++            client = std::make_unique<AnnClient>(root.substr(0, separator).c_str(),
++                                                  root.substr(separator + 1).c_str());
++            const auto deadline = Clock::now() + std::chrono::seconds(30);
++            while (!client->IsConnected() && Clock::now() < deadline)
++                std::this_thread::sleep_for(std::chrono::milliseconds(20));
++            if (!client->IsConnected())
++                throw std::runtime_error("Client connection failed");
++            return;
++        }
++#endif
+         if (mode == "legacy")
+             Check(VectorIndex::LoadIndex(root, index));
+ #ifdef TENANT_BENCH_CURRENT
+@@ -155,6 +186,14 @@ struct Engine
+     }
+     ErrorCode Search(const std::string &name, const ByteArray &query, std::vector<BasicResult> &results)
+     {
++#ifdef TENANT_BENCH_CLIENT
++        if (client)
++        {
++            auto response = client->SearchTenant(name.c_str(), query, 5, "UInt8");
++            results = response->results;
++            return response->status;
++        }
++#endif
+ #ifdef TENANT_BENCH_CURRENT
+         if (node)
+             return node->Search(name, query, 5, results, VectorValueType::UInt8, 128);
+@@ -570,9 +609,29 @@ void Updates(int argc, char **argv)
+ void Measure(Engine &engine, const Vectors &queries, const std::vector<std::string> &names, const std::string &mix,
+              int threads, double warmup, double seconds, std::ostream &out)
+ {
++    std::vector<std::vector<int32_t>> queryTrace;
++    if (const char *path = std::getenv("TENANT_PERF_TRACE"))
++    {
++        std::ifstream input(path, std::ios::binary);
++        input.exceptions(std::ios::badbit | std::ios::failbit);
++        int32_t count, length;
++        input.read(reinterpret_cast<char *>(&count), sizeof(count));
++        input.read(reinterpret_cast<char *>(&length), sizeof(length));
++        if (count < threads || count > 128 || length <= 0 || length > 1000000 ||
++            std::filesystem::file_size(path) != 8 + uint64_t(count) * length * sizeof(int32_t))
++            throw std::runtime_error("Invalid query trace");
++        queryTrace.resize(count, std::vector<int32_t>(length));
++        for (auto &row : queryTrace)
++        {
++            input.read(reinterpret_cast<char *>(row.data()), row.size() * sizeof(int32_t));
++            for (auto query : row)
++                if (query < 0 || query >= queries.count)
++                    throw std::runtime_error("Query trace ID out of range");
++        }
++    }
+     struct Row
+     {
+-        int tenant;
++        int tenant, query;
+         double ms;
+         bool success, inWindow;
+     };
+@@ -606,14 +665,18 @@ void Measure(Engine &engine, const Vectors &queries, const std::vector<std::stri
+                     changed.wait(lock, [&] { return go == phase; });
+                 }
+                 rng.seed(20261104 + t);
++                size_t queryOffset = 0;
+                 while (Clock::now() < stop)
+                 {
+                     auto tenant = tenantID(rng);
+-                    auto query = queries.Row(queryID(rng));
++                    const auto queryNumber = queryTrace.empty() ? queryID(rng)
++                        : queryTrace[t][queryOffset++ % queryTrace[t].size()];
++                    auto query = queries.Row(queryNumber);
+                     auto start = Clock::now();
+                     auto status = engine.Search(names[tenant], query, results);
+                     auto end = Clock::now();
+-                    rows[phase][t].push_back({tenant, std::chrono::duration<double, std::milli>(end - start).count(),
++                    rows[phase][t].push_back({tenant, queryNumber,
++                                              std::chrono::duration<double, std::milli>(end - start).count(),
+                                               status == ErrorCode::Success, end <= stop});
+                 }
+                 {
+@@ -677,11 +740,128 @@ void Measure(Engine &engine, const Vectors &queries, const std::vector<std::stri
+         }
+         engine.Stats(out);
+         out.flush();
++        if (phase == 1)
++            if (const char *path = std::getenv("TENANT_PERF_RAW"))
++            {
++                if (std::filesystem::exists(path))
++                    throw std::runtime_error("Refusing to overwrite raw request timings");
++                std::ofstream raw(path);
++                raw.exceptions(std::ios::badbit | std::ios::failbit);
++                raw << std::setprecision(10) << "thread,tenant,query,ms,success,in_window\n";
++                for (int thread = 0; thread < threads; ++thread)
++                    for (const auto &row : rows[phase][thread])
++                        raw << thread << "," << names[row.tenant] << "," << row.query << "," << row.ms << ","
++                            << row.success << "," << row.inWindow << "\n";
++            }
+         rows[phase].clear();
+     }
+     if (failed)
+         throw std::runtime_error("Query failures; see the result CSV");
+ }
++
++#ifdef TENANT_BENCH_CURRENT
++void QueryIO(int argc, char **argv)
++{
++    if (argc != 11 || std::string(argv[2]) != "direct")
++        throw std::runtime_error("query-io direct ROOT QUERIES OUT SLOTS NAME COUNT WARMUP_SECONDS SEED");
++    const int slots = std::stoi(argv[6]), count = std::stoi(argv[8]);
++    const double warmup = std::stod(argv[9]);
++    if (slots < 1 || count < 1 || count > 1000000 || warmup <= 0)
++        throw std::runtime_error("Invalid IO measurement settings");
++    const std::string output = argv[5];
++    for (const auto &suffix : {"", ".results.csv", ".meta.csv"})
++        if (std::filesystem::exists(output + suffix))
++            throw std::runtime_error("Refusing to overwrite IO results");
++    Vectors queries(argv[4]);
++    Engine engine;
++    engine.Open("direct", argv[3], slots);
++    auto index = std::dynamic_pointer_cast<SPANN::Index<std::uint8_t>>(engine.directIndexes.at(argv[7]));
++    if (!index)
++        throw std::runtime_error("Expected UInt8 SPANN index");
++    std::vector<int> order(queries.count);
++    std::iota(order.begin(), order.end(), 0);
++    std::mt19937 rng(std::stoul(argv[10]));
++    std::shuffle(order.begin(), order.end(), rng);
++    auto deadline = Clock::now() + std::chrono::duration<double>(warmup);
++    size_t cursor = 0;
++    std::vector<BasicResult> reference;
++    while (Clock::now() < deadline)
++        Check(engine.Search(argv[7], queries.Row(order[cursor++ % order.size()]), reference));
++    const auto processReadBytes = [] {
++        std::ifstream input("/proc/self/io");
++        std::string key;
++        uint64_t value;
++        while (input >> key >> value)
++            if (key == "read_bytes:")
++                return value;
++        throw std::runtime_error("Cannot read process IO counters");
++    };
++    std::ostringstream rows, results;
++    std::vector<std::array<BasicResult, 5>> samples(std::min(count, 200));
++    rows << std::setprecision(10)
++         << "query,ms,postings,logical_pages,logical_KiB,layer0_postings,layer1_postings,"
++            "block_hits,block_reads,block_bytes,blob_hits,blob_reads,blob_bytes,fs_bytes,fs_read_us,"
++            "block_read_us,blob_read_us,posting_read_ms,posting_compute_ms,head_ms\n";
++    results << std::setprecision(10) << "query,rank,id,distance\n";
++    auto *perf = rocksdb::get_perf_context();
++    auto *io = rocksdb::get_iostats_context();
++    const auto oldLevel = rocksdb::GetPerfLevel();
++    rocksdb::SetPerfLevel(rocksdb::PerfLevel::kEnableTime);
++    const auto readsBefore = processReadBytes();
++    for (int request = 0; request < count; ++request)
++    {
++        const auto id = order[request % order.size()];
++        QueryResult query(queries.Row(id).Data(), 5, false);
++        SPANN::SearchStats stats;
++        perf->Reset();
++        io->Reset();
++        const auto start = Clock::now();
++        Check(index->SearchIndex(query, &stats));
++        const auto elapsed = std::chrono::duration<double, std::milli>(Clock::now() - start).count();
++        int postings = 0;
++        for (auto number : stats.m_layerPostingCount)
++            postings += number;
++        rows << id << "," << elapsed << "," << postings << "," << stats.m_diskIOCount << ","
++             << stats.m_diskAccessCount << "," << stats.m_layerPostingCount[0] << ","
++             << stats.m_layerPostingCount[1] << "," << perf->block_cache_hit_count << ","
++             << perf->block_read_count << "," << perf->block_read_byte << "," << perf->blob_cache_hit_count << ","
++             << perf->blob_read_count << "," << perf->blob_read_byte << "," << io->bytes_read << ","
++             << io->read_nanos / 1000.0 << "," << perf->block_read_time / 1000.0 << ","
++             << perf->blob_read_time / 1000.0 << "," << stats.m_diskReadLatency << ","
++             << stats.m_compLatency << "," << stats.m_totalSearchLatency - stats.m_exLatency << "\n";
++        if (request < 200)
++            for (int rank = 0; rank < 5; ++rank)
++            {
++                const auto &result = *query.GetResult(rank);
++                samples[request][rank] = result;
++                results << id << "," << rank << "," << result.VID << "," << result.Dist << "\n";
++            }
++    }
++    const auto readsAfter = processReadBytes();
++    rocksdb::SetPerfLevel(oldLevel);
++    // Validate instrumentation against the ordinary call outside the profiled interval.
++    for (int request = 0; request < std::min(count, 200); ++request)
++    {
++        const auto id = order[request % order.size()];
++        Check(engine.Search(argv[7], queries.Row(id), reference));
++        if (reference.size() != 5)
++            throw std::runtime_error("Unexpected result count");
++        for (int rank = 0; rank < 5; ++rank)
++            if (reference[rank].VID != samples[request][rank].VID ||
++                reference[rank].Dist != samples[request][rank].Dist)
++                throw std::runtime_error("Profiling changed search results");
++    }
++    const auto write = [](const std::string &path, const std::string &text) {
++        std::ofstream out(path);
++        out.exceptions(std::ios::badbit | std::ios::failbit);
++        out << text;
++    };
++    write(output, rows.str());
++    write(output + ".results.csv", results.str());
++    write(output + ".meta.csv", "requests,process_read_bytes\n" + std::to_string(count) + "," +
++                                   std::to_string(readsAfter - readsBefore) + "\n");
++}
++#endif
+ } // namespace
+ 
+ int main(int argc, char **argv)
+@@ -694,6 +874,11 @@ int main(int argc, char **argv)
+                                      "query MODE ROOT QUERIES OUT SLOTS THREADS SECONDS WARMUP uniform|hot NAME...");
+         const std::string command = argv[1];
+ #ifdef TENANT_BENCH_CURRENT
++        if (command == "query-io")
++        {
++            QueryIO(argc, argv);
++            return 0;
++        }
+         if (command == "clone-private" && argc == 5)
+         {
+             ClonePrivate(argv[2], argv[3], argv[4]);

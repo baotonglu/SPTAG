@@ -1,0 +1,133 @@
+{
+  "cpu": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+  ],
+  "environment": {
+    "OMP_NUM_THREADS": "8",
+    "OPENBLAS_NUM_THREADS": "1"
+  },
+  "namespace_prefix": "sptag/sift10m-all-20261112/",
+  "nice": 10,
+  "passes": [
+    "warmup",
+    "measured",
+    "warmup",
+    "measured"
+  ],
+  "queries": 10000,
+  "query": "/datadisk/sptag-backends-bdc176fc/sift10m-all-20261112/queries-10000.u8bin",
+  "query_sha256": "eca755831fc9a8004e14886df48b81109a8ed3bfc6b632509c93c0460a30d552",
+  "repetitions": 3,
+  "root": "/datadisk/sptag-backends-bdc176fc/sift10m-all-20261112",
+  "schedule": "serial; local shared1/shared32; native local; fresh TiKV cluster per shared queryprocess,conversionlayout,and native fixture",
+  "settings": [
+    {
+      "backend": "rocksdb",
+      "mode": "native",
+      "name": "native-rocksdb-1",
+      "tenants": 1
+    },
+    {
+      "backend": "fileio",
+      "mode": "native",
+      "name": "native-fileio-1",
+      "tenants": 1
+    },
+    {
+      "backend": "tikv",
+      "mode": "native",
+      "name": "native-tikv-1",
+      "tenants": 1
+    },
+    {
+      "backend": "rocksdb",
+      "mode": "direct",
+      "name": "rocksdb-direct-1",
+      "tenants": 1
+    },
+    {
+      "backend": "rocksdb",
+      "mode": "managed",
+      "name": "rocksdb-managed-1",
+      "tenants": 1
+    },
+    {
+      "backend": "fileio",
+      "mode": "direct",
+      "name": "fileio-direct-1",
+      "tenants": 1
+    },
+    {
+      "backend": "fileio",
+      "mode": "managed",
+      "name": "fileio-managed-1",
+      "tenants": 1
+    },
+    {
+      "backend": "tikv",
+      "mode": "direct",
+      "name": "tikv-direct-1",
+      "tenants": 1
+    },
+    {
+      "backend": "tikv",
+      "mode": "managed",
+      "name": "tikv-managed-1",
+      "tenants": 1
+    },
+    {
+      "backend": "rocksdb",
+      "mode": "direct",
+      "name": "rocksdb-direct-32",
+      "tenants": 32
+    },
+    {
+      "backend": "rocksdb",
+      "mode": "managed",
+      "name": "rocksdb-managed-32",
+      "tenants": 32
+    },
+    {
+      "backend": "fileio",
+      "mode": "direct",
+      "name": "fileio-direct-32",
+      "tenants": 32
+    },
+    {
+      "backend": "fileio",
+      "mode": "managed",
+      "name": "fileio-managed-32",
+      "tenants": 32
+    },
+    {
+      "backend": "tikv",
+      "mode": "direct",
+      "name": "tikv-direct-32",
+      "tenants": 32
+    },
+    {
+      "backend": "tikv",
+      "mode": "managed",
+      "name": "tikv-managed-32",
+      "tenants": 32
+    }
+  ],
+  "threads": 16,
+  "top_k": 5,
+  "total_vectors": 10000000
+}

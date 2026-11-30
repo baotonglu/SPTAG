@@ -1,0 +1,19 @@
+{
+  "command": [
+    "nice",
+    "-n",
+    "10",
+    "taskset",
+    "-c",
+    "0-7",
+    "/home/baotonglu/.copilot/session-state/bdc176fc-dad0-4047-b20e-44617f35d16f/files/worker-cause-20261111/bin/server",
+    "-m",
+    "socket",
+    "-c",
+    "/home/baotonglu/.copilot/session-state/bdc176fc-dad0-4047-b20e-44617f35d16f/files/worker-cause-20261111/servers/rpc1-l3-r2-v2/server.ini"
+  ],
+  "pid": 2315212,
+  "returncode": 0,
+  "workers": 1,
+  "cpus": "0-7"
+}

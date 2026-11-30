@@ -1,0 +1,130 @@
+{
+  "source_commit": "db43fa34f72b21f9fc03a3294b2ea1559067e7fd",
+  "scope": "Historical section22 4M/32 equal fixture; isolated source overlay and archive, no production changes",
+  "cpu_allowance": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+  ],
+  "nice": 10,
+  "transport": "in-process only",
+  "fixture": "Private reflink/copy of retained serving-multitenant-20261110/nodes/4m-32-equal; same graphs and namespaces, 32 fully resident indexes",
+  "replication": "Unmodified original servingperf, Manager path: 3 interleaved pairs, warmup5s/measured10s, C16, uniform/hot70",
+  "causal": "Same diagnostic executable, only HOT70_READONLY_UNLOCKED changes Deleted() lookup locking; 3 repeats/mix/mode, 1500 requests/worker, C16, warmup4s, SearchStats enabled",
+  "sampling": "Repeat0 only: per-worker CLOCK_THREAD_CPUTIME_ID timers, SIGPROF 1ms CPU period, signal handler records only ucontext RIP into bounded preallocated arrays; no stack unwinding/allocation in handler. Per-module nm dumps archived for offline symbolization.",
+  "plain_controls": "Separate cached-fixture batch driver, no SearchStats or sampling; 2 repeats at C1/C16 and uniform/hot70, 1500 requests/worker, warmup2s; locked process then unlocked process",
+  "safety": "Strictly read-only fixture with no query-triggered merge, append, update/delete or concurrent map mutation. Unlocked lookups retain identical TBB hash lookup and deletion semantics; never deploy this bypass for concurrent writes.",
+  "validation": "246000 matched counterfactual query pairs with identical tenant/query IDs, scanned counts, ordered VID/distance hashes; SearchStats trials also match every posting/page/vector count. All formal programs exited successfully.",
+  "cache_mib": 3072,
+  "resident_slots": 32,
+  "resident_byte_limit": 0,
+  "query_trace_sha256": "e07100e0e3ba16a9d08b8b169d13ddbced8d076817f2b5d53088c4bfc0819675",
+  "profile_sha256": "13c1cb8dca924dfa5cf9e8d0a6da5728f5ea9161ffc234c62bf3844b46f7fd7a",
+  "query_file_sha256": "eca755831fc9a8004e14886df48b81109a8ed3bfc6b632509c93c0460a30d552",
+  "binaries": {
+    "/home/baotonglu/.copilot/session-state/bdc176fc-dad0-4047-b20e-44617f35d16f/files/serving-multitenant-20261110/bin/servingperf": "81152bfa718ff8b8f60c384bd29ce9d67d2ac8b66f56e5d3d39b3dc430e62a80",
+    "/home/baotonglu/.copilot/session-state/bdc176fc-dad0-4047-b20e-44617f35d16f/files/worker-sizeclass-original.a": "1cbb2f19313c2c9d01e5dba0a4bf484b42cc9dc75a14129647ed6a271152b88d",
+    "/home/baotonglu/.copilot/session-state/bdc176fc-dad0-4047-b20e-44617f35d16f/files/hot70-investigation/causal.a": "cac260cc92b993bc4c18fdee5287fd05ee5eb0b7103c2d0fe2b9ce79f4dd9bfb",
+    "/home/baotonglu/.copilot/session-state/bdc176fc-dad0-4047-b20e-44617f35d16f/files/hot70-investigation/causal": "a1ae252b7ca70052698bacf061ae3d4f8b098254b21efaeb0350f8e66c7b8bb8",
+    "/home/baotonglu/.copilot/session-state/bdc176fc-dad0-4047-b20e-44617f35d16f/files/hot70-investigation/causal-batch": "24735d18b2dba8248d40a8144be385450e59ba6c7a06ba3d1f9760676183334e"
+  },
+  "modules": {
+    "/home/baotonglu/.copilot/session-state/bdc176fc-dad0-4047-b20e-44617f35d16f/files/hot70-investigation/causal": {
+      "sha256": "a1ae252b7ca70052698bacf061ae3d4f8b098254b21efaeb0350f8e66c7b8bb8",
+      "symbols": "symbols/causal.nm.gz"
+    },
+    "/usr/lib/x86_64-linux-gnu/libc.so.6": {
+      "sha256": "3a15d66867d83762c7f2f1e37359cb8f6c5743edb369c65285cb0b1c4f7498bf",
+      "symbols": "symbols/libc.so.6.nm.gz"
+    },
+    "/usr/lib/x86_64-linux-gnu/libzstd.so.1.5.5": {
+      "sha256": "0a2128bc10841fb29e76d08d945864dfb0b6a66da5df6df5d8299197439e54bb",
+      "symbols": "symbols/libzstd.so.1.5.5.nm.gz"
+    },
+    "/usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.33": {
+      "sha256": "1fd75fe70354a416d75aef22bcae68c47bd25d20e2d0568c30b1a9838cf62f11",
+      "symbols": "symbols/libstdc++.so.6.0.33.nm.gz"
+    },
+    "/usr/lib/x86_64-linux-gnu/libtbbmalloc.so.2.11": {
+      "sha256": "5af2073ee206b88a82360bb692413cd24d9ab22107b4110442c560d4a2ac4b7c",
+      "symbols": "symbols/libtbbmalloc.so.2.11.nm.gz"
+    },
+    "/usr/lib/x86_64-linux-gnu/liblz4.so.1.9.4": {
+      "sha256": "40bffd0a098387368b16b992abd5f7cf43c0fa2f05cabe5a6d483719554adfda",
+      "symbols": "symbols/liblz4.so.1.9.4.nm.gz"
+    },
+    "/usr/lib/x86_64-linux-gnu/libz.so.1.3": {
+      "sha256": "f61677c7bdb7c2aa2a243ea781bfd16afcb361cede7b4ef76127a9d8eb9a5242",
+      "symbols": "symbols/libz.so.1.3.nm.gz"
+    },
+    "/usr/lib/x86_64-linux-gnu/libm.so.6": {
+      "sha256": "fce00b6f25f459cf4ae0b7fae4257909a1a8a86f9149e7c029a5d617baf1ccd0",
+      "symbols": "symbols/libm.so.6.nm.gz"
+    },
+    "/usr/lib/x86_64-linux-gnu/librocksdb.so.8.9.1": {
+      "sha256": "5e5c1b9f0adf5eef29131d8957089601b71ca9f2d9092831030bafc30e6861a6",
+      "symbols": "symbols/librocksdb.so.8.9.1.nm.gz"
+    },
+    "/usr/lib/x86_64-linux-gnu/libbz2.so.1.0.4": {
+      "sha256": "cc08c9f50a8009ffd6391e0116a100369b11ca9238fa52392c019e6645b122a1",
+      "symbols": "symbols/libbz2.so.1.0.4.nm.gz"
+    },
+    "/usr/lib/x86_64-linux-gnu/libsnappy.so.1.1.10": {
+      "sha256": "955acc8eec21bea1fe890ebf75e73d1c94438264d55e042c10ad1a7a57c2e065",
+      "symbols": "symbols/libsnappy.so.1.1.10.nm.gz"
+    },
+    "/usr/lib/x86_64-linux-gnu/libgflags.so.2.2.2": {
+      "sha256": "288df2caa66a2de606532a8796fe1efc93d07ec0c3ab41bc38743b70ba304a75",
+      "symbols": "symbols/libgflags.so.2.2.2.nm.gz"
+    },
+    "/usr/lib/x86_64-linux-gnu/libgcc_s.so.1": {
+      "sha256": "d93224d2b0dab4247598be683adca02f5cf00586f99c187579cd7e92058fb7cb",
+      "symbols": "symbols/libgcc_s.so.1.nm.gz"
+    },
+    "/usr/lib/x86_64-linux-gnu/libnuma.so.1.0.0": {
+      "sha256": "02d7582c5d391e460e56aa67a414360e3183b968206645b9123f9dc7bff5d009",
+      "symbols": "symbols/libnuma.so.1.0.0.nm.gz"
+    },
+    "/usr/lib/x86_64-linux-gnu/libtbb.so.12.11": {
+      "sha256": "1e2a936d4519f2a4f2e62411a9f680f967a4742525ecf5c2dcac57f1b82501e7",
+      "symbols": "symbols/libtbb.so.12.11.nm.gz"
+    },
+    "/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2": {
+      "sha256": "c20a2dc8917c755f02b94049356320fe1f62ac7d9f8994731f807d9df39302da",
+      "symbols": "symbols/ld-linux-x86-64.so.2.nm.gz"
+    }
+  },
+  "compiler_flags": "g++ -std=c++20 -O3 -DNDEBUG -fopenmp -fno-omit-frame-pointer -DTBB -DROCKSDB -DNUMA; diagnostic executables -no-pie; SPANNIndex.cpp -fPIC; old git-HEAD headers precede current include paths; original archive with only recompiled SPANNIndex.cpp.o replaced; RocksDB dynamically linked as in historical servingperf",
+  "sources": {
+    "AnnService/inc/Helper/ConcurrentSet.h": "0f508bf40eca166ccd35227eae764d20b4d321d352d6560a271d4fa0f6f62e4d",
+    "AnnService/inc/Core/Common/LocalVersionMap.h": "ba7922e07765e1608360f184aced8bda475764dda9192eb3c6bfd06c37156006",
+    "SPANNIndex.cpp": "2fa860b37e6b2cec7249648b977ff0df2e34dda8d0a096df86585af09b417758",
+    "diagnose.cpp": "14bc3a8073567598e51f2652e5e793fc16cf93660dc2ee4678df37eacbb70195",
+    "diagnose-batch.cpp": "c212e160ef6ea3941386b4b7300a5d0bcbc499be84343ab60a3f1777f9afcae0",
+    "batch.cpp": "2e51410f810046b75dac645d8365d8b317080a282a33ffbe61e9bf48c0e8eeba"
+  },
+  "limitations": [
+    "Shared nonexclusive VM; fixed graph, not independent index builds or a universal QPS guarantee.",
+    "Investigates the historical implementation, not a fresh uniform/hot70 campaign on Phase2 production binaries.",
+    "IP-only userspace CPU samples, not hardware cache-coherence counters or direct lock wait-time measurements; kernel perf unavailable (paranoid=4).",
+    "Read stage/cache warmth and temporal host noise vary; instrumented profiles need not reproduce the net historical QPS sign. C1/C16 no-SearchStats controls separately confirm the differential lock effect.",
+    "Plain-control lock modes run in separate batches, not interleaved per trial; staged causal modes are interleaved across three repeats.",
+    "Matching 64-bit per-query result signatures, not archived full result rows or new ground-truth recall.",
+    "Initial two sampling pilots called the VectorIndex bool overload instead of SPANN SearchStats overload, produced zero stage counts and were rejected. Retained locally as profile-uniform-0/profile-hot-0; no formal conclusion uses those pilot timings/samples.",
+    "Recorded source/commands use historical absolute paths and require separately retained fixture and baseline archive."
+  ],
+  "verify": "python3 evaluation/2026-11-11-hot70-locks/recorded-recipe/analyze.py evaluation/2026-11-11-hot70-locks"
+}

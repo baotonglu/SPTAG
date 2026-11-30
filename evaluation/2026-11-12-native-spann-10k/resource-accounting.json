@@ -1,0 +1,98 @@
+{
+  "cluster_final": {
+    "background_metrics": [
+      "tikv_engine_num_immutable_mem_table{cf=\"default\",db=\"kv\"} 0",
+      "tikv_engine_num_immutable_mem_table{cf=\"lock\",db=\"kv\"} 0",
+      "tikv_engine_num_immutable_mem_table{cf=\"raft\",db=\"kv\"} 0",
+      "tikv_engine_num_immutable_mem_table{cf=\"write\",db=\"kv\"} 0",
+      "tikv_engine_num_running_compactions{db=\"kv\"} 0",
+      "tikv_engine_num_running_flushes{db=\"kv\"} 0",
+      "tikv_engine_pending_compaction_bytes{cf=\"default\",db=\"kv\"} 0",
+      "tikv_engine_pending_compaction_bytes{cf=\"lock\",db=\"kv\"} 0",
+      "tikv_engine_pending_compaction_bytes{cf=\"raft\",db=\"kv\"} 0",
+      "tikv_engine_pending_compaction_bytes{cf=\"write\",db=\"kv\"} 0"
+    ],
+    "background_total": 0.0,
+    "containers": {
+      "sptag-bdc176fc-native1m-pd": {
+        "cpu.max": "200000 100000",
+        "cpu.stat": "usage_usec 83251592\nuser_usec 77990247\nsystem_usec 5261345\nnice_usec 0\ncore_sched.force_idle_usec 0\nnr_periods 14963\nnr_throttled 0\nthrottled_usec 0\nnr_bursts 0\nburst_usec 0",
+        "id": "3ec8c1950e5dde82866bf054c70c615e187a9762b9d3f7ffc0d46949371213ca",
+        "image": "pingcap/pd@sha256:2a79836fcfe4948103b9eed9f69cc664208c3e6d5bae5e12d0c01e29c3d1598e",
+        "image_id": "sha256:4996a18bf689914db5820748342710b9a37ed0aaa7816aec4a1e09e5a6b9c401",
+        "io.stat": "259:1 rbytes=8192 wbytes=10043392 rios=2 wios=1952 dbytes=0 dios=0",
+        "memory.current": "225452032",
+        "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0",
+        "memory.max": "2147483648",
+        "running": true
+      },
+      "sptag-bdc176fc-native1m-tikv": {
+        "cpu.max": "800000 100000",
+        "cpu.stat": "usage_usec 1237183175\nuser_usec 814644126\nsystem_usec 422539049\nnice_usec 0\ncore_sched.force_idle_usec 0\nnr_periods 14846\nnr_throttled 25\nthrottled_usec 331233\nnr_bursts 0\nburst_usec 0",
+        "id": "5db9079448b117c60f22ad3e32841a44a7de9eccac907fdaf7f982cf3ad90dd1",
+        "image": "pingcap/tikv@sha256:b6893e84e1914cff9fd262daac479ab24ef07ad99b15fd2b33457d02cb9ee38a",
+        "image_id": "sha256:a55a2a42f390f2e3a1b1c4c7cee637eff8bef8f86d8231d2fcf49d30cedc52f2",
+        "io.stat": "259:1 rbytes=81920 wbytes=4737224704 rios=20 wios=43047 dbytes=0 dios=0",
+        "memory.current": "7831896064",
+        "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0\nsock_throttled 0",
+        "memory.max": "12884901888",
+        "running": true
+      }
+    },
+    "region_count": 99,
+    "stores": {
+      "count": 1,
+      "stores": [
+        {
+          "status": {
+            "available": "565.7GiB",
+            "capacity": "879.1GiB",
+            "last_heartbeat_ts": "2026-11-12T07:06:36.169702276Z",
+            "leader_count": 99,
+            "leader_score": 99,
+            "leader_size": 1238,
+            "leader_weight": 1,
+            "region_count": 99,
+            "region_score": 1764.1439287130133,
+            "region_size": 1238,
+            "region_weight": 1,
+            "slow_score": 1,
+            "slow_trend": {
+              "cause_rate": 0,
+              "cause_value": 250037.5855704698,
+              "result_rate": 457491.0793658832,
+              "result_value": 89403
+            },
+            "start_ts": "2026-11-12T06:41:45Z",
+            "uptime": "24m51.169702276s",
+            "used_size": "11.09GiB"
+          },
+          "store": {
+            "address": "127.0.0.1:31561",
+            "deploy_path": "/",
+            "git_hash": "f5b820a91a6403ba11bba1bbcb3e3cca3e0d88db",
+            "id": 1,
+            "last_heartbeat": 1794467196169702276,
+            "node_state": 1,
+            "peer_address": "127.0.0.1:31561",
+            "start_timestamp": 1794465705,
+            "state_name": "Up",
+            "status_address": "127.0.0.1:31581",
+            "version": "9.0.0-beta.2"
+          }
+        }
+      ]
+    },
+    "time": 1794467200.383863,
+    "topology_sha256": "a9823838165aa4a4d4a3b5e490feb5df8d72a9fa9ffa3e5f65bb39142202d620",
+    "write_bytes": 4737224704
+  },
+  "fileio_logical_posting_bytes": 11811160064,
+  "native_fixture_disk_usage": {
+    "fileio": "1755025408\t/datadisk/sptag-backends-bdc176fc/native-1m-20261112/fileio",
+    "rocksdb": "1236832256\t/datadisk/sptag-backends-bdc176fc/native-1m-20261112/rocksdb",
+    "tikv": "16916480\t/datadisk/sptag-backends-bdc176fc/native-1m-20261112/tikv",
+    "tikv-distributed": "16916480\t/datadisk/sptag-backends-bdc176fc/native-1m-20261112/tikv-distributed"
+  },
+  "ten_million_note": "Logical posting bytes roughly12GiB at10x current1M replication, excluding head graph and layout expansion. Native FILEIO4096-byte padding plus preallocation, RocksDB/native extraction copies and TiKV raft/WAL/server reserve add substantial space. Reserve roughly100GiB+ for isolated native10M preparation, more for full15-setting shared campaign; verify actual frozen fixture and available NVMe before next stage. No10M source searched/prepared here."
+}

@@ -1,0 +1,22 @@
+{
+  "source_commit": "db43fa34f72b21f9fc03a3294b2ea1559067e7fd",
+  "original_core_archive_sha256": "1cbb2f19313c2c9d01e5dba0a4bf484b42cc9dc75a14129647ed6a271152b88d",
+  "instrumented_core_archive_sha256": "b3998d21c980ccc85f27f8771bfd673d2f97a3954889b33f34a2e4efc9cfe738",
+  "binary_sha256": {
+    "driver": "89020f41324d11b8f3d226de6fcbc77af38a57b3078d5f4cbc933d6b3a36506e",
+    "serial-driver": "b2e3cc3e9f2c5674db9e697d4dc536a49677f70571e310feabb7757f8df99b58",
+    "stage-driver": "d910968946c6d3f3b88f6ad86eb92fc284d5adcfc0092f288ac82e85b2d39623",
+    "stage-server": "d206939f1f674e336ec68c472c505c6f69b615e5f6f7c5443006fac983f480e7",
+    "server": "006d1c395be58b9e6b3df16dfe1d7890bae772d108ed5fad05e9b03375f435f8"
+  },
+  "production_changes": false,
+  "production_source_sha256": {
+    "AnnService/src/Core/SPANN/SPANNIndex.cpp": "2fa860b37e6b2cec7249648b977ff0df2e34dda8d0a096df86585af09b417758",
+    "AnnService/src/Core/BKT/BKTIndex.cpp": "6a7b7fc387783040ddd4fd6a4a649a096ecbf079483ac49f2170c60f78b0adca",
+    "AnnService/src/Socket/Connection.cpp": "edd32811264bfaf47ad625ba4c28173ff56ac16a38184ac36dc3bf876456412c",
+    "AnnService/inc/Core/SPANN/ExtraDynamicSearcher.h": "18dd324ff4a54c55780cae47c9d69fb067f7ae4a958dc8ce62b6aea28c008f65"
+  },
+  "original_core_linkage": "system dynamic RocksDB 8.9.1, original section22 archive unchanged",
+  "sampled_cpu_topology": "CPU CORE SOCKET NODE L1d:L1i:L2:L3\n  0    0      0    0 0:0:0:0\n  1    1      0    0 1:1:1:0\n  2    2      0    0 2:2:2:0\n  3    3      0    0 3:3:3:0\n  4    4      0    0 4:4:4:0\n  5    5      0    0 5:5:5:0\n  6    6      0    0 6:6:6:0\n  7    7      0    0 7:7:7:0\n  8    8      0    0 8:8:8:1\n  9    9      0    0 9:9:9:1\n 10   10      0    0 10:10:10:1\n 11   11      0    0 11:11:11:1\n 12   12      0    0 12:12:12:1\n 13   13      0    0 13:13:13:1\n 14   14      0    0 14:14:14:1\n 15   15      0    0 15:15:15:1\n 16   16      0    0 16:16:16:2\n 17   17      0    0 17:17:17:2\n 18   18      0    0 18:18:18:2\n 19   19      0    0 19:19:19:2\n 20   20      0    0 20:20:20:2\n 21   21      0    0 21:21:21:2\n 22   22      0    0 22:22:22:2\n 23   23      0    0 23:23:23:2\n",
+  "perf_event_paranoid": "4"
+}

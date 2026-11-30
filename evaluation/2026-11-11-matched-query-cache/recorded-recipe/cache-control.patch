@@ -1,0 +1,59 @@
+--- /home/baotonglu/.copilot/session-state/bdc176fc-dad0-4047-b20e-44617f35d16f/files/sift1m-matched-20261110/baseline-source/AnnService/inc/Core/SPANN/ExtraRocksDBController.h	2026-11-10 04:35:01.870125813 +0000
++++ /home/baotonglu/.copilot/session-state/bdc176fc-dad0-4047-b20e-44617f35d16f/files/matched200-20261111/overlay/inc/Core/SPANN/ExtraRocksDBController.h	2026-11-11 15:32:02.093493130 +0000
+@@ -15,6 +15,10 @@
+ #include "rocksdb/merge_operator.h"
+ #include "rocksdb/table.h"
+ #include "rocksdb/utilities/checkpoint.h"
++#include "rocksdb/statistics.h"
++#include "rocksdb/cache.h"
++#include "rocksdb/advanced_cache.h"
++#include <cstdlib>
+ 
+ #include <map>
+ #include <cmath>
+@@ -72,6 +76,11 @@
+     public:
+         RocksDBIO(const char* filePath, bool usdDirectIO, bool wal = false, bool recovery = false) {
+             dbPath = std::string(filePath);
++            const bool noReadCache = std::getenv("SPTAG_BENCH_NO_READ_CACHE") != nullptr;
++            if (noReadCache && !usdDirectIO)
++                throw std::runtime_error("No-read-cache benchmark requires UseDirectIO=true");
++            if (std::getenv("SPTAG_BENCH_CACHE_AUDIT") != nullptr)
++                dbOptions.statistics = rocksdb::CreateDBStatistics();
+             //dbOptions.statistics = rocksdb::CreateDBStatistics();
+             dbOptions.create_if_missing = true;
+             if (!wal) {
+@@ -118,6 +127,11 @@
+                 rocksdb::BlockBasedTableOptions table_options;
+                 // table_options.block_cache = rocksdb::NewSimCache(rocksdb::NewLRUCache(1UL << 30), (8UL << 30), -1);
+                 table_options.block_cache = rocksdb::NewLRUCache(3UL << 30);
++                if (noReadCache) {
++                    table_options.block_cache.reset();
++                    table_options.no_block_cache = true;
++                    dbOptions.blob_cache.reset();
++                }
+                 // table_options.no_block_cache = true;
+ 
+                 // filter options
+@@ -133,6 +147,11 @@
+             }
+ 
+             auto s = rocksdb::DB::Open(dbOptions, dbPath, &db);
++            const auto* table = dbOptions.table_factory->GetOptions<rocksdb::BlockBasedTableOptions>();
++            fprintf(stderr, "BENCH_CACHE no_block_cache=%d block_cache_capacity=%llu blob_cache=%d direct_reads=%d statistics=%d\n",
++                    table ? table->no_block_cache : -1,
++                    static_cast<unsigned long long>(table && table->block_cache ? table->block_cache->GetCapacity() : 0),
++                    dbOptions.blob_cache != nullptr, dbOptions.use_direct_reads, dbOptions.statistics != nullptr);
+             SPTAGLIB_LOG(Helper::LogLevel::LL_Info, "SPFresh: New Rocksdb: %s\n", filePath);
+             if (s != rocksdb::Status::OK()) {
+                 SPTAGLIB_LOG(Helper::LogLevel::LL_Error, "\e[0;31mRocksdb Open Error\e[0m: %s\n", s.getState());
+@@ -152,6 +171,9 @@
+         void ShutDown() override {
+             if (db == nullptr) return;
+ 
++            if (dbOptions.statistics)
++                fprintf(stderr, "BENCH_ROCKS_STATS_BEGIN\n%s\nBENCH_ROCKS_STATS_END\n",
++                        dbOptions.statistics->ToString().c_str());
+             db->Close();
+             //DestroyDB(dbPath, dbOptions);
+             delete db;

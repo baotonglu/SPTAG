@@ -1,0 +1,5 @@
+tenant,tier,vectors,build_ms,snapshot_bytes,loads,evictions
+t0000,small,2604,341.62,48209,0,0
+t0001,uniform10k,9765,9217.06,170439,0,0
+t0002,medium,62500,25815.19,1071842,0,0
+t0003,large,500000,129799.83,8649907,0,0

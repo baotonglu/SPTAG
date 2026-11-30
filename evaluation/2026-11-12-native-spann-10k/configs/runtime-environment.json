@@ -1,0 +1,7 @@
+{
+  "cmake --version": "cmake version 3.28.3\n\nCMake suite maintained and supported by Kitware (kitware.com/cmake).\n",
+  "findmnt -T /datadisk/sptag-backends-bdc176fc/native-1m-20261112 -o TARGET,SOURCE,FSTYPE,OPTIONS": "TARGET    SOURCE         FSTYPE OPTIONS\n/datadisk /dev/nvme0n1p1 ext4   rw,relatime\n",
+  "g++ --version": "g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0\nCopyright (C) 2023 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n",
+  "pkg-config --modversion grpc++ protobuf": "1.51.1\n3.21.12\n",
+  "uname -a": "Linux GCRAZGDL1547 7.0.0-1017-azure #17~24.04.1-Ubuntu SMP PREEMPT Thu Sep 24 18:46:57 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux\n"
+}

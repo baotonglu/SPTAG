@@ -1,0 +1,84 @@
+[
+  {
+    "id": "0680aebe4775432e8b7b70d6b4cc7d98406bfe2ba7b340b97804992bb567d076",
+    "image": "pingcap/pd@sha256:2a79836fcfe4948103b9eed9f69cc664208c3e6d5bae5e12d0c01e29c3d1598e",
+    "image_id": "sha256:4996a18bf689914db5820748342710b9a37ed0aaa7816aec4a1e09e5a6b9c401",
+    "labels": {
+      "io.buildah.version": "1.41.4",
+      "license": "BSD-3-Clause",
+      "name": "rockylinux",
+      "net.pingcap.tibuild.git-sha": "f941a7ec5bf87222f937c88de1368dd122acaf47",
+      "net.pingcap.tibuild.new": "yes",
+      "org.opencontainers.image.authors": "Lukas Magauer, Neil Hanlon, Louis Abel",
+      "org.opencontainers.image.licenses": "Apache-2.0",
+      "org.opencontainers.image.ref.name": "master",
+      "org.opencontainers.image.revision": "f941a7ec5bf87222f937c88de1368dd122acaf47",
+      "org.opencontainers.image.source": "https://github.com/tikv/pd.git",
+      "org.opencontainers.image.title": "pd",
+      "org.opencontainers.image.vendor": "Rocky Enterprise Software Foundation",
+      "org.opencontainers.image.version": "9",
+      "sptag.run": "bdc176fc-10m-shared32",
+      "summary": "Rocky Linux Base image",
+      "vendor": "Rocky Enterprise Software Foundation",
+      "version": "9"
+    },
+    "memory": 2147483648,
+    "mounts": [
+      {
+        "Destination": "/data",
+        "Mode": "",
+        "Propagation": "rprivate",
+        "RW": true,
+        "Source": "/datadisk/sptag-backends-bdc176fc/sift10m-all-20261112/clusters/shared32/cluster/pd",
+        "Type": "bind"
+      }
+    ],
+    "name": "/sptag-bdc176fc-10m-shared32-pd",
+    "nano_cpus": 2000000000
+  },
+  {
+    "id": "df3bd2eefd8f4a6af8f14b47f3f720f361ac42921fdee8f45c4ab8e306a3b5e0",
+    "image": "pingcap/tikv@sha256:b6893e84e1914cff9fd262daac479ab24ef07ad99b15fd2b33457d02cb9ee38a",
+    "image_id": "sha256:a55a2a42f390f2e3a1b1c4c7cee637eff8bef8f86d8231d2fcf49d30cedc52f2",
+    "labels": {
+      "io.buildah.version": "1.41.4",
+      "license": "BSD-3-Clause",
+      "name": "rockylinux",
+      "net.pingcap.tibuild.git-sha": "f5b820a91a6403ba11bba1bbcb3e3cca3e0d88db",
+      "net.pingcap.tibuild.new": "yes",
+      "org.opencontainers.image.authors": "Lukas Magauer, Neil Hanlon, Louis Abel",
+      "org.opencontainers.image.licenses": "Apache-2.0",
+      "org.opencontainers.image.ref.name": "master",
+      "org.opencontainers.image.revision": "f5b820a91a6403ba11bba1bbcb3e3cca3e0d88db",
+      "org.opencontainers.image.source": "https://github.com/tikv/tikv.git",
+      "org.opencontainers.image.title": "tikv",
+      "org.opencontainers.image.vendor": "Rocky Enterprise Software Foundation",
+      "org.opencontainers.image.version": "9",
+      "sptag.run": "bdc176fc-10m-shared32",
+      "summary": "Rocky Linux Base image",
+      "vendor": "Rocky Enterprise Software Foundation",
+      "version": "9"
+    },
+    "memory": 12884901888,
+    "mounts": [
+      {
+        "Destination": "/data",
+        "Mode": "",
+        "Propagation": "rprivate",
+        "RW": true,
+        "Source": "/datadisk/sptag-backends-bdc176fc/sift10m-all-20261112/clusters/shared32/cluster/tikv",
+        "Type": "bind"
+      },
+      {
+        "Destination": "/config.toml",
+        "Mode": "ro",
+        "Propagation": "rprivate",
+        "RW": false,
+        "Source": "/home/baotonglu/SPTAG/evaluation/2026-11-12-sift10m-all-backends/clusters/shared32/configs/tikv.toml",
+        "Type": "bind"
+      }
+    ],
+    "name": "/sptag-bdc176fc-10m-shared32-tikv",
+    "nano_cpus": 8000000000
+  }
+]

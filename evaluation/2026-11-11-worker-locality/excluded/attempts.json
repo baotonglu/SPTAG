@@ -1,0 +1,10 @@
+[
+  {
+    "name": "rpc1-cpu2-r1",
+    "reason": "Original Connection::Stop endpoint debug logging threw during disconnect. No successful complete profile. Excluded; v2 binaries remove only two unsafe endpoint debug log calls in copied Connection.cpp."
+  },
+  {
+    "name": "stage-v1",
+    "reason": "Pilot workspace-factory selection in LoadConfig was overwritten by managed posting-store injection. Runtime pointer validation detected 16 workspaces rather than 1. Pilot stopped; all pilot windows excluded. v2 applies selection in LoadIndexData and verifies actual factory RTTI and pointer identities in every successful window."
+  }
+]

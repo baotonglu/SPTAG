@@ -1,0 +1,9 @@
+{
+  "definition": "First 1000000 SIFT1B rows, UInt8, 128 dimensions",
+  "partition_file": "/home/baotonglu/.copilot/session-state/bdc176fc-dad0-4047-b20e-44617f35d16f/files/serving-multitenant-20261110/fixtures/1m-1-equal/tenant-000.u8bin",
+  "partition_matches_retained_first1m_file_byte_for_byte": true,
+  "payload_matches_first1m_rows_of_retained_first4m_file_byte_for_byte": true,
+  "partition_sha256": "7cdd76b29c338b78bf17c2ad5060b383110b0bf6ba914e8a77e7e642ba7a6111",
+  "retained_first1m_sha256": "7cdd76b29c338b78bf17c2ad5060b383110b0bf6ba914e8a77e7e642ba7a6111",
+  "payload_bytes": 128000000
+}

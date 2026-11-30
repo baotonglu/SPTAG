@@ -1,0 +1,12 @@
+--- /home/baotonglu/.copilot/session-state/bdc176fc-dad0-4047-b20e-44617f35d16f/files/sift1m-matched-20261110/baseline-source/AnnService/src/Core/SPANN/SPANNIndex.cpp	2026-11-10 04:35:01.868125835 +0000
++++ /home/baotonglu/.copilot/session-state/bdc176fc-dad0-4047-b20e-44617f35d16f/files/matched200-20261111/SPANNIndex.cpp	2026-11-11 15:31:00.042201829 +0000
+@@ -3,6 +3,9 @@
+ 
+ #include "inc/Core/SPANN/Index.h"
+ #include "inc/Helper/VectorSetReaders/MemoryReader.h"
++#ifdef ROCKSDB
++#include "inc/Core/SPANN/ExtraRocksDBController.h"
++#endif
+ #include "inc/Core/SPANN/ExtraDynamicSearcher.h"
+ #include "inc/Core/SPANN/ExtraStaticSearcher.h"
+ #include <chrono>

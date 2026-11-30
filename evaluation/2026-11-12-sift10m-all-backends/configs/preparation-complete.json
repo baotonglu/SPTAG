@@ -1,0 +1,12 @@
+{
+  "native_capacity": {
+    "MaxID": 1000000000,
+    "fits": true,
+    "largest_encoded_id": 1009999999,
+    "layers": 2,
+    "signed32_max": 2147483647
+  },
+  "partitions": "contiguous first10M;32 x312500; local VID=global VID-partition start",
+  "time": 1794474350.7532399,
+  "vectors": 10000000
+}
